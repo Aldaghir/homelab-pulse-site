@@ -1,0 +1,468 @@
+<!doctype html>
+<!-- Written by tools/site_sync.py from site/guides/configuration/index.html: edit that page, never this copy (ADR-0022). -->
+<html lang="en" dir="ltr">
+<head>
+<!-- @head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent configuration reference · Homelab Pulse</title>
+<meta name="description" content="Every key of the agent's configuration file, /etc/hlpulse/agent.yaml: what it does, its default and an example, section by section.">
+<meta name="theme-color" content="#F3F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1113" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="preload" href="../../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/changa-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/changa-arabic-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://pulse.aldaghir.com/guides/configuration/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Homelab Pulse">
+<meta property="og:title" content="Agent configuration reference · Homelab Pulse">
+<meta property="og:description" content="Every key of the agent's configuration file, /etc/hlpulse/agent.yaml: what it does, its default and an example, section by section.">
+<meta property="og:url" content="https://pulse.aldaghir.com/guides/configuration/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:image" content="https://pulse.aldaghir.com/assets/og-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A phone showing the Homelab Pulse dashboard, a server's alerts, processor, memory, temperature, storage and network, beside the app's name and the words: Your home server in your pocket">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Agent configuration reference · Homelab Pulse">
+<meta name="twitter:description" content="Every key of the agent's configuration file, /etc/hlpulse/agent.yaml: what it does, its default and an example, section by section.">
+<meta name="twitter:image" content="https://pulse.aldaghir.com/assets/og-en.jpg">
+<meta name="twitter:image:alt" content="A phone showing the Homelab Pulse dashboard, a server's alerts, processor, memory, temperature, storage and network, beside the app's name and the words: Your home server in your pocket">
+<!-- /@head -->
+</head>
+<body>
+<!-- @header -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="wide top">
+  <a class="brand" href="../../"><img src="../../../assets/icon.svg" alt="" role="presentation" width="34" height="34"><span dir="ltr">Homelab Pulse</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="../../#features">Features</a>
+    <a href="../../#how">How it works</a>
+    <a href="../../security/">Security</a>
+    <a href="../../pricing/">Pricing</a>
+    <a href="../" aria-current="true">Guides</a>
+  </nav>
+  <a class="lang" href="../../ar/guides/configuration/" hreflang="ar" lang="ar">العربية</a>
+  <details class="menu">
+    <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="cross" d="M6 6l12 12M18 6L6 18"/></svg><span class="sr">Menu</span></summary>
+    <nav aria-label="Main">
+      <a href="../../#features">Features</a>
+      <a href="../../#how">How it works</a>
+      <a href="../../security/">Security</a>
+      <a href="../../pricing/">Pricing</a>
+      <a href="../" aria-current="true">Guides</a>
+    </nav>
+  </details>
+</header>
+<!-- /@header -->
+<main id="main" tabindex="-1" class="wrap">
+<article class="card">
+  <p class="crumbs"><a href="../">Setup guides</a></p>
+  <h1>Agent configuration reference</h1>
+  <p class="lead">The agent reads its settings from <code>/etc/hlpulse/agent.yaml</code> when it starts. Every key is optional: one you leave out takes its default. Here is every key it reads, section by section, in the order of the file the installer writes. New to the agent? <a href="../install-agent/">Install it first</a>.</p>
+  <section class="summary" aria-labelledby="edit">
+    <h2 id="edit">Editing the file</h2>
+    <ul>
+      <li>Open it as root, <code>sudo nano /etc/hlpulse/agent.yaml</code>, and indent with spaces, never tabs.</li>
+      <li>Restart the agent to apply it: <code>sudo systemctl restart hlpulse-agent</code>. The helper reads the file again for every request it checks, but four keys only when it starts: <code>docker.enabled</code>, <code>docker.socket</code>, <code>privileged.helper</code> and <code>privileged.agent_user</code>. After changing one of them, restart the helper first: <code>sudo systemctl restart hlpulse-helper</code>.</li>
+      <li>A value the agent cannot read keeps it from starting, and <code>journalctl -u hlpulse-agent -e</code> says where. A misspelt key is ignored without a word, so compare it with this page.</li>
+      <li>The installer writes the file once and never replaces it, so an update keeps your edits. Where the file it writes differs from a default, the key says so.</li>
+    </ul>
+  </section>
+  <nav class="toc" aria-label="Sections">
+    <ol>
+      <li><a href="#server">The server</a></li>
+      <li><a href="#listen">Where the app reaches the agent</a></li>
+      <li><a href="#docker">Containers</a></li>
+      <li><a href="#systemd">Services</a></li>
+      <li><a href="#smart">Drive health</a></li>
+      <li><a href="#backups">Backups</a></li>
+      <li><a href="#checks">Custom checks</a></li>
+      <li><a href="#cloudflared">The Cloudflare tunnel</a></li>
+      <li><a href="#terminal">The terminal</a></li>
+      <li><a href="#files">The file browser</a></li>
+      <li><a href="#push">Push notifications</a></li>
+      <li><a href="#privileged">Root-only work</a></li>
+      <li><a href="#readings">Discovery and readings</a></li>
+    </ol>
+  </nav>
+  <h2 id="server">The server</h2>
+  <dl class="keys">
+    <div id="name">
+      <dt><code>name</code></dt>
+      <dd><p>The name the app shows for this server, and the one the agent announces on your network. An empty name is taken as <code>homelab</code>.</p>
+        <p class="kv"><span>Default</span> the server’s hostname, which the installer writes too</p>
+        <p class="kv"><span>Example</span> <code>name: nas</code></p></dd>
+    </div>
+    <div id="data_dir">
+      <dt><code>data_dir</code></dt>
+      <dd><p>Where the agent keeps its database (the history, the paired phones, the alerts), its TLS certificate and its encrypted secrets. The installed service may write nowhere else, so leave it as it is.</p>
+        <p class="kv"><span>Default</span> <code>/var/lib/hlpulse</code></p>
+        <p class="kv"><span>Example</span> <code>data_dir: /var/lib/hlpulse</code></p></dd>
+    </div>
+  </dl>
+  <h2 id="listen"><code>listen</code> · Where the app reaches the agent</h2>
+  <dl class="keys">
+    <div id="listen.lan">
+      <dt><code>lan</code></dt>
+      <dd><p>The TLS listener the app connects to on your network, as <code>host:port</code>; without a host it listens on every address. The app pins the agent’s certificate by its fingerprint when it pairs.</p>
+        <p class="kv"><span>Default</span> <code>":8443"</code></p>
+        <p class="kv"><span>Example</span> <code>lan: "192.168.1.20:8443"</code></p></dd>
+    </div>
+    <div id="listen.tunnel">
+      <dt><code>tunnel</code></dt>
+      <dd><p>A plain HTTP listener on the loopback, used by cloudflared alone for remote access: it takes no request without Cloudflare Access’s signed token. An empty value turns it off.</p>
+        <p class="kv"><span>Default</span> <code>"127.0.0.1:8444"</code></p>
+        <p class="kv"><span>Example</span> <code>tunnel: ""</code></p></dd>
+    </div>
+    <div id="listen.extra_hosts">
+      <dt><code>extra_hosts</code></dt>
+      <dd><p>Names or addresses to add to the agent’s certificate, beside the server’s own addresses, which it adds by itself. Read once, when the agent makes the certificate on its first start.</p>
+        <p class="kv"><span>Default</span> <code>[]</code></p>
+        <p class="kv"><span>Example</span> <code>extra_hosts: [nas.lan]</code></p></dd>
+    </div>
+  </dl>
+  <h2 id="docker"><code>docker</code> · Containers</h2>
+  <dl class="keys">
+    <div id="docker.enabled">
+      <dt><code>enabled</code></dt>
+      <dd><p>Shows your containers, their logs and their images in the app. The helper reads it only when it starts: after a change, <a href="#edit">restart the helper too</a>.</p>
+        <p class="kv"><span>Default</span> <code>true</code></p>
+        <p class="kv"><span>Example</span> <code>enabled: false</code></p></dd>
+    </div>
+    <div id="docker.socket">
+      <dt><code>socket</code></dt>
+      <dd><p>The Docker daemon’s socket. With the helper, the agent goes through the helper’s filtered proxy, and this is the daemon behind it. The helper reads it only when it starts: after a change, <a href="#edit">restart the helper too</a>.</p>
+        <p class="kv"><span>Default</span> <code>/var/run/docker.sock</code></p>
+        <p class="kv"><span>Example</span> <code>socket: /run/docker.sock</code></p></dd>
+    </div>
+    <div id="docker.action_allowlist">
+      <dt><code>action_allowlist</code></dt>
+      <dd><p>The containers the app may start, stop and restart, by name; <code>"*"</code> allows every one. The others are there to watch only.</p>
+        <p class="kv"><span>Default</span> <code>["*"]</code></p>
+        <p class="kv"><span>Example</span> <code>action_allowlist: [jellyfin, nextcloud]</code></p></dd>
+    </div>
+  </dl>
+  <h2 id="systemd"><code>systemd</code> · Services</h2>
+  <dl class="keys">
+    <div id="systemd.enabled">
+      <dt><code>enabled</code></dt>
+      <dd><p>Shows the units listed in <code>watch</code>, and every unit that has failed.</p>
+        <p class="kv"><span>Default</span> <code>true</code></p>
+        <p class="kv"><span>Example</span> <code>enabled: false</code></p></dd>
+    </div>
+    <div id="systemd.watch">
+      <dt><code>watch</code></dt>
+      <dd><p>The units the app shows; a failed unit is shown whether it is listed or not. The installer writes <code>ssh</code>, <code>docker</code> and <code>cron</code> alone.</p>
+        <p class="kv"><span>Default</span> <code>[ssh.service, docker.service, cloudflared.service, fail2ban.service, smbd.service, cron.service]</code></p>
+        <p class="kv"><span>Example</span> <code>watch: [ssh.service, nginx.service]</code></p></dd>
+    </div>
+    <div id="systemd.action_allowlist">
+      <dt><code>action_allowlist</code></dt>
+      <dd><p>The watched units the app may start, stop and restart; <code>"*"</code> allows every watched one. A unit outside <code>watch</code> is never acted on.</p>
+        <p class="kv"><span>Default</span> <code>["*"]</code></p>
+        <p class="kv"><span>Example</span> <code>action_allowlist: [nginx.service]</code></p></dd>
+    </div>
+  </dl>
+  <h2 id="smart"><code>smart</code> · Drive health</h2>
+  <p>Not in the file the installer writes.</p>
+  <dl class="keys">
+    <div id="smart.enabled">
+      <dt><code>enabled</code></dt>
+      <dd><p>Reads each drive’s health (SMART) with <code>smartctl</code>, from the smartmontools package.</p>
+        <p class="kv"><span>Default</span> <code>true</code></p>
+        <p class="kv"><span>Example</span> <code>enabled: false</code></p></dd>
+    </div>
+    <div id="smart.prefix">
+      <dt><code>prefix</code></dt>
+      <dd><p>Without the helper only (the old sudo mode): what runs <code>smartctl</code> as root. With the helper, the helper runs it.</p>
+        <p class="kv"><span>Default</span> <code>["sudo", "-n"]</code></p>
+        <p class="kv"><span>Example</span> <code>prefix: []</code></p></dd>
+    </div>
+  </dl>
+  <h2 id="backups"><code>backups</code> · Backups</h2>
+  <p>A list of stamp files, one for each backup job: the job writes the time into its file (in Unix seconds) or only touches it, each time it succeeds, for instance by ending with <code>date +%s &gt; /var/backups/.last-ok</code>. The app shows each backup’s age, and the backup rule alerts you when one is older than its limit. Empty by default; the agent must be able to read each file.</p>
+  <pre tabindex="0" role="region" aria-label="Example: a backup">backups:
+  - { name: nightly, path: /var/backups/.last-ok, max_age_hours: 26 }</pre>
+  <dl class="keys">
+    <div id="backups.name">
+      <dt><code>name</code></dt>
+      <dd><p>What the app calls the backup.</p>
+        <p class="kv"><span>Default</span> the file’s name, without a leading dot</p>
+        <p class="kv"><span>Example</span> <code>name: nightly</code></p></dd>
+    </div>
+    <div id="backups.path">
+      <dt><code>path</code></dt>
+      <dd><p>The stamp file.</p>
+        <p class="kv"><span>Default</span> none, required</p>
+        <p class="kv"><span>Example</span> <code>path: /var/backups/.last-ok</code></p></dd>
+    </div>
+    <div id="backups.max_age_hours">
+      <dt><code>max_age_hours</code></dt>
+      <dd><p>How old the last success may get, in hours, before the backup counts as late; zero or less is taken as 26.</p>
+        <p class="kv"><span>Default</span> <code>26</code></p>
+        <p class="kv"><span>Example</span> <code>max_age_hours: 170</code></p></dd>
+    </div>
+  </dl>
+  <h2 id="checks"><code>checks</code> · Custom checks</h2>
+  <p>Your own checks, run by the agent on the server. The app can add HTTP and TCP checks too, but a command check comes from this file only, so the app can never make the server run a command. A check fails after two failures in a row, and the failed-check rule alerts you. Empty by default. A check written wrongly keeps the agent from starting, and <code>journalctl -u hlpulse-agent -e</code> names it.</p>
+  <pre tabindex="0" role="region" aria-label="Example: three checks">checks:
+  - { name: Website, type: http, url: "https://example.com/health", expect_status: 200 }
+  - { name: Samba, type: tcp, address: "127.0.0.1:445", interval: 2m }
+  - { name: PostgreSQL, type: command, command: ["/usr/bin/pg_isready", "-q"], timeout: 10s }</pre>
+  <dl class="keys">
+    <div id="checks.name">
+      <dt><code>name</code></dt>
+      <dd><p>What the app shows, 1 to 40 characters.</p>
+        <p class="kv"><span>Default</span> none, required</p>
+        <p class="kv"><span>Example</span> <code>name: Website</code></p></dd>
+    </div>
+    <div id="checks.type">
+      <dt><code>type</code></dt>
+      <dd><p><code>http</code>, <code>tcp</code> or <code>command</code>.</p>
+        <p class="kv"><span>Default</span> none, required</p>
+        <p class="kv"><span>Example</span> <code>type: http</code></p></dd>
+    </div>
+    <div id="checks.url">
+      <dt><code>url</code></dt>
+      <dd><p>For <code>http</code>: the address to fetch, starting with <code>http://</code> or <code>https://</code>. The app never sees a user, a password or a secret query parameter in it (<code>?token=</code>), but <code>***</code> in their place.</p>
+        <p class="kv"><span>Default</span> none</p>
+        <p class="kv"><span>Example</span> <code>url: "https://example.com/health"</code></p></dd>
+    </div>
+    <div id="checks.address">
+      <dt><code>address</code></dt>
+      <dd><p>For <code>tcp</code>: <code>host:port</code>. The check passes when a connection opens.</p>
+        <p class="kv"><span>Default</span> none</p>
+        <p class="kv"><span>Example</span> <code>address: "127.0.0.1:5432"</code></p></dd>
+    </div>
+    <div id="checks.command">
+      <dt><code>command</code></dt>
+      <dd><p>For <code>command</code>: the program, then each argument as its own item. The check passes when the program exits with 0. It runs as the agent’s account (<code>hlpulse</code>), without root and with the system read-only, so a command that needs sudo fails. A first item with a space in it never runs: the app shows the check as an invalid configuration.</p>
+        <p class="kv"><span>Default</span> none</p>
+        <p class="kv"><span>Example</span> <code>command: ["/usr/bin/pg_isready", "-q"]</code></p></dd>
+    </div>
+    <div id="checks.expect_status">
+      <dt><code>expect_status</code></dt>
+      <dd><p>For <code>http</code>: the status code that passes, 100 to 599. With 0, any status from 200 to 399 passes.</p>
+        <p class="kv"><span>Default</span> <code>0</code></p>
+        <p class="kv"><span>Example</span> <code>expect_status: 204</code></p></dd>
+    </div>
+    <div id="checks.insecure">
+      <dt><code>insecure</code></dt>
+      <dd><p>For <code>http</code>: accepts a certificate that cannot be verified, such as a self-signed one.</p>
+        <p class="kv"><span>Default</span> <code>false</code></p>
+        <p class="kv"><span>Example</span> <code>insecure: true</code></p></dd>
+    </div>
+    <div id="checks.interval">
+      <dt><code>interval</code></dt>
+      <dd><p>The time between two runs, from <code>30s</code> to <code>1h</code>: a value outside is taken as the nearer limit, but one under <code>1s</code> as the default, <code>1m</code>.</p>
+        <p class="kv"><span>Default</span> <code>1m</code></p>
+        <p class="kv"><span>Example</span> <code>interval: 5m</code></p></dd>
+    </div>
+    <div id="checks.timeout">
+      <dt><code>timeout</code></dt>
+      <dd><p>How long one run may take, from <code>1s</code> to <code>15s</code>: a longer value is taken as <code>15s</code>, and one under <code>1s</code> (such as <code>500ms</code>) as the default, <code>5s</code>.</p>
+        <p class="kv"><span>Default</span> <code>5s</code></p>
+        <p class="kv"><span>Example</span> <code>timeout: 10s</code></p></dd>
+    </div>
+    <div id="checks.show_command">
+      <dt><code>show_command</code></dt>
+      <dd><p>Lets the app see a command check’s whole command line, with credentials in common forms masked (<code>-u user:pass</code>, <code>--password x</code>, <code>TOKEN=x</code>, <code>Authorization: …</code>). Without it, the app sees only the program’s name, as a command can hold a secret in a form no pattern knows. With it, the command line is kept on every paired phone, read-only ones included.</p>
+        <p class="kv"><span>Default</span> <code>false</code></p>
+        <p class="kv"><span>Example</span> <code>show_command: true</code></p></dd>
+    </div>
+  </dl>
+  <h2 id="cloudflared"><code>cloudflared</code> · The Cloudflare tunnel</h2>
+  <p>What the agent reads of cloudflared for remote access: the tunnel’s state and its routes in the app. Not in the file the installer writes.</p>
+  <dl class="keys">
+    <div id="cloudflared.metrics_url">
+      <dt><code>metrics_url</code></dt>
+      <dd><p>cloudflared’s metrics page, from which the app shows whether the tunnel is connected. An empty value turns it off.</p>
+        <p class="kv"><span>Default</span> <code>"http://127.0.0.1:20241/metrics"</code></p>
+        <p class="kv"><span>Example</span> <code>metrics_url: "http://127.0.0.1:20242/metrics"</code></p></dd>
+    </div>
+    <div id="cloudflared.config_path">
+      <dt><code>config_path</code></dt>
+      <dd><p>cloudflared’s own configuration file, from which the app lists the tunnel’s routes. When the agent cannot read it, the helper reads it for it.</p>
+        <p class="kv"><span>Default</span> <code>/etc/cloudflared/config.yml</code></p>
+        <p class="kv"><span>Example</span> <code>config_path: /home/pi/.cloudflared/config.yml</code></p></dd>
+    </div>
+  </dl>
+  <h2 id="terminal"><code>terminal</code> · The terminal</h2>
+  <dl class="keys">
+    <div id="terminal.enabled">
+      <dt><code>enabled</code></dt>
+      <dd><p>The app’s terminal, a login shell on the server.</p>
+        <p class="kv"><span>Default</span> <code>true</code></p>
+        <p class="kv"><span>Example</span> <code>enabled: false</code></p></dd>
+    </div>
+    <div id="terminal.user">
+      <dt><code>user</code></dt>
+      <dd><p>The account whose login shell the terminal opens, through the helper. The installer writes the account that ran it. Empty, the terminal stays off, unless <code>command</code> names an account the old way (<code>sudo -n -u pi -i</code>).</p>
+        <p class="kv"><span>Default</span> <code>""</code></p>
+        <p class="kv"><span>Example</span> <code>user: pi</code></p></dd>
+    </div>
+    <div id="terminal.command">
+      <dt><code>command</code></dt>
+      <dd><p>Without the helper only (the old sudo mode): the command the terminal runs. Empty, it opens the agent account’s own login shell.</p>
+        <p class="kv"><span>Default</span> <code>[]</code></p>
+        <p class="kv"><span>Example</span> <code>command: ["sudo", "-n", "-u", "pi", "-i"]</code></p></dd>
+    </div>
+    <div id="terminal.idle_timeout">
+      <dt><code>idle_timeout</code></dt>
+      <dd><p>Ends a shell left without a connected phone for this long.</p>
+        <p class="kv"><span>Default</span> <code>30m</code></p>
+        <p class="kv"><span>Example</span> <code>idle_timeout: 2h</code></p></dd>
+    </div>
+  </dl>
+  <h2 id="files"><code>files</code> · The file browser</h2>
+  <p>Read-only, and off until you turn it on and list its roots. Only admin phones that an admin allowed to browse files (Settings › Members &amp; devices) can open it, after a fingerprint.</p>
+  <pre tabindex="0" role="region" aria-label="Example: the file browser">files:
+  enabled: true
+  roots:
+    - { name: Home, path: /home/pi }
+    - { name: Logs, path: /var/log, user: syslog }</pre>
+  <dl class="keys">
+    <div id="files.enabled">
+      <dt><code>enabled</code></dt>
+      <dd><p>Turns the file browser on.</p>
+        <p class="kv"><span>Default</span> <code>false</code></p>
+        <p class="kv"><span>Example</span> <code>enabled: true</code></p></dd>
+    </div>
+    <div id="files.roots">
+      <dt><code>roots</code></dt>
+      <dd><p>The directories it may show, with everything under them, each read through the helper as its owner, or as its <code>user</code>, never as root. A root written wrongly is left out and the agent’s log says why; it never keeps the agent from starting.</p>
+        <p class="kv"><span>Default</span> <code>[]</code></p>
+        <p class="kv"><span>Example</span> <code>roots: [{ name: Home, path: /home/pi }]</code></p></dd>
+    </div>
+  </dl>
+  <h3>Each root</h3>
+  <dl class="keys">
+    <div id="files.roots.name">
+      <dt><code>name</code></dt>
+      <dd><p>What the app shows, 1 to 64 characters, without a slash. Two roots never share a name: the first keeps it.</p>
+        <p class="kv"><span>Default</span> the directory’s name</p>
+        <p class="kv"><span>Example</span> <code>name: Photos</code></p></dd>
+    </div>
+    <div id="files.roots.path">
+      <dt><code>path</code></dt>
+      <dd><p>The directory, as an absolute path.</p>
+        <p class="kv"><span>Default</span> none, required</p>
+        <p class="kv"><span>Example</span> <code>path: /srv/photos</code></p></dd>
+    </div>
+    <div id="files.roots.user">
+      <dt><code>user</code></dt>
+      <dd><p>The account its files are read as, never root: a directory root owns needs one.</p>
+        <p class="kv"><span>Default</span> the directory’s owner</p>
+        <p class="kv"><span>Example</span> <code>user: syslog</code></p></dd>
+    </div>
+  </dl>
+  <h2 id="push"><code>push</code> · Push notifications</h2>
+  <dl class="keys">
+    <div id="push.relay_url">
+      <dt><code>relay_url</code></dt>
+      <dd><p>The relay that brings alerts to your phones as pushes, encrypted end to end, so it never reads them. Empty, no push is sent, and Telegram still works. The installer writes <code>"https://pulse-relay.aldaghir.com"</code>.</p>
+        <p class="kv"><span>Default</span> <code>""</code></p>
+        <p class="kv"><span>Example</span> <code>relay_url: "https://relay.example.com"</code></p></dd>
+    </div>
+  </dl>
+  <h2 id="privileged"><code>privileged</code> · Root-only work</h2>
+  <p>Drive health, the firewall’s status, unit actions, rebooting and the terminal’s login shell need root. They go through the helper, <code>hlpulse-helper.service</code>, which checks every request against this file, read again each time (but for the four keys <a href="#edit">it reads only when it starts</a>); the agent itself has no sudo rights.</p>
+  <dl class="keys">
+    <div id="privileged.helper">
+      <dt><code>helper</code></dt>
+      <dd><p>The helper’s socket. Empty, the agent uses the installed helper’s when it runs; <code>off</code> goes back to the old sudo mode. The installer writes <code>/run/hlpulse-helper/helper.sock</code>. The helper reads it only when it starts: after a change, <a href="#edit">restart the helper too</a>.</p>
+        <p class="kv"><span>Default</span> <code>""</code></p>
+        <p class="kv"><span>Example</span> <code>helper: "off"</code></p></dd>
+    </div>
+    <div id="privileged.agent_user">
+      <dt><code>agent_user</code></dt>
+      <dd><p>The only account the helper takes requests from. The helper reads it only when it starts: after a change, <a href="#edit">restart the helper too</a>.</p>
+        <p class="kv"><span>Default</span> <code>hlpulse</code></p>
+        <p class="kv"><span>Example</span> <code>agent_user: hlpulse</code></p></dd>
+    </div>
+    <div id="privileged.prefix">
+      <dt><code>prefix</code></dt>
+      <dd><p>Without the helper only (the old sudo mode): what runs the commands that need root.</p>
+        <p class="kv"><span>Default</span> <code>["sudo", "-n"]</code></p>
+        <p class="kv"><span>Example</span> <code>prefix: ["sudo", "-n"]</code></p></dd>
+    </div>
+    <div id="privileged.reboot">
+      <dt><code>reboot</code></dt>
+      <dd><p>The command that reboots the server from the app. With the helper, as the installer sets it up, only the default runs: the helper refuses any other command, though the app has already been told it is scheduled, and the agent’s log says why. Another command can run only without the helper (<code>helper: "off"</code>), through <code>prefix</code>. An empty list, <code>[]</code>, stops the app from rebooting the server either way; a deleted line keeps the default.</p>
+        <p class="kv"><span>Default</span> <code>["systemctl", "reboot"]</code></p>
+        <p class="kv"><span>Example</span> <code>reboot: []</code></p></dd>
+    </div>
+    <div id="privileged.shutdown">
+      <dt><code>shutdown</code></dt>
+      <dd><p>The command that powers the server off from the app, as <code>reboot</code> does: with the helper only the default runs, another command only without it, and <code>[]</code> stops it either way.</p>
+        <p class="kv"><span>Default</span> <code>["systemctl", "poweroff"]</code></p>
+        <p class="kv"><span>Example</span> <code>shutdown: []</code></p></dd>
+    </div>
+  </dl>
+  <h2 id="readings">Discovery and readings</h2>
+  <p><code>sample_every</code> and <code>persist_every</code> are not in the file the installer writes.</p>
+  <dl class="keys">
+    <div id="mdns">
+      <dt><code>mdns</code></dt>
+      <dd><p>Announces the agent on your network (mDNS), so that Nearby in the app finds it.</p>
+        <p class="kv"><span>Default</span> <code>true</code></p>
+        <p class="kv"><span>Example</span> <code>mdns: false</code></p></dd>
+    </div>
+    <div id="sample_every">
+      <dt><code>sample_every</code></dt>
+      <dd><p>The time between two readings for the live view; under <code>1s</code> is taken as <code>2s</code>.</p>
+        <p class="kv"><span>Default</span> <code>2s</code></p>
+        <p class="kv"><span>Example</span> <code>sample_every: 5s</code></p></dd>
+    </div>
+    <div id="persist_every">
+      <dt><code>persist_every</code></dt>
+      <dd><p>The time between two saves to the history, each the average of the readings since the last one; under <code>sample_every</code> is taken as <code>10s</code>.</p>
+        <p class="kv"><span>Default</span> <code>10s</code></p>
+        <p class="kv"><span>Example</span> <code>persist_every: 30s</code></p></dd>
+    </div>
+  </dl>
+</article>
+</main>
+<!-- @footer -->
+<footer class="wide foot">
+  <div class="foot-links">
+    <div class="foot-group">
+      <h2>The app</h2>
+      <ul>
+        <li><a href="../" aria-current="true">Setup guides</a></li>
+        <li><a href="../../pricing/">Pricing</a></li>
+        <li><a href="../../changelog/">Changelog</a></li>
+        <li><a href="../../roadmap/">Roadmap</a></li>
+      </ul>
+    </div>
+    <div class="foot-group">
+      <h2>The project</h2>
+      <ul>
+        <li><a href="../../about/">About</a></li>
+        <li><a href="../../source/">Source Code</a></li>
+        <li><a href="../../press/">Press kit</a></li>
+        <li><a href="../../about/#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="foot-group">
+      <h2>Policies</h2>
+      <ul>
+        <li><a href="../../security/">Security</a></li>
+        <li><a href="../../privacy/">Privacy Policy</a></li>
+        <li><a href="../../terms/">Terms of Use</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot-copy"><span dir="ltr">© 2026 Aldaghir</span></p>
+</footer>
+<!-- /@footer -->
+</body>
+</html>

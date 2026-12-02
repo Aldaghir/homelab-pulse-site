@@ -1,0 +1,470 @@
+<!doctype html>
+<!-- Written by tools/site_sync.py from site/ar/guides/configuration/index.html: edit that page, never this copy (ADR-0022). -->
+<html lang="ar" dir="rtl">
+<head>
+<!-- @head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مرجع إعدادات الوكيل · Homelab Pulse</title>
+<meta name="description" content="كل مفتاح في ملف إعدادات الوكيل /etc/hlpulse/agent.yaml: ما يفعله وقيمته الافتراضية ومثال عليه، قسماً بعد قسم.">
+<meta name="theme-color" content="#F3F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1113" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="preload" href="../../../../assets/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../assets/fonts/plex-arabic-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../assets/fonts/changa-arabic-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../assets/fonts/changa-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://pulse.aldaghir.com/ar/guides/configuration/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Homelab Pulse">
+<meta property="og:title" content="مرجع إعدادات الوكيل · Homelab Pulse">
+<meta property="og:description" content="كل مفتاح في ملف إعدادات الوكيل /etc/hlpulse/agent.yaml: ما يفعله وقيمته الافتراضية ومثال عليه، قسماً بعد قسم.">
+<meta property="og:url" content="https://pulse.aldaghir.com/ar/guides/configuration/">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://pulse.aldaghir.com/assets/og-ar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="هاتف يعرض لوحة Homelab Pulse بتنبيهات السيرفر والمعالج والذاكرة والحرارة والتخزين والشبكة، بجانب اسم التطبيق وعبارة: سيرفرك المنزلي في جيبك">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="مرجع إعدادات الوكيل · Homelab Pulse">
+<meta name="twitter:description" content="كل مفتاح في ملف إعدادات الوكيل /etc/hlpulse/agent.yaml: ما يفعله وقيمته الافتراضية ومثال عليه، قسماً بعد قسم.">
+<meta name="twitter:image" content="https://pulse.aldaghir.com/assets/og-ar.jpg">
+<meta name="twitter:image:alt" content="هاتف يعرض لوحة Homelab Pulse بتنبيهات السيرفر والمعالج والذاكرة والحرارة والتخزين والشبكة، بجانب اسم التطبيق وعبارة: سيرفرك المنزلي في جيبك">
+<!-- /@head -->
+</head>
+<body>
+<!-- @header -->
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="wide top">
+  <a class="brand" href="../../"><img src="../../../../assets/icon.svg" alt="" role="presentation" width="34" height="34"><span dir="ltr">Homelab Pulse</span></a>
+  <nav class="nav" aria-label="الرئيسي">
+    <a href="../../#features">المزايا</a>
+    <a href="../../#how">كيف يعمل</a>
+    <a href="../../security/">الأمان</a>
+    <a href="../../pricing/">الأسعار</a>
+    <a href="../" aria-current="true">الأدلة</a>
+  </nav>
+  <a class="lang" href="../../../guides/configuration/" hreflang="en" lang="en">English</a>
+  <details class="menu">
+    <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="cross" d="M6 6l12 12M18 6L6 18"/></svg><span class="sr">القائمة</span></summary>
+    <nav aria-label="الرئيسي">
+      <a href="../../#features">المزايا</a>
+      <a href="../../#how">كيف يعمل</a>
+      <a href="../../security/">الأمان</a>
+      <a href="../../pricing/">الأسعار</a>
+      <a href="../" aria-current="true">الأدلة</a>
+    </nav>
+  </details>
+</header>
+<!-- /@header -->
+<main id="main" tabindex="-1" class="wrap">
+<article class="card">
+  <p class="crumbs"><a href="../">أدلة الإعداد</a></p>
+  <h1>مرجع إعدادات الوكيل</h1>
+  <p class="lead">يقرأ الوكيل إعداداته من <code lang="en" dir="ltr">/etc/hlpulse/agent.yaml</code> عند تشغيله. وكل مفتاح فيه اختياري: ما تتركه يأخذ قيمته الافتراضية. وهنا كل مفتاح يقرؤه، قسماً بعد قسم، بترتيب الملف الذي يكتبه المثبّت. لم تثبّت الوكيل بعد؟ <a href="../install-agent/">ثبّته أولاً</a>.</p>
+  <section class="summary" aria-labelledby="edit">
+    <h2 id="edit">تعديل الملف</h2>
+    <ul>
+      <li>افتحه بصلاحيات root، <code lang="en" dir="ltr">sudo nano /etc/hlpulse/agent.yaml</code>، واجعل الإزاحة بالمسافات لا بعلامة Tab.</li>
+      <li>أعد تشغيل الوكيل ليطبّق تعديلك: <code lang="en" dir="ltr">sudo systemctl restart hlpulse-agent</code>. ويعيد المساعد قراءة الملف مع كل طلب يتحقق منه، إلا أربعة مفاتيح لا يقرؤها إلا عند بدئه: <code lang="en" dir="ltr">docker.enabled</code> و<code lang="en" dir="ltr">docker.socket</code> و<code lang="en" dir="ltr">privileged.helper</code> و<code lang="en" dir="ltr">privileged.agent_user</code>. فإن غيّرت أحدها فأعد تشغيل المساعد أولاً: <code lang="en" dir="ltr">sudo systemctl restart hlpulse-helper</code>.</li>
+      <li>القيمة التي لا يفهمها الوكيل تمنعه من العمل، ويخبرك <code lang="en" dir="ltr">journalctl -u hlpulse-agent -e</code> بموضعها. أما المفتاح المكتوب خطأً فيُتجاهَل دون أي تنبيه، فقارن كتابته بهذه الصفحة.</li>
+      <li>يكتب المثبّت الملف مرة واحدة ولا يستبدله أبداً، فتبقى تعديلاتك بعد كل تحديث. وحيث يختلف ما يكتبه عن القيمة الافتراضية، يذكر المفتاح ذلك.</li>
+    </ul>
+  </section>
+  <nav class="toc" aria-label="الأقسام">
+    <ol>
+      <li><a href="#server">السيرفر</a></li>
+      <li><a href="#listen">أين يصل التطبيق إلى الوكيل</a></li>
+      <li><a href="#docker">الحاويات</a></li>
+      <li><a href="#systemd">الخدمات</a></li>
+      <li><a href="#smart">صحة الأقراص</a></li>
+      <li><a href="#backups">النسخ الاحتياطية</a></li>
+      <li><a href="#checks">الفحوص المخصّصة</a></li>
+      <li><a href="#cloudflared">نفق Cloudflare</a></li>
+      <li><a href="#terminal">الطرفية</a></li>
+      <li><a href="#files">متصفح الملفات</a></li>
+      <li><a href="#push">الإشعارات</a></li>
+      <li><a href="#privileged">ما يحتاج إلى root</a></li>
+      <li><a href="#readings">الاكتشاف والقراءات</a></li>
+    </ol>
+  </nav>
+  <h2 id="server">السيرفر</h2>
+  <dl class="keys">
+    <div id="name">
+      <dt><code lang="en" dir="ltr">name</code></dt>
+      <dd><p>الاسم الذي يعرضه التطبيق لهذا السيرفر، ويعلن به الوكيل عن نفسه في شبكتك. والاسم الفارغ يصير <code lang="en" dir="ltr">homelab</code>.</p>
+        <p class="kv"><span>الافتراضي</span> اسم السيرفر في نظامه (hostname)، وهو ما يكتبه المثبّت أيضاً</p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">name: nas</code></p></dd>
+    </div>
+    <div id="data_dir">
+      <dt><code lang="en" dir="ltr">data_dir</code></dt>
+      <dd><p>حيث يحفظ الوكيل قاعدة بياناته (السجل والهواتف المقترنة والتنبيهات) وشهادة TLS وأسراره المشفّرة. والخدمة المثبّتة لا تكتب في غيره، فاتركه كما هو.</p>
+        <p class="kv"><span>الافتراضي</span> <code lang="en" dir="ltr">/var/lib/hlpulse</code></p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">data_dir: /var/lib/hlpulse</code></p></dd>
+    </div>
+  </dl>
+  <h2 id="listen"><code lang="en" dir="ltr">listen</code> · أين يصل التطبيق إلى الوكيل</h2>
+  <dl class="keys">
+    <div id="listen.lan">
+      <dt><code lang="en" dir="ltr">lan</code></dt>
+      <dd><p>المنفذ الذي يتصل به التطبيق عبر TLS داخل شبكتك، بصيغة <code lang="en" dir="ltr">host:port</code>، ومن دون عنوان يستمع على كل العناوين. ويثبّت التطبيق شهادة الوكيل ببصمتها عند الاقتران.</p>
+        <p class="kv"><span>الافتراضي</span> <code lang="en" dir="ltr">":8443"</code></p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">lan: "192.168.1.20:8443"</code></p></dd>
+    </div>
+    <div id="listen.tunnel">
+      <dt><code lang="en" dir="ltr">tunnel</code></dt>
+      <dd><p>منفذ HTTP عادي على العنوان المحلي يستعمله cloudflared وحده للوصول عن بُعد، ولا يقبل طلباً إلا ومعه رمز Cloudflare Access الموقّع. والقيمة الفارغة توقفه.</p>
+        <p class="kv"><span>الافتراضي</span> <code lang="en" dir="ltr">"127.0.0.1:8444"</code></p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">tunnel: ""</code></p></dd>
+    </div>
+    <div id="listen.extra_hosts">
+      <dt><code lang="en" dir="ltr">extra_hosts</code></dt>
+      <dd><p>أسماء أو عناوين تُضاف إلى شهادة الوكيل، بجانب عناوين السيرفر التي يضيفها بنفسه. ويقرؤها مرة واحدة، حين ينشئ الوكيل الشهادة في أول تشغيل له.</p>
+        <p class="kv"><span>الافتراضي</span> <code lang="en" dir="ltr">[]</code></p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">extra_hosts: [nas.lan]</code></p></dd>
+    </div>
+  </dl>
+  <h2 id="docker"><code lang="en" dir="ltr">docker</code> · الحاويات</h2>
+  <dl class="keys">
+    <div id="docker.enabled">
+      <dt><code lang="en" dir="ltr">enabled</code></dt>
+      <dd><p>يعرض حاوياتك وسجلاتها وصورها في التطبيق. ولا يقرؤه المساعد إلا عند بدئه، فبعد تغييره <a href="#edit">أعد تشغيل المساعد أيضاً</a>.</p>
+        <p class="kv"><span>الافتراضي</span> <code lang="en" dir="ltr">true</code></p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">enabled: false</code></p></dd>
+    </div>
+    <div id="docker.socket">
+      <dt><code lang="en" dir="ltr">socket</code></dt>
+      <dd><p>مقبس خدمة Docker. ومع المساعد يمرّ الوكيل عبر الوسيط المصفّى الذي يقدّمه المساعد، وهذا المقبس هو ما خلفه. ولا يقرؤه المساعد إلا عند بدئه، فبعد تغييره <a href="#edit">أعد تشغيل المساعد أيضاً</a>.</p>
+        <p class="kv"><span>الافتراضي</span> <code lang="en" dir="ltr">/var/run/docker.sock</code></p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">socket: /run/docker.sock</code></p></dd>
+    </div>
+    <div id="docker.action_allowlist">
+      <dt><code lang="en" dir="ltr">action_allowlist</code></dt>
+      <dd><p>الحاويات التي يُسمح للتطبيق بتشغيلها وإيقافها وإعادة تشغيلها، بأسمائها، و<code lang="en" dir="ltr">"*"</code> تسمح بها كلها. أما غيرها فللمتابعة فقط.</p>
+        <p class="kv"><span>الافتراضي</span> <code lang="en" dir="ltr">["*"]</code></p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">action_allowlist: [jellyfin, nextcloud]</code></p></dd>
+    </div>
+  </dl>
+  <h2 id="systemd"><code lang="en" dir="ltr">systemd</code> · الخدمات</h2>
+  <dl class="keys">
+    <div id="systemd.enabled">
+      <dt><code lang="en" dir="ltr">enabled</code></dt>
+      <dd><p>يعرض الوحدات المذكورة في <code lang="en" dir="ltr">watch</code>، وكل وحدة فشلت.</p>
+        <p class="kv"><span>الافتراضي</span> <code lang="en" dir="ltr">true</code></p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">enabled: false</code></p></dd>
+    </div>
+    <div id="systemd.watch">
+      <dt><code lang="en" dir="ltr">watch</code></dt>
+      <dd><p>الوحدات التي يعرضها التطبيق، والوحدة الفاشلة تُعرض وإن لم تُذكر. والمثبّت يكتب <code lang="en" dir="ltr">ssh</code> و<code lang="en" dir="ltr">docker</code> و<code lang="en" dir="ltr">cron</code> وحدها.</p>
+        <p class="kv"><span>الافتراضي</span> <code lang="en" dir="ltr">[ssh.service, docker.service, cloudflared.service, fail2ban.service, smbd.service, cron.service]</code></p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">watch: [ssh.service, nginx.service]</code></p></dd>
+    </div>
+    <div id="systemd.action_allowlist">
+      <dt><code lang="en" dir="ltr">action_allowlist</code></dt>
+      <dd><p>الوحدات المراقبة التي يُسمح للتطبيق بتشغيلها وإيقافها وإعادة تشغيلها، و<code lang="en" dir="ltr">"*"</code> تسمح بكل وحدة مراقبة. ولا إجراء أبداً على وحدة خارج <code lang="en" dir="ltr">watch</code>.</p>
+        <p class="kv"><span>الافتراضي</span> <code lang="en" dir="ltr">["*"]</code></p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">action_allowlist: [nginx.service]</code></p></dd>
+    </div>
+  </dl>
+  <h2 id="smart"><code lang="en" dir="ltr">smart</code> · صحة الأقراص</h2>
+  <p>ليس في الملف الذي يكتبه المثبّت.</p>
+  <dl class="keys">
+    <div id="smart.enabled">
+      <dt><code lang="en" dir="ltr">enabled</code></dt>
+      <dd><p>يقرأ صحة كل قرص (SMART) بالأمر <code lang="en" dir="ltr">smartctl</code> من حزمة smartmontools.</p>
+        <p class="kv"><span>الافتراضي</span> <code lang="en" dir="ltr">true</code></p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">enabled: false</code></p></dd>
+    </div>
+    <div id="smart.prefix">
+      <dt><code lang="en" dir="ltr">prefix</code></dt>
+      <dd><p>بلا المساعد فقط (وضع sudo القديم): ما يشغّل <code lang="en" dir="ltr">smartctl</code> بصلاحيات root. ومع المساعد يشغّله المساعد.</p>
+        <p class="kv"><span>الافتراضي</span> <code lang="en" dir="ltr">["sudo", "-n"]</code></p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">prefix: []</code></p></dd>
+    </div>
+  </dl>
+  <h2 id="backups"><code lang="en" dir="ltr">backups</code> · النسخ الاحتياطية</h2>
+  <p>قائمة بملفات ختم، ملف لكل مهمة نسخ: تكتب المهمة الوقت في ملفها (بثواني Unix) أو تحدّث وقت تعديله فقط كلما نجحت، كأن تنتهي بالأمر <code lang="en" dir="ltr">date +%s &gt; /var/backups/.last-ok</code>. ويعرض التطبيق عمر كل نسخة، وتنبّهك قاعدة النسخ حين يتجاوز عمر إحداها حدّه. والقائمة فارغة افتراضياً، ويجب أن يقدر الوكيل على قراءة كل ملف.</p>
+  <pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="مثال: نسخة احتياطية">backups:
+  - { name: nightly, path: /var/backups/.last-ok, max_age_hours: 26 }</pre>
+  <dl class="keys">
+    <div id="backups.name">
+      <dt><code lang="en" dir="ltr">name</code></dt>
+      <dd><p>الاسم الذي يعرضه التطبيق للنسخة.</p>
+        <p class="kv"><span>الافتراضي</span> اسم الملف بلا النقطة التي في أوله</p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">name: nightly</code></p></dd>
+    </div>
+    <div id="backups.path">
+      <dt><code lang="en" dir="ltr">path</code></dt>
+      <dd><p>ملف الختم.</p>
+        <p class="kv"><span>الافتراضي</span> لا شيء، وهو مطلوب</p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">path: /var/backups/.last-ok</code></p></dd>
+    </div>
+    <div id="backups.max_age_hours">
+      <dt><code lang="en" dir="ltr">max_age_hours</code></dt>
+      <dd><p>أقصى عمر لآخر نجاح، بالساعات، قبل أن تُعدّ النسخة متأخرة، والصفر أو ما دونه يُعدّ 26.</p>
+        <p class="kv"><span>الافتراضي</span> <code lang="en" dir="ltr">26</code></p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">max_age_hours: 170</code></p></dd>
+    </div>
+  </dl>
+  <h2 id="checks"><code lang="en" dir="ltr">checks</code> · الفحوص المخصّصة</h2>
+  <p>فحوصك الخاصة، يجريها الوكيل على السيرفر. ويضيف التطبيق فحوص HTTP وTCP أيضاً، أما فحص الأمر فلا يأتي إلا من هذا الملف، فلا يستطيع التطبيق أبداً أن يجعل السيرفر ينفّذ أمراً. ويُعدّ الفحص فاشلاً بعد إخفاقين متتاليين، فتنبّهك قاعدة الفحوص الفاشلة. والقائمة فارغة افتراضياً. والفحص المكتوب خطأً يمنع الوكيل من العمل، ويسمّيه <code lang="en" dir="ltr">journalctl -u hlpulse-agent -e</code>.</p>
+  <pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="مثال: ثلاثة فحوص">checks:
+  - { name: Website, type: http, url: "https://example.com/health", expect_status: 200 }
+  - { name: Samba, type: tcp, address: "127.0.0.1:445", interval: 2m }
+  - { name: PostgreSQL, type: command, command: ["/usr/bin/pg_isready", "-q"], timeout: 10s }</pre>
+  <dl class="keys">
+    <div id="checks.name">
+      <dt><code lang="en" dir="ltr">name</code></dt>
+      <dd><p>ما يعرضه التطبيق، من 1 إلى 40 حرفاً.</p>
+        <p class="kv"><span>الافتراضي</span> لا شيء، وهو مطلوب</p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">name: Website</code></p></dd>
+    </div>
+    <div id="checks.type">
+      <dt><code lang="en" dir="ltr">type</code></dt>
+      <dd><p><code lang="en" dir="ltr">http</code> أو <code lang="en" dir="ltr">tcp</code> أو <code lang="en" dir="ltr">command</code>.</p>
+        <p class="kv"><span>الافتراضي</span> لا شيء، وهو مطلوب</p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">type: http</code></p></dd>
+    </div>
+    <div id="checks.url">
+      <dt><code lang="en" dir="ltr">url</code></dt>
+      <dd><p>في فحص <code lang="en" dir="ltr">http</code>: العنوان الذي يطلبه (<code lang="en" dir="ltr">http://</code> أو <code lang="en" dir="ltr">https://</code>). ولا يرى التطبيق ما فيه من اسم مستخدم وكلمة مرور ومعاملات استعلام سرية (<code lang="en" dir="ltr">?token=</code>)، بل يرى مكانها <code lang="en" dir="ltr">***</code>.</p>
+        <p class="kv"><span>الافتراضي</span> لا شيء</p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">url: "https://example.com/health"</code></p></dd>
+    </div>
+    <div id="checks.address">
+      <dt><code lang="en" dir="ltr">address</code></dt>
+      <dd><p>في فحص <code lang="en" dir="ltr">tcp</code>: بصيغة <code lang="en" dir="ltr">host:port</code>، وينجح الفحص حين يُفتح الاتصال.</p>
+        <p class="kv"><span>الافتراضي</span> لا شيء</p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">address: "127.0.0.1:5432"</code></p></dd>
+    </div>
+    <div id="checks.command">
+      <dt><code lang="en" dir="ltr">command</code></dt>
+      <dd><p>في فحص <code lang="en" dir="ltr">command</code>: البرنامج، ثم كل وسيط في عنصر مستقل، وينجح الفحص حين يخرج البرنامج بالرمز 0. ويعمل بحساب الوكيل (<code lang="en" dir="ltr">hlpulse</code>)، بلا صلاحيات root وعلى نظام ملفات للقراءة فقط، فيفشل كل أمر يحتاج إلى sudo. والعنصر الأول الذي فيه مسافة لا يعمل أبداً، ويعرض التطبيق الفحص إعداداً غير صالح.</p>
+        <p class="kv"><span>الافتراضي</span> لا شيء</p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">command: ["/usr/bin/pg_isready", "-q"]</code></p></dd>
+    </div>
+    <div id="checks.expect_status">
+      <dt><code lang="en" dir="ltr">expect_status</code></dt>
+      <dd><p>في فحص <code lang="en" dir="ltr">http</code>: رمز الحالة الذي ينجح به، من 100 إلى 599. ومع الصفر ينجح بأي رمز من 200 إلى 399.</p>
+        <p class="kv"><span>الافتراضي</span> <code lang="en" dir="ltr">0</code></p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">expect_status: 204</code></p></dd>
+    </div>
+    <div id="checks.insecure">
+      <dt><code lang="en" dir="ltr">insecure</code></dt>
+      <dd><p>في فحص <code lang="en" dir="ltr">http</code>: يقبل شهادة لا يمكن التحقق منها، كالشهادة الموقّعة ذاتياً.</p>
+        <p class="kv"><span>الافتراضي</span> <code lang="en" dir="ltr">false</code></p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">insecure: true</code></p></dd>
+    </div>
+    <div id="checks.interval">
+      <dt><code lang="en" dir="ltr">interval</code></dt>
+      <dd><p>المدة بين فحصين، من <code lang="en" dir="ltr">30s</code> إلى <code lang="en" dir="ltr">1h</code>: وما خرج عنهما يُؤخذ بأقرب الحدّين، إلا ما دون <code lang="en" dir="ltr">1s</code> فيُؤخذ القيمة الافتراضية <code lang="en" dir="ltr">1m</code>.</p>
+        <p class="kv"><span>الافتراضي</span> <code lang="en" dir="ltr">1m</code></p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">interval: 5m</code></p></dd>
+    </div>
+    <div id="checks.timeout">
+      <dt><code lang="en" dir="ltr">timeout</code></dt>
+      <dd><p>أقصى مدة للفحص الواحد، من <code lang="en" dir="ltr">1s</code> إلى <code lang="en" dir="ltr">15s</code>: وما زاد يُؤخذ <code lang="en" dir="ltr">15s</code>، وما دون <code lang="en" dir="ltr">1s</code> (مثل <code lang="en" dir="ltr">500ms</code>) يُؤخذ القيمة الافتراضية <code lang="en" dir="ltr">5s</code>.</p>
+        <p class="kv"><span>الافتراضي</span> <code lang="en" dir="ltr">5s</code></p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">timeout: 10s</code></p></dd>
+    </div>
+    <div id="checks.show_command">
+      <dt><code lang="en" dir="ltr">show_command</code></dt>
+      <dd><p>يسمح للتطبيق برؤية سطر أمر الفحص كاملاً، مع إخفاء بيانات الاعتماد المكتوبة بالصيغ الشائعة (<code lang="en" dir="ltr">-u user:pass</code> و<code lang="en" dir="ltr">--password x</code> و<code lang="en" dir="ltr">TOKEN=x</code> و<code lang="en" dir="ltr">Authorization: …</code>). ومن دونه لا يرى التطبيق إلا اسم البرنامج، فقد يحمل الأمر سراً بصيغة لا يعرفها أي نمط. ومعه يُحفظ سطر الأمر على كل هاتف مقترن، حتى هواتف القراءة فقط.</p>
+        <p class="kv"><span>الافتراضي</span> <code lang="en" dir="ltr">false</code></p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">show_command: true</code></p></dd>
+    </div>
+  </dl>
+  <h2 id="cloudflared"><code lang="en" dir="ltr">cloudflared</code> · نفق Cloudflare</h2>
+  <p>ما يقرؤه الوكيل من cloudflared للوصول عن بُعد: حالة النفق ومساراته في التطبيق. وليس في الملف الذي يكتبه المثبّت.</p>
+  <dl class="keys">
+    <div id="cloudflared.metrics_url">
+      <dt><code lang="en" dir="ltr">metrics_url</code></dt>
+      <dd><p>صفحة مقاييس cloudflared، ومنها يعرض التطبيق هل النفق متصل. والقيمة الفارغة توقفها.</p>
+        <p class="kv"><span>الافتراضي</span> <code lang="en" dir="ltr">"http://127.0.0.1:20241/metrics"</code></p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">metrics_url: "http://127.0.0.1:20242/metrics"</code></p></dd>
+    </div>
+    <div id="cloudflared.config_path">
+      <dt><code lang="en" dir="ltr">config_path</code></dt>
+      <dd><p>ملف إعدادات cloudflared نفسه، ومنه يسرد التطبيق مسارات النفق. وإن لم يقدر الوكيل على قراءته قرأه له المساعد.</p>
+        <p class="kv"><span>الافتراضي</span> <code lang="en" dir="ltr">/etc/cloudflared/config.yml</code></p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">config_path: /home/pi/.cloudflared/config.yml</code></p></dd>
+    </div>
+  </dl>
+  <h2 id="terminal"><code lang="en" dir="ltr">terminal</code> · الطرفية</h2>
+  <dl class="keys">
+    <div id="terminal.enabled">
+      <dt><code lang="en" dir="ltr">enabled</code></dt>
+      <dd><p>طرفية التطبيق، وهي صدفة دخول على السيرفر.</p>
+        <p class="kv"><span>الافتراضي</span> <code lang="en" dir="ltr">true</code></p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">enabled: false</code></p></dd>
+    </div>
+    <div id="terminal.user">
+      <dt><code lang="en" dir="ltr">user</code></dt>
+      <dd><p>الحساب الذي تفتح الطرفية صدفة دخوله عبر المساعد، والمثبّت يكتب الحساب الذي شغّله. وإن كان فارغاً بقيت الطرفية متوقفة، إلا أن يسمّي <code lang="en" dir="ltr">command</code> حساباً بالطريقة القديمة (<code lang="en" dir="ltr">sudo -n -u pi -i</code>).</p>
+        <p class="kv"><span>الافتراضي</span> <code lang="en" dir="ltr">""</code></p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">user: pi</code></p></dd>
+    </div>
+    <div id="terminal.command">
+      <dt><code lang="en" dir="ltr">command</code></dt>
+      <dd><p>بلا المساعد فقط (وضع sudo القديم): الأمر الذي تشغّله الطرفية. وإن كان فارغاً فتحت صدفة دخول حساب الوكيل نفسه.</p>
+        <p class="kv"><span>الافتراضي</span> <code lang="en" dir="ltr">[]</code></p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">command: ["sudo", "-n", "-u", "pi", "-i"]</code></p></dd>
+    </div>
+    <div id="terminal.idle_timeout">
+      <dt><code lang="en" dir="ltr">idle_timeout</code></dt>
+      <dd><p>ينهي الصدفة التي تبقى بلا هاتف متصل هذه المدة.</p>
+        <p class="kv"><span>الافتراضي</span> <code lang="en" dir="ltr">30m</code></p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">idle_timeout: 2h</code></p></dd>
+    </div>
+  </dl>
+  <h2 id="files"><code lang="en" dir="ltr">files</code> · متصفح الملفات</h2>
+  <p>للقراءة فقط، ومتوقف حتى تفعّله وتسرد جذوره. ولا يفتحه إلا هاتف مسؤول سمح له مسؤول بتصفح الملفات (الإعدادات › الأعضاء والأجهزة)، بعد بصمة.</p>
+  <pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="مثال: متصفح الملفات">files:
+  enabled: true
+  roots:
+    - { name: Home, path: /home/pi }
+    - { name: Logs, path: /var/log, user: syslog }</pre>
+  <dl class="keys">
+    <div id="files.enabled">
+      <dt><code lang="en" dir="ltr">enabled</code></dt>
+      <dd><p>يفعّل متصفح الملفات.</p>
+        <p class="kv"><span>الافتراضي</span> <code lang="en" dir="ltr">false</code></p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">enabled: true</code></p></dd>
+    </div>
+    <div id="files.roots">
+      <dt><code lang="en" dir="ltr">roots</code></dt>
+      <dd><p>المجلدات التي يعرضها بكل ما تحتها، ويُقرأ كل منها عبر المساعد بحساب مالكه أو بحساب <code lang="en" dir="ltr">user</code>، لا بحساب root أبداً. والجذر المكتوب خطأً يُترك ويذكر سجل الوكيل السبب، ولا يمنع الوكيل من العمل أبداً.</p>
+        <p class="kv"><span>الافتراضي</span> <code lang="en" dir="ltr">[]</code></p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">roots: [{ name: Home, path: /home/pi }]</code></p></dd>
+    </div>
+  </dl>
+  <h3>كل جذر</h3>
+  <dl class="keys">
+    <div id="files.roots.name">
+      <dt><code lang="en" dir="ltr">name</code></dt>
+      <dd><p>ما يعرضه التطبيق، من 1 إلى 64 حرفاً بلا شرطة مائلة. ولا يشترك جذران في اسم: يبقى للأول منهما.</p>
+        <p class="kv"><span>الافتراضي</span> اسم المجلد</p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">name: Photos</code></p></dd>
+    </div>
+    <div id="files.roots.path">
+      <dt><code lang="en" dir="ltr">path</code></dt>
+      <dd><p>المجلد، بمسار مطلق.</p>
+        <p class="kv"><span>الافتراضي</span> لا شيء، وهو مطلوب</p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">path: /srv/photos</code></p></dd>
+    </div>
+    <div id="files.roots.user">
+      <dt><code lang="en" dir="ltr">user</code></dt>
+      <dd><p>الحساب الذي تُقرأ به ملفاته، ولا يكون root أبداً: فالمجلد الذي يملكه root يحتاج إلى حساب هنا.</p>
+        <p class="kv"><span>الافتراضي</span> مالك المجلد</p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">user: syslog</code></p></dd>
+    </div>
+  </dl>
+  <h2 id="push"><code lang="en" dir="ltr">push</code> · الإشعارات</h2>
+  <dl class="keys">
+    <div id="push.relay_url">
+      <dt><code lang="en" dir="ltr">relay_url</code></dt>
+      <dd><p>المرحّل الذي يوصل التنبيهات إلى هواتفك إشعاراتٍ مشفّرة من طرف إلى طرف، فلا يقرؤها أبداً. وإن كان فارغاً لم يُرسل أي إشعار، وبقي Telegram يعمل. والمثبّت يكتب <code lang="en" dir="ltr">"https://pulse-relay.aldaghir.com"</code>.</p>
+        <p class="kv"><span>الافتراضي</span> <code lang="en" dir="ltr">""</code></p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">relay_url: "https://relay.example.com"</code></p></dd>
+    </div>
+  </dl>
+  <h2 id="privileged"><code lang="en" dir="ltr">privileged</code> · ما يحتاج إلى root</h2>
+  <p>صحة الأقراص وحالة الجدار الناري والإجراءات على الوحدات وإعادة التشغيل وصدفة الدخول في الطرفية تحتاج إلى root. فتمرّ عبر المساعد <code lang="en" dir="ltr">hlpulse-helper.service</code>، الذي يتحقق من كل طلب مقابل هذا الملف ويعيد قراءته كل مرة (إلا أربعة مفاتيح <a href="#edit">لا يقرؤها إلا عند بدئه</a>)، أما الوكيل نفسه فلا يملك صلاحيات sudo.</p>
+  <dl class="keys">
+    <div id="privileged.helper">
+      <dt><code lang="en" dir="ltr">helper</code></dt>
+      <dd><p>مقبس المساعد. وإن كان فارغاً استعمل الوكيل مقبس المساعد المثبّت إن كان يعمل، و<code lang="en" dir="ltr">off</code> تعيد وضع sudo القديم. والمثبّت يكتب <code lang="en" dir="ltr">/run/hlpulse-helper/helper.sock</code>. ولا يقرؤه المساعد إلا عند بدئه، فبعد تغييره <a href="#edit">أعد تشغيل المساعد أيضاً</a>.</p>
+        <p class="kv"><span>الافتراضي</span> <code lang="en" dir="ltr">""</code></p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">helper: "off"</code></p></dd>
+    </div>
+    <div id="privileged.agent_user">
+      <dt><code lang="en" dir="ltr">agent_user</code></dt>
+      <dd><p>الحساب الوحيد الذي يقبل المساعد طلباته. ولا يقرؤه المساعد إلا عند بدئه، فبعد تغييره <a href="#edit">أعد تشغيل المساعد أيضاً</a>.</p>
+        <p class="kv"><span>الافتراضي</span> <code lang="en" dir="ltr">hlpulse</code></p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">agent_user: hlpulse</code></p></dd>
+    </div>
+    <div id="privileged.prefix">
+      <dt><code lang="en" dir="ltr">prefix</code></dt>
+      <dd><p>بلا المساعد فقط (وضع sudo القديم): ما يشغّل الأوامر التي تحتاج إلى root.</p>
+        <p class="kv"><span>الافتراضي</span> <code lang="en" dir="ltr">["sudo", "-n"]</code></p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">prefix: ["sudo", "-n"]</code></p></dd>
+    </div>
+    <div id="privileged.reboot">
+      <dt><code lang="en" dir="ltr">reboot</code></dt>
+      <dd><p>الأمر الذي يعيد تشغيل السيرفر من التطبيق. ومع المساعد، كما يعدّه المثبّت، لا يعمل إلا الافتراضي: فالمساعد يرفض أي أمر غيره، مع أن التطبيق يكون قد أُبلغ بجدولته، ويذكر سجل الوكيل السبب. ولا يعمل أمر آخر إلا بلا المساعد (<code lang="en" dir="ltr">helper: "off"</code>)، عبر <code lang="en" dir="ltr">prefix</code>. والقائمة الفارغة، <code lang="en" dir="ltr">[]</code>، تمنع التطبيق من إعادة تشغيل السيرفر في الوضعين، أما حذف السطر فيُبقي القيمة الافتراضية.</p>
+        <p class="kv"><span>الافتراضي</span> <code lang="en" dir="ltr">["systemctl", "reboot"]</code></p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">reboot: []</code></p></dd>
+    </div>
+    <div id="privileged.shutdown">
+      <dt><code lang="en" dir="ltr">shutdown</code></dt>
+      <dd><p>الأمر الذي يطفئ السيرفر من التطبيق، وحكمه حكم <code lang="en" dir="ltr">reboot</code>: مع المساعد لا يعمل إلا الافتراضي، ولا يعمل غيره إلا بلا المساعد، و<code lang="en" dir="ltr">[]</code> تمنعه في الوضعين.</p>
+        <p class="kv"><span>الافتراضي</span> <code lang="en" dir="ltr">["systemctl", "poweroff"]</code></p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">shutdown: []</code></p></dd>
+    </div>
+  </dl>
+  <h2 id="readings">الاكتشاف والقراءات</h2>
+  <p>أما <code lang="en" dir="ltr">sample_every</code> و<code lang="en" dir="ltr">persist_every</code> فليسا في الملف الذي يكتبه المثبّت.</p>
+  <dl class="keys">
+    <div id="mdns">
+      <dt><code lang="en" dir="ltr">mdns</code></dt>
+      <dd><p>يعلن الوكيل عن نفسه في شبكتك (mDNS)، فيجده خيار «قريب» في التطبيق.</p>
+        <p class="kv"><span>الافتراضي</span> <code lang="en" dir="ltr">true</code></p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">mdns: false</code></p></dd>
+    </div>
+    <div id="sample_every">
+      <dt><code lang="en" dir="ltr">sample_every</code></dt>
+      <dd><p>المدة بين قراءتين للعرض الحي، وما دون <code lang="en" dir="ltr">1s</code> يُؤخذ <code lang="en" dir="ltr">2s</code>.</p>
+        <p class="kv"><span>الافتراضي</span> <code lang="en" dir="ltr">2s</code></p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">sample_every: 5s</code></p></dd>
+    </div>
+    <div id="persist_every">
+      <dt><code lang="en" dir="ltr">persist_every</code></dt>
+      <dd><p>المدة بين حفظين في السجل، وكل حفظ متوسط القراءات منذ سابقه، وما دون <code lang="en" dir="ltr">sample_every</code> يُؤخذ <code lang="en" dir="ltr">10s</code>.</p>
+        <p class="kv"><span>الافتراضي</span> <code lang="en" dir="ltr">10s</code></p>
+        <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">persist_every: 30s</code></p></dd>
+    </div>
+  </dl>
+</article>
+</main>
+<!-- @footer -->
+<footer class="wide foot">
+  <div class="foot-links">
+    <div class="foot-group">
+      <h2>التطبيق</h2>
+      <ul>
+        <li><a href="../" aria-current="true">أدلة الإعداد</a></li>
+        <li><a href="../../pricing/">الأسعار</a></li>
+        <li><a href="../../changelog/">سجل التغييرات</a></li>
+        <li><a href="../../roadmap/">خارطة الطريق</a></li>
+      </ul>
+    </div>
+    <div class="foot-group">
+      <h2>المشروع</h2>
+      <ul>
+        <li><a href="../../about/">من نحن</a></li>
+        <li><a href="../../source/">الكود المصدري</a></li>
+        <li><a href="../../press/">حقيبة الصحافة</a></li>
+        <li><a href="../../about/#contact">تواصل معنا</a></li>
+      </ul>
+    </div>
+    <div class="foot-group">
+      <h2>السياسات</h2>
+      <ul>
+        <li><a href="../../security/">الأمان</a></li>
+        <li><a href="../../privacy/">سياسة الخصوصية</a></li>
+        <li><a href="../../terms/">شروط الاستخدام</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot-copy"><span dir="ltr">© 2026 Aldaghir</span></p>
+</footer>
+<!-- /@footer -->
+</body>
+</html>

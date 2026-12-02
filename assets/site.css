@@ -265,7 +265,7 @@ pre:focus-visible { border-radius: 10px; } /* it takes focus to scroll sideways 
 /* ── Long pages: the guides, the privacy policy, the terms, the source code. A page of the log book: no
    card, a title block over a rule, hairlines between sections. */
 .card { padding-block: clamp(28px, 6vw, 56px) 0; }
-.card > h1 { padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--ink); }
+.card > h1 { padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--ink); overflow-wrap: break-word; }
 .card > h1 + p, .card > .meta + p { font-size: 18px; color: var(--ink-2); }
 .card h2 { padding-top: 22px; border-top: 1px solid var(--rule); }
 .card h1 + h2, .card .summary h2, .card .needs h2, .card .steps h2 { padding-top: 0; border-top: 0; }
@@ -475,6 +475,22 @@ html[lang="ar"] .needs-list .opt { font: 600 14px/1.6 var(--sans); letter-spacin
 .ds dd b { color: var(--ink); }
 .ds-id { flex: none; color: var(--muted); font: 400 13px/1.6 var(--mono); letter-spacing: .04em; }
 @media (min-width: 640px) { .ds > div { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+/* The agent's configuration reference (E9-01's D1): a ruled line for each key, as the Data safety answers, its
+   name in the log's face beside what it does once both fit; under the text, its default and an example after
+   small labels, as the needs list's. */
+.keys { margin: 14px 0 0; border-top: 1px solid var(--ink); }
+.keys > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px 24px; padding-block: 14px; border-bottom: 1px solid var(--rule); scroll-margin-top: 16px; }
+.keys dt code { font-size: 15px; color: var(--ink); overflow-wrap: anywhere; }
+.keys dd { margin: 0; color: var(--ink-2); }
+.keys dd p { margin: 0; }
+.keys dd p + .kv { margin-top: 8px; }
+.keys .kv + .kv { margin-top: 2px; }
+.keys .kv code { color: var(--ink); }
+.keys .kv span { margin-inline-end: 6px; color: var(--muted); font: 12.5px/1.6 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+html[lang="ar"] .keys .kv span { font: 600 14px/1.6 var(--sans); letter-spacing: 0; }
+.card > h2 > code { font-size: .8em; }
+.card > h3 { margin: 26px 0 0; font-size: 18px; }
+@media (min-width: 640px) { .keys > div { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); } }
 
 /* 04 Security: the title holds its place while the guards scroll past it (a wide screen). */
 .guard-band .wide { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px 64px; }
