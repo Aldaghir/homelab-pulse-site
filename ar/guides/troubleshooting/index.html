@@ -184,7 +184,7 @@
     <dt>Docker غير متاح على هذا السيرفر</dt>
     <dd>Docker غير مثبّت أو لا يعمل، أو لا يصل الوكيل إلى مقبسه. تحقق منه بالأمر <code lang="en" dir="ltr">systemctl status docker</code>، ومن أن <code lang="en" dir="ltr">docker.socket</code> في <a href="../configuration/#docker">إعدادات الوكيل</a> يسمّي مقبسه. وبعد تغيير هذا المفتاح أعد تشغيل المساعد ثم الوكيل: <code lang="en" dir="ltr">sudo systemctl restart hlpulse-helper</code>، ثم <code lang="en" dir="ltr">sudo systemctl restart hlpulse-agent</code>.</dd>
     <dt>تعذّر الوصول إلى systemd</dt>
-    <dd>لا يستطيع الوكيل مخاطبة systemd عبر D-Bus النظام، وهو يحتاجه، وغالباً بسبب حاوية أو صلاحيات. ويقول سجله المزيد: <code lang="en" dir="ltr">journalctl -u hlpulse-agent -e</code>.</dd>
+    <dd>لا يستطيع الوكيل مخاطبة systemd عبر D-Bus النظام، وهو يحتاجه، وغالباً بسبب حاوية أو صلاحيات. ويقول سجله المزيد: <code lang="en" dir="ltr">journalctl -u hlpulse-agent -e</code>. أو يكون systemd مطفأً في إعدادات الوكيل: اجعل <code lang="en" dir="ltr">systemd.enabled</code> يساوي <code lang="en" dir="ltr">true</code> في <a href="../configuration/#systemd">إعدادات الوكيل</a>، ثم أعد تشغيله.</dd>
     <dt>الطرفية معطّلة على هذا السيرفر</dt>
     <dd>للأمان، تبقى الطرفية مطفأة ما لم يفعّلها مالك السيرفر: فعّل <code lang="en" dir="ltr">terminal.enabled</code> في <a href="../configuration/#terminal">إعدادات الوكيل</a>، ثم أعد تشغيله.</dd>
     <dt>الطرفية تتطلب صلاحية المسؤول</dt>

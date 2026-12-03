@@ -169,7 +169,7 @@
     <dt>تحديث الوكيل</dt>
     <dd>شغّل أمر التثبيت مرة أخرى، ويقول دليل <a href="../update-agent/">حدّث الوكيل</a> ما يبقى بعده.</dd>
     <dt>إزالة الوكيل</dt>
-    <dd>شغّل أمر التثبيت مع إضافة <code lang="en" dir="ltr">--uninstall</code>: <code lang="en" dir="ltr">curl -fsSL …/install.sh | sudo sh -s -- --uninstall</code>، فيوقف الوكيل ويزيله. تبقى بياناته في <code lang="en" dir="ltr">/var/lib/hlpulse</code> وإعداداته في <code lang="en" dir="ltr">/etc/hlpulse</code> حتى تحذفها بنفسك.</dd>
+    <dd>شغّل أمر التثبيت مع إضافة <code lang="en" dir="ltr">--uninstall</code>: <code lang="en" dir="ltr">curl -fsSL …/install.sh | sudo sh -s -- --uninstall</code>، فيوقف الوكيل ويزيله. تبقى بياناته في <code lang="en" dir="ltr">/var/lib/hlpulse</code> وإعداداته في <code lang="en" dir="ltr">/etc/hlpulse</code> وحساب <code lang="en" dir="ltr">hlpulse</code> الذي كان يعمل به حتى تحذفها بنفسك: <code lang="en" dir="ltr">sudo rm -rf /var/lib/hlpulse /etc/hlpulse</code> ثم <code lang="en" dir="ltr">sudo userdel hlpulse</code>. وإن ثبّته من حزمة <code lang="en" dir="ltr">.deb</code> فإن <code lang="en" dir="ltr">sudo apt purge hlpulse-agent</code> يزيل ذلك كله.</dd>
   </dl>
   <p>ولغير ذلك: <a href="../troubleshooting/">استكشاف الأعطال وإصلاحها</a>.</p>
 </article>

@@ -155,7 +155,7 @@
     <dt>Docker isn't available on this server</dt>
     <dd>Docker isn’t installed or isn’t running, or the agent can’t reach its socket. Check it with <code>systemctl status docker</code>, and that <code>docker.socket</code> in <a href="../configuration/#docker">the agent’s settings</a> names it. After changing that key, restart the helper, then the agent: <code>sudo systemctl restart hlpulse-helper</code>, then <code>sudo systemctl restart hlpulse-agent</code>.</dd>
     <dt>systemd isn't reachable</dt>
-    <dd>The agent can’t talk to systemd over the system D-Bus, which it needs, often because of a container or permissions. Its log says more: <code>journalctl -u hlpulse-agent -e</code>.</dd>
+    <dd>The agent can’t talk to systemd over the system D-Bus, which it needs, often because of a container or permissions. Its log says more: <code>journalctl -u hlpulse-agent -e</code>. Or systemd is off in the agent’s settings: set <code>systemd.enabled</code> to <code>true</code> in <a href="../configuration/#systemd">the agent’s settings</a>, then restart the agent.</dd>
     <dt>The terminal is disabled on this server</dt>
     <dd>For safety, the terminal stays off unless the server’s owner turns it on: set <code>terminal.enabled</code> in <a href="../configuration/#terminal">the agent’s settings</a>, then restart the agent.</dd>
     <dt>Terminal needs admin access</dt>
