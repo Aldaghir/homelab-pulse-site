@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<!-- @head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Update the agent · Homelab Pulse</title>
+<meta name="description" content="Update the Homelab Pulse agent on your server with the same command that installed it: your settings and paired phones stay as they are.">
+<meta name="theme-color" content="#F3F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1113" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/changa-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/changa-arabic-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://pulse.aldaghir.com/guides/update-agent/">
+<link rel="alternate" hreflang="en" href="https://pulse.aldaghir.com/guides/update-agent/">
+<link rel="alternate" hreflang="ar" href="https://pulse.aldaghir.com/ar/guides/update-agent/">
+<link rel="alternate" hreflang="x-default" href="https://pulse.aldaghir.com/guides/update-agent/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Homelab Pulse">
+<meta property="og:title" content="Update the agent · Homelab Pulse">
+<meta property="og:description" content="Update the Homelab Pulse agent on your server with the same command that installed it: your settings and paired phones stay as they are.">
+<meta property="og:url" content="https://pulse.aldaghir.com/guides/update-agent/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:image" content="https://pulse.aldaghir.com/assets/og-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A phone showing the Homelab Pulse dashboard, a server's alerts, processor, memory, temperature, storage and network, beside the app's name and the words: Your home server in your pocket">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Update the agent · Homelab Pulse">
+<meta name="twitter:description" content="Update the Homelab Pulse agent on your server with the same command that installed it: your settings and paired phones stay as they are.">
+<meta name="twitter:image" content="https://pulse.aldaghir.com/assets/og-en.jpg">
+<meta name="twitter:image:alt" content="A phone showing the Homelab Pulse dashboard, a server's alerts, processor, memory, temperature, storage and network, beside the app's name and the words: Your home server in your pocket">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Setup guides",
+      "item": "https://pulse.aldaghir.com/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Update the agent",
+      "item": "https://pulse.aldaghir.com/guides/update-agent/"
+    }
+  ]
+}
+</script>
+<!-- /@head -->
+</head>
+<body>
+<!-- @header -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="wide top">
+  <a class="brand" href="../../"><img src="../../assets/icon.svg" alt="" role="presentation" width="34" height="34"><span dir="ltr">Homelab Pulse</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="../../#features">Features</a>
+    <a href="../../#how">How it works</a>
+    <a href="../../security/">Security</a>
+    <a href="../../pricing/">Pricing</a>
+    <a href="../" aria-current="true">Guides</a>
+    <a href="../../download/">Download</a>
+    <a href="../../support/">Support</a>
+  </nav>
+  <a class="lang" href="../../ar/guides/update-agent/" hreflang="ar" lang="ar">العربية</a>
+  <details class="menu">
+    <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="cross" d="M6 6l12 12M18 6L6 18"/></svg><span class="sr">Menu</span></summary>
+    <nav aria-label="Main">
+      <a href="../../#features">Features</a>
+      <a href="../../#how">How it works</a>
+      <a href="../../security/">Security</a>
+      <a href="../../pricing/">Pricing</a>
+      <a href="../" aria-current="true">Guides</a>
+      <a href="../../download/">Download</a>
+      <a href="../../support/">Support</a>
+    </nav>
+  </details>
+</header>
+<!-- /@header -->
+<main id="main" tabindex="-1" class="wrap">
+<article class="card">
+  <p class="crumbs"><a href="../">Setup guides</a></p>
+  <h1>Update the agent</h1>
+  <p class="lead">The agent updates the way it installs: run the install command again on your server. It replaces the agent with the latest release, keeps your settings and your paired phones, and restarts it. Nothing changes in the app, which can’t update the agent itself.</p>
+  <section class="needs" aria-labelledby="needs">
+    <h2 id="needs">You need</h2>
+    <ul>
+      <li>The agent, installed with the install command. Installed it from the <code>.deb</code> package? See <a href="#deb">the package</a> below.</li>
+      <li>An account that can use <code>sudo</code> on the server.</li>
+    </ul>
+  </section>
+  <ol class="steps">
+    <li>
+      <h2>See which version you have</h2>
+      <p>In the app, <strong>Settings → About</strong> shows the <strong>Agent version</strong> of the server you have open. On the server, this prints it with the API version it speaks:</p>
+      <pre tabindex="0" role="region" aria-label="Version command">hlpulse-agent version</pre>
+    </li>
+    <li>
+      <h2>Run the install command again</h2>
+      <p>Paste it into a terminal on the server:</p>
+      <pre tabindex="0" role="region" aria-label="Install command">curl -fsSL https://github.com/Aldaghir/homelab-pulse/releases/latest/download/install.sh | sudo sh</pre><p class="prelaunch" data-prelaunch>This command goes live with the first public release, coming soon. <a href="mailto:android@aldaghir.com?subject=Notify%20me%20when%20Homelab%20Pulse%20launches">Get notified</a></p>
+      <p>It downloads the latest release and installs it only once its signature and checksum check out (<code>Signature and checksum verified</code>). Then it replaces <code>/usr/bin/hlpulse-agent</code>, restarts the services <code>hlpulse-helper</code> and <code>hlpulse-agent</code>, and prints the new version after <code>Installed</code>.</p>
+    </li>
+    <li>
+      <h2>Leave the new pairing code</h2>
+      <p>The command ends as it did the first time, with a QR code and a pairing code under <code>Running. In the Homelab Pulse app, tap Add a server → Scan QR code, and scan:</code>. Your phones are still paired, so there is nothing to scan: the code is only for adding another phone, and it works once.</p>
+    </li>
+    <li>
+      <h2>Check the app</h2>
+      <p>The app reads the agent’s version each time it connects, so <strong>Settings → About</strong> shows the new one. If the dashboard asked you to update, tap <strong>Try again</strong>.</p>
+    </li>
+  </ol>
+  <h2 id="keeps">What an update keeps</h2>
+  <ul>
+    <li><strong>Your settings.</strong> <code>/etc/hlpulse/agent.yaml</code> is written only when it is missing or empty, so the command prints <code>kept /etc/hlpulse/agent.yaml</code>. A key a new version adds takes its default until you add it: the <a href="../configuration/">configuration reference</a> lists every key.</li>
+    <li><strong>Your phones, alert rules and integrations,</strong> with the history, in <code>/var/lib/hlpulse</code>, which the update does not touch. The server’s key is there too, so its fingerprint stays the same and the app connects as before.</li>
+    <li><strong>Not an edit to the service files.</strong> The three files in <code>/etc/systemd/system</code>, <code>hlpulse-agent.service</code>, <code>hlpulse-helper.service</code> and <code>hlpulse-helper.socket</code>, are written again on every install.</li>
+  </ul>
+  <h2 id="asks">When the app asks for it</h2>
+  <p>When the agent is older than the app supports, the dashboard shows <strong>Update the agent on your server</strong> instead of the server’s data, with the version on the server, the versions the app supports, and the install command under <strong>Run on the server:</strong>. Tap <strong>Copy command</strong>, run it on the server, then tap <strong>Try again</strong>. The other way round, an agent newer than the app, the app shows <strong>Update Homelab Pulse</strong>: update the app instead.</p>
+  <h2 id="deb">Installed from the .deb package</h2>
+  <p>Download the newer package for your server from the same release, <code>hlpulse-agent_&lt;version&gt;_arm64.deb</code> or <code>…_amd64.deb</code>, and install it over the old one with apt:</p>
+  <pre tabindex="0" role="region" aria-label="Package update command">sudo apt-get install ./hlpulse-agent_&lt;version&gt;_arm64.deb</pre>
+  <p>Its scripts keep <code>/etc/hlpulse/agent.yaml</code> and <code>/var/lib/hlpulse</code> and restart both services. Its closing line, <code>run 'sudo -u hlpulse hlpulse-agent pair' to pair the app</code>, is for a first install: your phones stay paired.</p>
+  <h2 id="trouble">If something goes wrong</h2>
+  <dl class="trouble">
+    <dt><code>the agent failed to start: journalctl -u hlpulse-agent</code></dt>
+    <dd>Run <code>journalctl -u hlpulse-agent -e</code>: its latest lines say why, such as a value in <code>agent.yaml</code> the new version can’t read, and where. Fix it, then <code>sudo systemctl restart hlpulse-agent</code>.</dd>
+    <dt><code>… is not signed by the Homelab Pulse release workflow: not installing</code>, or <code>… does not match the signed checksum: not installing</code></dt>
+    <dd>What was downloaded is not the release as it was published, so nothing was installed and the agent you had keeps running. Run the command again later, and don’t install that download by hand.</dd>
+    <dt>The app says <strong>The server’s identity changed</strong></dt>
+    <dd>An update keeps the fingerprint; it changes only when <code>/var/lib/hlpulse</code> was deleted, as after removing the agent and its data. If you did that, remove the server from the app and pair again. If you didn’t, don’t pair: something else may be answering at that address.</dd>
+    <dt>Anything else</dt>
+    <dd><a href="../troubleshooting/">Troubleshooting</a> goes through the app’s and the agent’s messages one by one.</dd>
+  </dl>
+</article>
+</main>
+<!-- @footer -->
+<footer class="wide foot">
+  <div class="foot-links">
+    <div class="foot-group">
+      <h2>The app</h2>
+      <ul>
+        <li><a href="../" aria-current="true">Setup guides</a></li>
+        <li><a href="../../download/">Download</a></li>
+        <li><a href="../../pricing/">Pricing</a></li>
+        <li><a href="../../changelog/">Changelog</a></li>
+        <li><a href="../../roadmap/">Roadmap</a></li>
+      </ul>
+    </div>
+    <div class="foot-group">
+      <h2>The project</h2>
+      <ul>
+        <li><a href="../../about/">About</a></li>
+        <li><a href="../../source/">Source Code</a></li>
+        <li><a href="../../support/">Support</a></li>
+        <li><a href="../../press/">Press kit</a></li>
+        <li><a href="../../about/#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="foot-group">
+      <h2>Policies</h2>
+      <ul>
+        <li><a href="../../security/">Security</a></li>
+        <li><a href="../../privacy/">Privacy Policy</a></li>
+        <li><a href="../../terms/">Terms of Use</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot-copy"><span dir="ltr">© 2026 Aldaghir</span></p>
+</footer>
+<!-- /@footer -->
+</body>
+</html>

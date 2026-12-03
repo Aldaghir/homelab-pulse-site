@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<!-- @head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تصفّح ملفات سيرفرك · Homelab Pulse</title>
+<meta name="description" content="فعّل متصفح الملفات في الوكيل، وهو للقراءة فقط: اختر المجلدات التي يعرضها، واسمح لهاتف مشرف، وافتحها من التطبيق بعد البصمة.">
+<meta name="theme-color" content="#F3F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1113" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="manifest" href="../../../ar/site.webmanifest">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="preload" href="../../../assets/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/plex-arabic-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/changa-arabic-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/changa-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://pulse.aldaghir.com/ar/guides/files/">
+<link rel="alternate" hreflang="en" href="https://pulse.aldaghir.com/guides/files/">
+<link rel="alternate" hreflang="ar" href="https://pulse.aldaghir.com/ar/guides/files/">
+<link rel="alternate" hreflang="x-default" href="https://pulse.aldaghir.com/guides/files/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Homelab Pulse">
+<meta property="og:title" content="تصفّح ملفات سيرفرك · Homelab Pulse">
+<meta property="og:description" content="فعّل متصفح الملفات في الوكيل، وهو للقراءة فقط: اختر المجلدات التي يعرضها، واسمح لهاتف مشرف، وافتحها من التطبيق بعد البصمة.">
+<meta property="og:url" content="https://pulse.aldaghir.com/ar/guides/files/">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://pulse.aldaghir.com/assets/og-ar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="هاتف يعرض لوحة Homelab Pulse بتنبيهات السيرفر والمعالج والذاكرة والحرارة والتخزين والشبكة، بجانب اسم التطبيق وعبارة: سيرفرك المنزلي في جيبك">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="تصفّح ملفات سيرفرك · Homelab Pulse">
+<meta name="twitter:description" content="فعّل متصفح الملفات في الوكيل، وهو للقراءة فقط: اختر المجلدات التي يعرضها، واسمح لهاتف مشرف، وافتحها من التطبيق بعد البصمة.">
+<meta name="twitter:image" content="https://pulse.aldaghir.com/assets/og-ar.jpg">
+<meta name="twitter:image:alt" content="هاتف يعرض لوحة Homelab Pulse بتنبيهات السيرفر والمعالج والذاكرة والحرارة والتخزين والشبكة، بجانب اسم التطبيق وعبارة: سيرفرك المنزلي في جيبك">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "أدلة الإعداد",
+      "item": "https://pulse.aldaghir.com/ar/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "تصفّح ملفات سيرفرك",
+      "item": "https://pulse.aldaghir.com/ar/guides/files/"
+    }
+  ]
+}
+</script>
+<!-- /@head -->
+</head>
+<body>
+<!-- @header -->
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="wide top">
+  <a class="brand" href="../../"><img src="../../../assets/icon.svg" alt="" role="presentation" width="34" height="34"><span dir="ltr">Homelab Pulse</span></a>
+  <nav class="nav" aria-label="الرئيسي">
+    <a href="../../#features">المزايا</a>
+    <a href="../../#how">كيف يعمل</a>
+    <a href="../../security/">الأمان</a>
+    <a href="../../pricing/">الأسعار</a>
+    <a href="../" aria-current="true">الأدلة</a>
+    <a href="../../download/">التنزيل</a>
+    <a href="../../support/">الدعم</a>
+  </nav>
+  <a class="lang" href="../../../guides/files/" hreflang="en" lang="en">English</a>
+  <details class="menu">
+    <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="cross" d="M6 6l12 12M18 6L6 18"/></svg><span class="sr">القائمة</span></summary>
+    <nav aria-label="الرئيسي">
+      <a href="../../#features">المزايا</a>
+      <a href="../../#how">كيف يعمل</a>
+      <a href="../../security/">الأمان</a>
+      <a href="../../pricing/">الأسعار</a>
+      <a href="../" aria-current="true">الأدلة</a>
+      <a href="../../download/">التنزيل</a>
+      <a href="../../support/">الدعم</a>
+    </nav>
+  </details>
+</header>
+<!-- /@header -->
+<main id="main" tabindex="-1" class="wrap">
+<article class="card">
+  <p class="crumbs"><a href="../">أدلة الإعداد</a></p>
+  <h1>تصفّح ملفات سيرفرك</h1>
+  <p class="lead">يعرض متصفح الملفات المجلدات التي تختارها على سيرفرك، لتتصفحها وتعاينها وتنزّلها من هاتف مسؤول. وهو للقراءة فقط: لا شيء على السيرفر يُعدَّل أو يُنقل أو يُحذف من التطبيق، وتُسجَّل كل معاينة وتنزيل في سجل التدقيق.</p>
+  <section class="needs" aria-labelledby="needs">
+    <h2 id="needs">تحتاج إلى</h2>
+    <ul>
+      <li>ميزات <a href="../../pricing/">Pro</a> في نسخة التطبيق من Google Play.</li>
+      <li>الوكيل، <a href="../install-agent/">مثبّتاً ومقترناً بهاتفك</a>، وهاتفاً مسؤولاً.</li>
+      <li>حساباً يملك صلاحية <code lang="en" dir="ltr">sudo</code> على السيرفر.</li>
+    </ul>
+  </section>
+  <ol class="steps">
+    <li>
+      <h2>اختر المجلدات</h2>
+      <p>افتح إعدادات الوكيل بصلاحية root بالأمر <code lang="en" dir="ltr">sudo nano /etc/hlpulse/agent.yaml</code>. وتحت <code lang="en" dir="ltr">files</code> اجعل <code lang="en" dir="ltr">enabled</code> تساوي <code lang="en" dir="ltr">true</code>، واذكر المجلدات التي يُسمح بعرضها، وكل مجلد يُعرض بكل ما تحته:</p>
+      <pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="مثال: متصفح الملفات">files:
+  enabled: true
+  roots:
+    - { name: Home, path: /home/pi }
+    - { name: Logs, path: /var/log, user: syslog }</pre>
+      <p>يُقرأ كل مجلد بهوية مالكه، لا بصلاحيات root أبداً، فالمجلد الذي يملكه root يحتاج المفتاح <code lang="en" dir="ltr">user</code>، أي الحساب الذي يُقرأ به. والمفتاح <code lang="en" dir="ltr">name</code> هو الاسم الذي يعرضه التطبيق. وتجد كل مفتاح في <a href="../configuration/#files">مرجع الإعدادات</a>.</p>
+    </li>
+    <li>
+      <h2>أعد تشغيل الوكيل</h2>
+      <p>يقرّر الوكيل عند بدئه هل يعمل متصفح الملفات:</p>
+      <pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="أمر إعادة التشغيل">sudo systemctl restart hlpulse-agent</pre>
+      <p>والمجلد الذي لا يقدر الوكيل على استعماله يُترك، ولا يمنعه من البدء أبداً، ويقول الأمر <code lang="en" dir="ltr">journalctl -u hlpulse-agent -e</code> السبب بعد <code lang="en" dir="ltr">file browser: root ignored</code>.</p>
+    </li>
+    <li>
+      <h2>اسمح للهاتف</h2>
+      <p>يُسمح بتصفح الملفات هاتفاً هاتفاً، حتى للمسؤولين. فمن هاتف مسؤول افتح <strong>الإعدادات ← الأعضاء والأجهزة</strong>، واضغط على الهاتف، وفعّل <strong>يتصفح ملفات السيرفر</strong>. فتصفه القائمة بعدها بأنه <strong>يتصفح الملفات</strong>.</p>
+      <p>ويستطيع المسؤول أيضاً، من الهاتف نفسه، أن يضغط <strong>اسمح لهذا الهاتف</strong> حين يقول متصفح الملفات <strong>لا يُسمح لهذا الهاتف بتصفح الملفات</strong>.</p>
+    </li>
+    <li>
+      <h2>افتح الملفات</h2>
+      <p>في الشاشة الرئيسية، تحت <strong>المختبر المنزلي</strong>، اضغط <strong>الملفات</strong>. ثم اضغط <strong>افتح الملفات</strong> وأكّد ببصمتك أو قفل الشاشة، فتبقى الملفات مفتوحة 10 دقائق بلا استخدام.</p>
+      <p>اضغط على مجلد لتفتحه، وعلى ملف لتراه: أول ميغابايت من النص، أو الصورة حتى 1 ميغابايت. ويحفظه زر <strong>تنزيل</strong> حيث تختار، ويستأنف التنزيل إذا عاد الاتصال. واضغط مطولاً لتحدد عدة عناصر، مجلدات أو ملفات، وتنزّلها معاً.</p>
+    </li>
+  </ol>
+  <h2 id="shows">ما يعرضه</h2>
+  <ul>
+    <li>كل ملف في المجلدات التي ذكرتها، والملفات المخفية معها.</li>
+    <li>الروابط، مع وجهة كل منها. والرابط يُفتح ما دام داخل مجلده؛ أما الذي يقود إلى خارجه فيُوصف بأنه <strong>رابط إلى خارج المجلد</strong>، وفتحه يقول <strong>هذا يقود إلى خارج المجلد</strong>، وتنزيل المجلد يترك الروابط.</li>
+    <li>وفي الأسفل: <strong>للقراءة فقط. يقرأ السيرفر كل مجلد بهوية مالكه، لا بصلاحيات root أبداً. وتُسجَّل كل معاينة وتنزيل في سجل التدقيق.</strong></li>
+  </ul>
+  <h2 id="trouble">إن واجهتك مشكلة</h2>
+  <dl class="trouble">
+    <dt>لا تظهر بطاقة الملفات</dt>
+    <dd>لا تظهر إلا على هاتف مسؤول، وحين يكون للسيرفر مجلد يعرضه: راجع <code lang="en" dir="ltr">enabled</code> و<code lang="en" dir="ltr">roots</code>، ثم أعد تشغيل الوكيل.</dd>
+    <dt>متصفح الملفات مطفأ على هذا السيرفر</dt>
+    <dd>على السيرفر، اجعل <code lang="en" dir="ltr">files.enabled</code> تساوي <code lang="en" dir="ltr">true</code> واذكر المجلدات المراد عرضها في <code lang="en" dir="ltr">/etc/hlpulse/agent.yaml</code>، ثم أعد تشغيل <code lang="en" dir="ltr">hlpulse-agent</code>.</dd>
+    <dt>لا مجلدات للتصفح</dt>
+    <dd>اذكر المجلدات المراد عرضها تحت <code lang="en" dir="ltr">files.roots</code>، ثم أعد تشغيل الوكيل.</dd>
+    <dt>مجلد يظهر «غير متاح» مع <code lang="en" dir="ltr">the directory belongs to root; set user to the account that should read it</code></dt>
+    <dd>أضف <code lang="en" dir="ltr">user</code> إلى سطر هذا المجلد. أما الأسباب الأخرى، <code lang="en" dir="ltr">the directory does not exist</code> و<code lang="en" dir="ltr">not a directory</code> و<code lang="en" dir="ltr">another root has this name</code>، فتطلب تصحيح <code lang="en" dir="ltr">path</code> أو <code lang="en" dir="ltr">name</code>.</dd>
+    <dt>لا يُسمح لهذا الهاتف بتصفح الملفات</dt>
+    <dd>يشغّله المسؤول لهذا الهاتف من <strong>الإعدادات ← الأعضاء والأجهزة</strong>.</dd>
+    <dt>لا يملك حساب هذا المجلد إذن قراءته</dt>
+    <dd>الحساب الذي يُقرأ به المجلد لا يقدر على قراءة هذا الملف. غيّر أذونات الملف على السيرفر، أو حدّد <code lang="en" dir="ltr">user</code> آخر لهذا المجلد في <code lang="en" dir="ltr">agent.yaml</code>.</dd>
+    <dt>لم يعد هذا المجلد معروضاً</dt>
+    <dd>أُخرج المجلد من الإعدادات. أعد تشغيل الوكيل، ثم افتح <strong>الملفات</strong> من جديد.</dd>
+    <dt>انتهت صلاحية هذا التنزيل</dt>
+    <dd>يصلح التنزيل يوماً واحداً، ولا يصلح بعد إعادة تشغيل الوكيل. نزّله من جديد.</dd>
+  </dl>
+  <p>ولغير ذلك: <a href="../troubleshooting/">استكشاف الأعطال وإصلاحها</a>.</p>
+</article>
+</main>
+<!-- @footer -->
+<footer class="wide foot">
+  <div class="foot-links">
+    <div class="foot-group">
+      <h2>التطبيق</h2>
+      <ul>
+        <li><a href="../" aria-current="true">أدلة الإعداد</a></li>
+        <li><a href="../../download/">التنزيل</a></li>
+        <li><a href="../../pricing/">الأسعار</a></li>
+        <li><a href="../../changelog/">سجل التغييرات</a></li>
+        <li><a href="../../roadmap/">خارطة الطريق</a></li>
+      </ul>
+    </div>
+    <div class="foot-group">
+      <h2>المشروع</h2>
+      <ul>
+        <li><a href="../../about/">من نحن</a></li>
+        <li><a href="../../source/">الكود المصدري</a></li>
+        <li><a href="../../support/">الدعم</a></li>
+        <li><a href="../../press/">حقيبة الصحافة</a></li>
+        <li><a href="../../about/#contact">تواصل معنا</a></li>
+      </ul>
+    </div>
+    <div class="foot-group">
+      <h2>السياسات</h2>
+      <ul>
+        <li><a href="../../security/">الأمان</a></li>
+        <li><a href="../../privacy/">سياسة الخصوصية</a></li>
+        <li><a href="../../terms/">شروط الاستخدام</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot-copy"><span dir="ltr">© 2026 Aldaghir</span></p>
+</footer>
+<!-- /@footer -->
+</body>
+</html>

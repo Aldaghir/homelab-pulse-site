@@ -1,0 +1,161 @@
+<!doctype html>
+<!-- Written by tools/site_sync.py from site/ar/guides/backups/index.html: edit that page, never this copy (ADR-0022). -->
+<html lang="ar" dir="rtl">
+<head>
+<!-- @head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>راقب نسخك الاحتياطية · Homelab Pulse</title>
+<meta name="description" content="اجعل Homelab Pulse يعرض عمر كل نسخة احتياطية وينبّهك إن تأخرت: ملف ختم تكتبه مهمة النسخ، وأسطر قليلة في agent.yaml.">
+<meta name="theme-color" content="#F3F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1113" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="preload" href="../../../../assets/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../assets/fonts/plex-arabic-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../assets/fonts/changa-arabic-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../assets/fonts/changa-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://pulse.aldaghir.com/ar/guides/backups/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Homelab Pulse">
+<meta property="og:title" content="راقب نسخك الاحتياطية · Homelab Pulse">
+<meta property="og:description" content="اجعل Homelab Pulse يعرض عمر كل نسخة احتياطية وينبّهك إن تأخرت: ملف ختم تكتبه مهمة النسخ، وأسطر قليلة في agent.yaml.">
+<meta property="og:url" content="https://pulse.aldaghir.com/ar/guides/backups/">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://pulse.aldaghir.com/assets/og-ar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="هاتف يعرض لوحة Homelab Pulse بتنبيهات السيرفر والمعالج والذاكرة والحرارة والتخزين والشبكة، بجانب اسم التطبيق وعبارة: سيرفرك المنزلي في جيبك">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="راقب نسخك الاحتياطية · Homelab Pulse">
+<meta name="twitter:description" content="اجعل Homelab Pulse يعرض عمر كل نسخة احتياطية وينبّهك إن تأخرت: ملف ختم تكتبه مهمة النسخ، وأسطر قليلة في agent.yaml.">
+<meta name="twitter:image" content="https://pulse.aldaghir.com/assets/og-ar.jpg">
+<meta name="twitter:image:alt" content="هاتف يعرض لوحة Homelab Pulse بتنبيهات السيرفر والمعالج والذاكرة والحرارة والتخزين والشبكة، بجانب اسم التطبيق وعبارة: سيرفرك المنزلي في جيبك">
+<!-- /@head -->
+</head>
+<body>
+<!-- @header -->
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="wide top">
+  <a class="brand" href="../../"><img src="../../../../assets/icon.svg" alt="" role="presentation" width="34" height="34"><span dir="ltr">Homelab Pulse</span></a>
+  <nav class="nav" aria-label="الرئيسي">
+    <a href="../../#features">المزايا</a>
+    <a href="../../#how">كيف يعمل</a>
+    <a href="../../security/">الأمان</a>
+    <a href="../../pricing/">الأسعار</a>
+    <a href="../" aria-current="true">الأدلة</a>
+  </nav>
+  <a class="lang" href="../../../guides/backups/" hreflang="en" lang="en">English</a>
+  <details class="menu">
+    <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="cross" d="M6 6l12 12M18 6L6 18"/></svg><span class="sr">القائمة</span></summary>
+    <nav aria-label="الرئيسي">
+      <a href="../../#features">المزايا</a>
+      <a href="../../#how">كيف يعمل</a>
+      <a href="../../security/">الأمان</a>
+      <a href="../../pricing/">الأسعار</a>
+      <a href="../" aria-current="true">الأدلة</a>
+    </nav>
+  </details>
+</header>
+<!-- /@header -->
+<main id="main" tabindex="-1" class="wrap">
+<article class="card">
+  <p class="crumbs"><a href="../">أدلة الإعداد</a></p>
+  <h1>راقب نسخك الاحتياطية</h1>
+  <p class="lead">لا يشغّل <span dir="ltr" class="nw">Homelab Pulse</span> نسخك الاحتياطية، بل يراقبها. فكل مهمة نسخ تسجّل نجاحها في ملف ختم صغير، ويقرأ الوكيل عمر هذا الختم، ويعرض التطبيق عمر كل نسخة وينبّهك إذا تأخرت إحداها.</p>
+  <section class="needs" aria-labelledby="needs">
+    <h2 id="needs">تحتاج إلى</h2>
+    <ul>
+      <li>الوكيل، <a href="../install-agent/">مثبّتاً ومقترناً بهاتفك</a>.</li>
+      <li>مهمة نسخ تعمل بجدول، مثل مهمة cron أو مؤقّت systemd، وتستطيع تعديلها.</li>
+      <li>حساب يملك صلاحية <code lang="en" dir="ltr">sudo</code> على السيرفر.</li>
+    </ul>
+  </section>
+  <ol class="steps">
+    <li>
+      <h2>سجّل كل نجاح في ملف ختم</h2>
+      <p>اختم المهمة بسطر لا يعمل إلا إذا نجح النسخ، يكتب الوقت بثواني Unix في ملف تختاره:</p>
+      <pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="مثال: نهاية مهمة النسخ">your-backup-command &amp;&amp; date +%s &gt; /var/backups/.last-ok</pre>
+      <p>أو حدّث وقت تعديل الملف فقط، فيقرأ الوكيل حينها آخر وقت تغيّر فيه. واجعل لكل مهمة تريد مراقبتها ملف ختم خاصاً بها.</p>
+      <div class="tip"><p>اكتب الوقت بالثواني كما يفعل <code lang="en" dir="ltr">date +%s</code>. فالوقت بالميلي ثانية يُقرأ لحظةً في المستقبل، ولن تبدو تلك النسخة متأخرة أبداً.</p></div>
+    </li>
+    <li>
+      <h2>اسمح للوكيل بقراءته</h2>
+      <p>يعمل الوكيل بحسابه الخاص <code lang="en" dir="ltr">hlpulse</code>، ولا يرى إلا ما يقدر هذا الحساب على قراءته، ومنه مجلدات المستخدمين للقراءة فقط. تحقّق من ذلك:</p>
+      <pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="اقرأ الختم بحساب الوكيل">sudo -u hlpulse cat /var/backups/.last-ok</pre>
+      <p>فإن فشل الأمر فامنح الحساب <code lang="en" dir="ltr">hlpulse</code> إذن قراءة الملف والمجلدات التي فوقه. ولا تضع الختم تحت <code lang="en" dir="ltr">/tmp</code>: فللوكيل <code lang="en" dir="ltr">/tmp</code> خاص به، فلا يراه أبداً.</p>
+    </li>
+    <li>
+      <h2>أضفه إلى إعدادات الوكيل</h2>
+      <p>افتح الإعدادات بصلاحية root بالأمر <code lang="en" dir="ltr">sudo nano /etc/hlpulse/agent.yaml</code>. كتب المثبّت <code lang="en" dir="ltr">backups: []</code>، أي قائمة فارغة، فضع مكانها سطراً لكل ختم، بإزاحة بالمسافات.</p>
+      <pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="مثال: نسختان احتياطيتان">backups:
+  - { name: nightly, path: /var/backups/.last-ok, max_age_hours: 26 }
+  - { name: photos, path: /srv/photos/.last-ok, max_age_hours: 170 }</pre>
+      <p>المفتاح <code lang="en" dir="ltr">name</code> هو الاسم الذي يعرضه التطبيق. والمفتاح <code lang="en" dir="ltr">max_age_hours</code> هو أقصى عمر لآخر نجاح قبل أن تُعدّ النسخة متأخرة: 26 افتراضياً، أي يوم وساعتان احتياطاً، و170 لمهمة أسبوعية. وتجد كل مفتاح في <a href="../configuration/#backups">مرجع الإعدادات</a>.</p>
+    </li>
+    <li>
+      <h2>أعد تشغيل الوكيل</h2>
+      <p>لا يقرأ الوكيل إعداداته إلا عند بدئه:</p>
+      <pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="أمر إعادة التشغيل">sudo systemctl restart hlpulse-agent</pre>
+    </li>
+    <li>
+      <h2>تحقّق منه في التطبيق</h2>
+      <p>في الشاشة الرئيسية، تحت <strong>المختبر المنزلي</strong>، تعدّ بطاقة <strong>النسخ الاحتياطي</strong> النسخ السليمة والمتأخرة. اضغطها، أو افتح <strong>الإعدادات ← الإشعارات والتكاملات ← النسخ الاحتياطي</strong>: فتظهر كل نسخة بحالتها، <strong>حديثة</strong> أو <strong>متأخرة</strong> أو <strong>لم تعمل قط</strong>، ومعها <strong>آخر نجاح</strong>، وحدّها تحت <strong>متوقعة كل</strong>. وقبل أن تضيف أي نسخة تقول الشاشة <strong>لا توجد فحوص نسخ احتياطي بعد</strong>.</p>
+    </li>
+  </ol>
+  <h2 id="alert">التنبيه</h2>
+  <p>القاعدة <strong>تأخّر النسخ الاحتياطي</strong> في <strong>الإعدادات ← قواعد التنبيه</strong> مفعّلة من البداية. وتُفحص على السيرفر، فتعمل والهاتف نائم: إذا تجاوز عمر نسخة حدّها <code lang="en" dir="ltr">max_age_hours</code>، أو تعذّرت قراءة ختمها، يصلك تحذير: على الهاتف إشعار <strong>النسخة الاحتياطية nightly متأخرة</strong>، و<a href="../telegram/">على Telegram</a>، إن أعددته، رسالة «النسخة الاحتياطية nightly قديمة». ويزول وحده بعد النجاح التالي.</p>
+  <h2 id="trouble">إن واجهتك مشكلة</h2>
+  <dl class="trouble">
+    <dt>النسخة تظهر «لم تعمل قط»</dt>
+    <dd>الوكيل لا يقرأ ختمها: فالملف لم يُنشأ بعد، أو في مساره <code lang="en" dir="ltr">path</code> خطأ، أو لا يملك الحساب <code lang="en" dir="ltr">hlpulse</code> إذن قراءته، أو هو تحت <code lang="en" dir="ltr">/tmp</code>. أعد فحص الخطوة 2 بالمسار نفسه.</dd>
+    <dt>تظهر «متأخرة» مع أن المهمة عملت</dt>
+    <dd>لا يتغير الختم إلا إذا عمل السطر الذي بعد <code lang="en" dir="ltr">&amp;&amp;</code>، فالنسخ نفسه فشل، أو المهمة تكتب ملفاً آخر. راجع مخرجات المهمة نفسها.</dd>
+    <dt>تظهر «حديثة» دائماً</dt>
+    <dd>غالباً يحمل الملف وقتاً بالميلي ثانية. اكتب الوقت بالأمر <code lang="en" dir="ltr">date +%s</code>.</dd>
+    <dt>النسخة لا تظهر في التطبيق</dt>
+    <dd>أعد تشغيل الوكيل بعد كل تعديل. والسطر الذي لا يقدر الوكيل على قراءته يمنعه من البدء، ويقول الأمر <code lang="en" dir="ltr">journalctl -u hlpulse-agent -e</code> أين هو؛ أما المفتاح المكتوب خطأً فيُتجاهل بلا تنبيه. وتجد المزيد في <a href="../troubleshooting/">استكشاف الأعطال وإصلاحها</a>.</dd>
+  </dl>
+</article>
+</main>
+<!-- @footer -->
+<footer class="wide foot">
+  <div class="foot-links">
+    <div class="foot-group">
+      <h2>التطبيق</h2>
+      <ul>
+        <li><a href="../" aria-current="true">أدلة الإعداد</a></li>
+        <li><a href="../../pricing/">الأسعار</a></li>
+        <li><a href="../../changelog/">سجل التغييرات</a></li>
+        <li><a href="../../roadmap/">خارطة الطريق</a></li>
+      </ul>
+    </div>
+    <div class="foot-group">
+      <h2>المشروع</h2>
+      <ul>
+        <li><a href="../../about/">من نحن</a></li>
+        <li><a href="../../source/">الكود المصدري</a></li>
+        <li><a href="../../press/">حقيبة الصحافة</a></li>
+        <li><a href="../../about/#contact">تواصل معنا</a></li>
+      </ul>
+    </div>
+    <div class="foot-group">
+      <h2>السياسات</h2>
+      <ul>
+        <li><a href="../../security/">الأمان</a></li>
+        <li><a href="../../privacy/">سياسة الخصوصية</a></li>
+        <li><a href="../../terms/">شروط الاستخدام</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot-copy"><span dir="ltr">© 2026 Aldaghir</span></p>
+</footer>
+<!-- /@footer -->
+</body>
+</html>

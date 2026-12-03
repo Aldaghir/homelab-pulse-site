@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>أدلة الإعداد · Homelab Pulse</title>
-<meta name="description" content="أدلة مصوّرة لتثبيت الوكيل والوصول عن بُعد وTelegram وUptime Kuma ودعوة الأعضاء.">
+<meta name="description" content="أدلة خطوة بخطوة لتثبيت الوكيل وتحديثه، والوصول عن بُعد، وTelegram وUptime Kuma، ودعوة الأعضاء، والنسخ الاحتياطي والملفات، وإصلاح الأعطال.">
 <meta name="theme-color" content="#F3F1EA" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0D1113" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../../../favicon.ico" sizes="32x32">
@@ -24,7 +24,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Homelab Pulse">
 <meta property="og:title" content="أدلة الإعداد · Homelab Pulse">
-<meta property="og:description" content="أدلة مصوّرة لتثبيت الوكيل والوصول عن بُعد وTelegram وUptime Kuma ودعوة الأعضاء.">
+<meta property="og:description" content="أدلة خطوة بخطوة لتثبيت الوكيل وتحديثه، والوصول عن بُعد، وTelegram وUptime Kuma، ودعوة الأعضاء، والنسخ الاحتياطي والملفات، وإصلاح الأعطال.">
 <meta property="og:url" content="https://pulse.aldaghir.com/ar/guides/">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:locale:alternate" content="en_US">
@@ -34,7 +34,7 @@
 <meta property="og:image:alt" content="هاتف يعرض لوحة Homelab Pulse بتنبيهات السيرفر والمعالج والذاكرة والحرارة والتخزين والشبكة، بجانب اسم التطبيق وعبارة: سيرفرك المنزلي في جيبك">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="أدلة الإعداد · Homelab Pulse">
-<meta name="twitter:description" content="أدلة مصوّرة لتثبيت الوكيل والوصول عن بُعد وTelegram وUptime Kuma ودعوة الأعضاء.">
+<meta name="twitter:description" content="أدلة خطوة بخطوة لتثبيت الوكيل وتحديثه، والوصول عن بُعد، وTelegram وUptime Kuma، ودعوة الأعضاء، والنسخ الاحتياطي والملفات، وإصلاح الأعطال.">
 <meta name="twitter:image" content="https://pulse.aldaghir.com/assets/og-ar.jpg">
 <meta name="twitter:image:alt" content="هاتف يعرض لوحة Homelab Pulse بتنبيهات السيرفر والمعالج والذاكرة والحرارة والتخزين والشبكة، بجانب اسم التطبيق وعبارة: سيرفرك المنزلي في جيبك">
 <!-- /@head -->
@@ -67,14 +67,18 @@
 <main id="main" tabindex="-1" class="wrap">
 <article class="card">
   <h1>أدلة الإعداد</h1>
-  <p class="lead">خطوة بخطوة، بالصور، لكل ما يحتاج إعداداً في التطبيق. وتجد زر الدليل في أعلى كل معالج داخل التطبيق.</p>
+  <p class="lead">خطوة بخطوة، وأغلبها بصور من شاشات التطبيق، لكل ما يحتاج إعداداً فيه، ولما قد يتعطل. وتجد زر الدليل في أعلى كل معالج داخل التطبيق.</p>
   <ul class="guide-list">
     <li><a href="install-agent/"><strong>ثبّت الوكيل واقرن هاتفك</strong><span>أمر واحد على السيرفر، ثم مسح رمز QR.</span></a></li>
     <li><a href="remote-access/"><strong>صِل إلى سيرفرك من أي مكان</strong><span>عبر Cloudflare Tunnel وAccess، دون فتح أي منفذ في الراوتر.</span></a></li>
     <li><a href="telegram/"><strong>استقبل التنبيهات على Telegram</strong><span>بوتك الخاص، وتنبيهات من سيرفرك مباشرة.</span></a></li>
     <li><a href="uptime-kuma/"><strong>اعرض مراقبات Uptime Kuma</strong><span>مراقباتك بجانب حالة سيرفرك.</span></a></li>
     <li><a href="invite/"><strong>ادعُ شخصاً إلى سيرفرك</strong><span>رمز لمرة واحدة لهاتف آخر بالصلاحية التي تختارها.</span></a></li>
+    <li><a href="backups/"><strong>راقب نسخك الاحتياطية</strong><span>عمر كل نسخة، وتنبيه إن تأخرت إحداها.</span></a></li>
+    <li><a href="files/"><strong>تصفّح ملفات سيرفرك</strong><span>المجلدات التي تختارها، للقراءة فقط، خلف البصمة.</span></a></li>
+    <li><a href="update-agent/"><strong>حدّث الوكيل</strong><span>أمر التثبيت نفسه، وتبقى إعداداتك وهواتفك.</span></a></li>
     <li><a href="configuration/"><strong>مرجع إعدادات الوكيل</strong><span>كل مفتاح في agent.yaml، بقيمته الافتراضية ومثال عليه.</span></a></li>
+    <li><a href="troubleshooting/"><strong>استكشاف الأعطال وإصلاحها</strong><span>ما تعنيه كل رسالة خطأ، وما تفعله حيالها.</span></a></li>
   </ul>
 </article>
 </main>

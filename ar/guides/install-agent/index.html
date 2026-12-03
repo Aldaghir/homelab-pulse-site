@@ -166,9 +166,12 @@
     <dd>الأمر <code lang="en" dir="ltr">systemctl status hlpulse-agent</code> يعرض حالته، والأمر <code lang="en" dir="ltr">journalctl -u hlpulse-agent -e</code> يعرض آخر رسائله.</dd>
     <dt>تغيير ما يراقبه الوكيل</dt>
     <dd>إعداداته في <code lang="en" dir="ltr">/etc/hlpulse/agent.yaml</code>، ويشرح <a href="../configuration/">مرجع الإعدادات</a> كل مفتاح فيه. وأعد تشغيله بعد كل تعديل: <code lang="en" dir="ltr">sudo systemctl restart hlpulse-agent</code>.</dd>
+    <dt>تحديث الوكيل</dt>
+    <dd>شغّل أمر التثبيت مرة أخرى، ويقول دليل <a href="../update-agent/">حدّث الوكيل</a> ما يبقى بعده.</dd>
     <dt>إزالة الوكيل</dt>
     <dd>شغّل أمر التثبيت مع إضافة <code lang="en" dir="ltr">--uninstall</code>: <code lang="en" dir="ltr">curl -fsSL …/install.sh | sudo sh -s -- --uninstall</code>، فيوقف الوكيل ويزيله. تبقى بياناته في <code lang="en" dir="ltr">/var/lib/hlpulse</code> وإعداداته في <code lang="en" dir="ltr">/etc/hlpulse</code> حتى تحذفها بنفسك.</dd>
   </dl>
+  <p>ولغير ذلك: <a href="../troubleshooting/">استكشاف الأعطال وإصلاحها</a>.</p>
 </article>
 </main>
 <!-- @footer -->

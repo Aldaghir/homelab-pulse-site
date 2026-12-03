@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<!-- @head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حدّث الوكيل · Homelab Pulse</title>
+<meta name="description" content="حدّث وكيل Homelab Pulse على سيرفرك بالأمر نفسه الذي ثبّته: تبقى إعداداتك والهواتف المقترنة كما هي.">
+<meta name="theme-color" content="#F3F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1113" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="manifest" href="../../../ar/site.webmanifest">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="preload" href="../../../assets/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/plex-arabic-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/changa-arabic-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/changa-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://pulse.aldaghir.com/ar/guides/update-agent/">
+<link rel="alternate" hreflang="en" href="https://pulse.aldaghir.com/guides/update-agent/">
+<link rel="alternate" hreflang="ar" href="https://pulse.aldaghir.com/ar/guides/update-agent/">
+<link rel="alternate" hreflang="x-default" href="https://pulse.aldaghir.com/guides/update-agent/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Homelab Pulse">
+<meta property="og:title" content="حدّث الوكيل · Homelab Pulse">
+<meta property="og:description" content="حدّث وكيل Homelab Pulse على سيرفرك بالأمر نفسه الذي ثبّته: تبقى إعداداتك والهواتف المقترنة كما هي.">
+<meta property="og:url" content="https://pulse.aldaghir.com/ar/guides/update-agent/">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://pulse.aldaghir.com/assets/og-ar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="هاتف يعرض لوحة Homelab Pulse بتنبيهات السيرفر والمعالج والذاكرة والحرارة والتخزين والشبكة، بجانب اسم التطبيق وعبارة: سيرفرك المنزلي في جيبك">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="حدّث الوكيل · Homelab Pulse">
+<meta name="twitter:description" content="حدّث وكيل Homelab Pulse على سيرفرك بالأمر نفسه الذي ثبّته: تبقى إعداداتك والهواتف المقترنة كما هي.">
+<meta name="twitter:image" content="https://pulse.aldaghir.com/assets/og-ar.jpg">
+<meta name="twitter:image:alt" content="هاتف يعرض لوحة Homelab Pulse بتنبيهات السيرفر والمعالج والذاكرة والحرارة والتخزين والشبكة، بجانب اسم التطبيق وعبارة: سيرفرك المنزلي في جيبك">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "أدلة الإعداد",
+      "item": "https://pulse.aldaghir.com/ar/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "حدّث الوكيل",
+      "item": "https://pulse.aldaghir.com/ar/guides/update-agent/"
+    }
+  ]
+}
+</script>
+<!-- /@head -->
+</head>
+<body>
+<!-- @header -->
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="wide top">
+  <a class="brand" href="../../"><img src="../../../assets/icon.svg" alt="" role="presentation" width="34" height="34"><span dir="ltr">Homelab Pulse</span></a>
+  <nav class="nav" aria-label="الرئيسي">
+    <a href="../../#features">المزايا</a>
+    <a href="../../#how">كيف يعمل</a>
+    <a href="../../security/">الأمان</a>
+    <a href="../../pricing/">الأسعار</a>
+    <a href="../" aria-current="true">الأدلة</a>
+    <a href="../../download/">التنزيل</a>
+    <a href="../../support/">الدعم</a>
+  </nav>
+  <a class="lang" href="../../../guides/update-agent/" hreflang="en" lang="en">English</a>
+  <details class="menu">
+    <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="cross" d="M6 6l12 12M18 6L6 18"/></svg><span class="sr">القائمة</span></summary>
+    <nav aria-label="الرئيسي">
+      <a href="../../#features">المزايا</a>
+      <a href="../../#how">كيف يعمل</a>
+      <a href="../../security/">الأمان</a>
+      <a href="../../pricing/">الأسعار</a>
+      <a href="../" aria-current="true">الأدلة</a>
+      <a href="../../download/">التنزيل</a>
+      <a href="../../support/">الدعم</a>
+    </nav>
+  </details>
+</header>
+<!-- /@header -->
+<main id="main" tabindex="-1" class="wrap">
+<article class="card">
+  <p class="crumbs"><a href="../">أدلة الإعداد</a></p>
+  <h1>حدّث الوكيل</h1>
+  <p class="lead">يُحدَّث الوكيل كما يُثبَّت: شغّل أمر التثبيت مرة أخرى على سيرفرك. فيستبدل الوكيل بآخر إصدار، ويحتفظ بإعداداتك وبالهواتف المقترنة، ثم يعيد تشغيله. ولا يتغيّر شيء في التطبيق، فهو لا يقدر على تحديث الوكيل بنفسه.</p>
+  <section class="needs" aria-labelledby="needs">
+    <h2 id="needs">تحتاج إلى</h2>
+    <ul>
+      <li>الوكيل، مثبّتاً بأمر التثبيت. ثبّته من حزمة <code lang="en" dir="ltr">.deb</code>؟ انظر <a href="#deb">الحزمة</a> أدناه.</li>
+      <li>حساب يملك صلاحية <code lang="en" dir="ltr">sudo</code> على السيرفر.</li>
+    </ul>
+  </section>
+  <ol class="steps">
+    <li>
+      <h2>اعرف إصدارك الحالي</h2>
+      <p>في التطبيق، تعرض <strong>الإعدادات ← حول التطبيق</strong> قيمة <strong>إصدار الوكيل</strong> للسيرفر المفتوح. وعلى السيرفر يطبعه هذا الأمر مع إصدار الواجهة البرمجية (API) الذي يتكلمه:</p>
+      <pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="أمر الإصدار">hlpulse-agent version</pre>
+    </li>
+    <li>
+      <h2>شغّل أمر التثبيت مرة أخرى</h2>
+      <p>الصقه في طرفية على السيرفر:</p>
+      <pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="أمر التثبيت">curl -fsSL https://github.com/Aldaghir/homelab-pulse/releases/latest/download/install.sh | sudo sh</pre><p class="prelaunch" data-prelaunch>يعمل هذا الأمر مع أول إصدار عام قريباً. <a href="mailto:android@aldaghir.com?subject=%D8%A3%D8%B9%D9%84%D9%85%D9%86%D9%8A%20%D8%B9%D9%86%D8%AF%20%D8%A5%D8%B7%D9%84%D8%A7%D9%82%20Homelab%20Pulse">أعلمني عند الإطلاق</a></p>
+      <p>ينزّل آخر إصدار، ولا يثبّته إلا بعد التحقق من توقيع الإصدار ومن بصمات SHA-256 لملفاته (<code lang="en" dir="ltr">Signature and checksum verified</code>). ثم يستبدل <code lang="en" dir="ltr">/usr/bin/hlpulse-agent</code>، ويعيد تشغيل الخدمتين <code lang="en" dir="ltr">hlpulse-helper</code> و<code lang="en" dir="ltr">hlpulse-agent</code>، ويطبع الإصدار الجديد بعد <code lang="en" dir="ltr">Installed</code>.</p>
+    </li>
+    <li>
+      <h2>اترك رمز الاقتران الجديد</h2>
+      <p>ينتهي الأمر كما انتهى أول مرة، برمز QR ورمز اقتران تحت <code lang="en" dir="ltr">Running. In the Homelab Pulse app, tap Add a server → Scan QR code, and scan:</code>. وهواتفك ما زالت مقترنة، فلا حاجة إلى المسح: الرمز لإضافة هاتف آخر فقط، ويصلح مرة واحدة.</p>
+    </li>
+    <li>
+      <h2>تحقّق في التطبيق</h2>
+      <p>يقرأ التطبيق إصدار الوكيل في كل اتصال، فتعرض <strong>الإعدادات ← حول التطبيق</strong> الإصدار الجديد. وإن طلبت منك الشاشة الرئيسية التحديث فاضغط <strong>إعادة المحاولة</strong>.</p>
+    </li>
+  </ol>
+  <h2 id="keeps">ما يبقى بعد التحديث</h2>
+  <ul>
+    <li><strong>إعداداتك.</strong> لا يُكتب <code lang="en" dir="ltr">/etc/hlpulse/agent.yaml</code> إلا إذا كان مفقوداً أو فارغاً، فيطبع الأمر <code lang="en" dir="ltr">kept /etc/hlpulse/agent.yaml</code>. والمفتاح الذي يضيفه إصدار جديد يأخذ قيمته الافتراضية حتى تضيفه بنفسك، وتجد كل المفاتيح في <a href="../configuration/">مرجع الإعدادات</a>.</li>
+    <li><strong>هواتفك وقواعد التنبيه والتكاملات،</strong> مع السجل التاريخي، في <code lang="en" dir="ltr">/var/lib/hlpulse</code> الذي لا يمسّه التحديث. وفيه مفتاح السيرفر أيضاً، فتبقى بصمة السيرفر كما هي ويتصل التطبيق كما كان.</li>
+    <li><strong>لا يبقى تعديلك لملفات الخدمة.</strong> فالملفات الثلاثة في <code lang="en" dir="ltr">/etc/systemd/system</code>، وهي <code lang="en" dir="ltr">hlpulse-agent.service</code> و<code lang="en" dir="ltr">hlpulse-helper.service</code> و<code lang="en" dir="ltr">hlpulse-helper.socket</code>، تُكتب من جديد في كل تثبيت.</li>
+  </ul>
+  <h2 id="asks">حين يطلبه التطبيق</h2>
+  <p>إذا كان الوكيل أقدم مما يدعمه التطبيق، تعرض الشاشة الرئيسية <strong>حدّث الوكيل على السيرفر</strong> بدل بيانات السيرفر، مع الإصدار الذي على السيرفر، والإصدارات التي يدعمها التطبيق، وأمر التثبيت تحت <strong>نفّذ على السيرفر:</strong>. اضغط <strong>نسخ الأمر</strong>، ونفّذه على السيرفر، ثم اضغط <strong>إعادة المحاولة</strong>. وفي الحالة المعاكسة، أي وكيل أحدث من التطبيق، يعرض التطبيق <strong>حدّث Homelab Pulse</strong>: فحدّث التطبيق.</p>
+  <h2 id="deb">إن ثبّته من حزمة .deb</h2>
+  <p>نزّل الحزمة الأحدث لسيرفرك من الإصدار نفسه، <code lang="en" dir="ltr">hlpulse-agent_&lt;version&gt;_arm64.deb</code> أو <code lang="en" dir="ltr">…_amd64.deb</code>، وثبّتها فوق القديمة بالأمر apt:</p>
+  <pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="أمر تحديث الحزمة">sudo apt-get install ./hlpulse-agent_&lt;version&gt;_arm64.deb</pre>
+  <p>تحتفظ سكربتاتها بـ <code lang="en" dir="ltr">/etc/hlpulse/agent.yaml</code> و<code lang="en" dir="ltr">/var/lib/hlpulse</code>، وتعيد تشغيل الخدمتين. أما سطرها الأخير، <code lang="en" dir="ltr">run 'sudo -u hlpulse hlpulse-agent pair' to pair the app</code>، فهو لأول تثبيت: هواتفك تبقى مقترنة.</p>
+  <h2 id="trouble">إن واجهتك مشكلة</h2>
+  <dl class="trouble">
+    <dt><code lang="en" dir="ltr">the agent failed to start: journalctl -u hlpulse-agent</code></dt>
+    <dd>شغّل <code lang="en" dir="ltr">journalctl -u hlpulse-agent -e</code>: تقول آخر أسطره السبب وموضعه، مثل قيمة في <code lang="en" dir="ltr">agent.yaml</code> لا يقدر الإصدار الجديد على قراءتها. صحّحها، ثم <code lang="en" dir="ltr">sudo systemctl restart hlpulse-agent</code>.</dd>
+    <dt><code lang="en" dir="ltr">… is not signed by the Homelab Pulse release workflow: not installing</code>، أو <code lang="en" dir="ltr">… does not match the signed checksum: not installing</code></dt>
+    <dd>ما نُزِّل ليس الإصدار كما نُشر، فلم يُثبَّت شيء، ويبقى وكيلك السابق يعمل. شغّل الأمر لاحقاً، ولا تثبّت ذلك الملف بيدك.</dd>
+    <dt>يقول التطبيق <strong>تغيّرت هوية السيرفر</strong></dt>
+    <dd>التحديث يحفظ بصمة السيرفر، ولا تتغير إلا إذا حُذف <code lang="en" dir="ltr">/var/lib/hlpulse</code>، كأن تزيل الوكيل وبياناته. فإن فعلت ذلك فاحذف السيرفر من التطبيق واقترن من جديد. وإن لم تفعل فلا تقترن: قد يكون جهاز آخر يردّ على ذلك العنوان.</dd>
+    <dt>غير ذلك</dt>
+    <dd>يمرّ <a href="../troubleshooting/">استكشاف الأعطال وإصلاحها</a> على رسائل التطبيق والوكيل واحدة واحدة.</dd>
+  </dl>
+</article>
+</main>
+<!-- @footer -->
+<footer class="wide foot">
+  <div class="foot-links">
+    <div class="foot-group">
+      <h2>التطبيق</h2>
+      <ul>
+        <li><a href="../" aria-current="true">أدلة الإعداد</a></li>
+        <li><a href="../../download/">التنزيل</a></li>
+        <li><a href="../../pricing/">الأسعار</a></li>
+        <li><a href="../../changelog/">سجل التغييرات</a></li>
+        <li><a href="../../roadmap/">خارطة الطريق</a></li>
+      </ul>
+    </div>
+    <div class="foot-group">
+      <h2>المشروع</h2>
+      <ul>
+        <li><a href="../../about/">من نحن</a></li>
+        <li><a href="../../source/">الكود المصدري</a></li>
+        <li><a href="../../support/">الدعم</a></li>
+        <li><a href="../../press/">حقيبة الصحافة</a></li>
+        <li><a href="../../about/#contact">تواصل معنا</a></li>
+      </ul>
+    </div>
+    <div class="foot-group">
+      <h2>السياسات</h2>
+      <ul>
+        <li><a href="../../security/">الأمان</a></li>
+        <li><a href="../../privacy/">سياسة الخصوصية</a></li>
+        <li><a href="../../terms/">شروط الاستخدام</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot-copy"><span dir="ltr">© 2026 Aldaghir</span></p>
+</footer>
+<!-- /@footer -->
+</body>
+</html>

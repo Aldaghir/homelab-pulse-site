@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<!-- @head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استكشاف الأعطال وإصلاحها · Homelab Pulse</title>
+<meta name="description" content="ما تعنيه رسائل الخطأ في التطبيق والوكيل وما تفعله لكل منها: الوصول إلى السيرفر، والاقتران، والوصول عن بُعد، والتنبيهات، والوكيل.">
+<meta name="theme-color" content="#F3F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1113" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="manifest" href="../../../ar/site.webmanifest">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="preload" href="../../../assets/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/plex-arabic-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/changa-arabic-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/changa-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://pulse.aldaghir.com/ar/guides/troubleshooting/">
+<link rel="alternate" hreflang="en" href="https://pulse.aldaghir.com/guides/troubleshooting/">
+<link rel="alternate" hreflang="ar" href="https://pulse.aldaghir.com/ar/guides/troubleshooting/">
+<link rel="alternate" hreflang="x-default" href="https://pulse.aldaghir.com/guides/troubleshooting/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Homelab Pulse">
+<meta property="og:title" content="استكشاف الأعطال وإصلاحها · Homelab Pulse">
+<meta property="og:description" content="ما تعنيه رسائل الخطأ في التطبيق والوكيل وما تفعله لكل منها: الوصول إلى السيرفر، والاقتران، والوصول عن بُعد، والتنبيهات، والوكيل.">
+<meta property="og:url" content="https://pulse.aldaghir.com/ar/guides/troubleshooting/">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://pulse.aldaghir.com/assets/og-ar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="هاتف يعرض لوحة Homelab Pulse بتنبيهات السيرفر والمعالج والذاكرة والحرارة والتخزين والشبكة، بجانب اسم التطبيق وعبارة: سيرفرك المنزلي في جيبك">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="استكشاف الأعطال وإصلاحها · Homelab Pulse">
+<meta name="twitter:description" content="ما تعنيه رسائل الخطأ في التطبيق والوكيل وما تفعله لكل منها: الوصول إلى السيرفر، والاقتران، والوصول عن بُعد، والتنبيهات، والوكيل.">
+<meta name="twitter:image" content="https://pulse.aldaghir.com/assets/og-ar.jpg">
+<meta name="twitter:image:alt" content="هاتف يعرض لوحة Homelab Pulse بتنبيهات السيرفر والمعالج والذاكرة والحرارة والتخزين والشبكة، بجانب اسم التطبيق وعبارة: سيرفرك المنزلي في جيبك">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "أدلة الإعداد",
+      "item": "https://pulse.aldaghir.com/ar/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "استكشاف الأعطال وإصلاحها",
+      "item": "https://pulse.aldaghir.com/ar/guides/troubleshooting/"
+    }
+  ]
+}
+</script>
+<!-- /@head -->
+</head>
+<body>
+<!-- @header -->
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="wide top">
+  <a class="brand" href="../../"><img src="../../../assets/icon.svg" alt="" role="presentation" width="34" height="34"><span dir="ltr">Homelab Pulse</span></a>
+  <nav class="nav" aria-label="الرئيسي">
+    <a href="../../#features">المزايا</a>
+    <a href="../../#how">كيف يعمل</a>
+    <a href="../../security/">الأمان</a>
+    <a href="../../pricing/">الأسعار</a>
+    <a href="../" aria-current="true">الأدلة</a>
+    <a href="../../download/">التنزيل</a>
+    <a href="../../support/">الدعم</a>
+  </nav>
+  <a class="lang" href="../../../guides/troubleshooting/" hreflang="en" lang="en">English</a>
+  <details class="menu">
+    <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="cross" d="M6 6l12 12M18 6L6 18"/></svg><span class="sr">القائمة</span></summary>
+    <nav aria-label="الرئيسي">
+      <a href="../../#features">المزايا</a>
+      <a href="../../#how">كيف يعمل</a>
+      <a href="../../security/">الأمان</a>
+      <a href="../../pricing/">الأسعار</a>
+      <a href="../" aria-current="true">الأدلة</a>
+      <a href="../../download/">التنزيل</a>
+      <a href="../../support/">الدعم</a>
+    </nav>
+  </details>
+</header>
+<!-- /@header -->
+<main id="main" tabindex="-1" class="wrap">
+<article class="card">
+  <p class="crumbs"><a href="../">أدلة الإعداد</a></p>
+  <h1>استكشاف الأعطال وإصلاحها</h1>
+  <p class="lead">إذا فشل شيء يقول التطبيق ما حدث وسببه وما تفعله. ابحث أدناه عن الرسالة التي تراها، تحت الجزء الذي جاءت منه في التطبيق. أما رسائل الوكيل نفسه، التي يطبعها على السيرفر أو في سجله، ففي آخر الصفحة.</p>
+  <section class="summary" aria-labelledby="first">
+    <h2 id="first">فحوص أولى</h2>
+    <ul>
+      <li>في التطبيق، يجرّب <strong>الإعدادات ← فاحص الاتصال</strong> كل طريق إلى سيرفرك، فحصاً بعد فحص: <strong>الوصول للسيرفر عبر الشبكة المحلية</strong>، و<strong>الدخول الآمن (محلي)</strong>، و<strong>الوصول للسيرفر عبر Cloudflare</strong>، و<strong>الدخول الآمن (عن بُعد)</strong>، و<strong>بث البيانات الحي</strong>. والفحص الذي يفشل يعرض إحدى رسائل هذه الصفحة. واضغط <strong>إعادة الفحص</strong> بعد كل إصلاح.</li>
+      <li>على السيرفر، يقول الأمر <code lang="en" dir="ltr">systemctl status hlpulse-agent</code> هل الوكيل يعمل، ويعرض الأمر <code lang="en" dir="ltr">journalctl -u hlpulse-agent -e</code> آخر رسائله، ومنها سبب توقفه.</li>
+      <li>ستراسلنا؟ اذكر إصدار التطبيق من <strong>الإعدادات ← حول التطبيق</strong>، وإصدار الوكيل من الأمر <code lang="en" dir="ltr">hlpulse-agent version</code>.</li>
+    </ul>
+  </section>
+  <nav class="toc" aria-label="الأقسام">
+    <ol>
+      <li><a href="#reach">الوصول إلى السيرفر</a></li>
+      <li><a href="#pairing">الاقتران</a></li>
+      <li><a href="#access">وصول هذا الهاتف</a></li>
+      <li><a href="#remote">من خارج المنزل</a></li>
+      <li><a href="#alerts">التنبيهات وTelegram</a></li>
+      <li><a href="#features">الحاويات والخدمات والطرفية</a></li>
+      <li><a href="#agent">على السيرفر</a></li>
+    </ol>
+  </nav>
+  <h2 id="reach">الوصول إلى السيرفر</h2>
+  <dl class="trouble">
+    <dt>تعذّر الوصول إلى السيرفر</dt>
+    <dd>السيرفر مطفأ، أو الهاتف على شبكة أخرى، أو تغيّر عنوان السيرفر. في المنزل يجب أن يكون الهاتف والسيرفر على الشبكة نفسها، وأن يقبل السيرفر الاتصال على منفذ TCP رقم 8443: فإن كان عليه جدار حماية فاسمح بهذا المنفذ من شبكتك المحلية. ومن خارج المنزل يحتاج التطبيق إلى <a href="../remote-access/">الوصول عن بُعد عبر Cloudflare</a>. ثم تأكد أن الوكيل يعمل (<a href="#first">الفحوص الأولى</a>).</dd>
+    <dt>السيرفر يتأخر في الاستجابة</dt>
+    <dd>الاتصال بطيء أو السيرفر مشغول. أعد المحاولة بعد لحظات.</dd>
+    <dt>الهاتف بلا شبكة</dt>
+    <dd>شغّل Wi-Fi أو بيانات الجوال، وسيعود التطبيق وحده.</dd>
+    <dt>أندرويد يحجب الشبكة عن التطبيق</dt>
+    <dd>في الهاتف شبكة، لكن VPN الدائم الذي يمنع الاتصال بدونه غير متصل، أو يقيّد مشرف الهاتف أو أحد إعدادات البيانات هذا التطبيق. شغّل VPN، أو اسمح ببيانات التطبيق من إعدادات أندرويد، وسيعود التطبيق وحده.</dd>
+    <dt>حدث خطأ داخلي في السيرفر</dt>
+    <dd>فشل الوكيل وهو يجيب. وسجله يقول السبب: <code lang="en" dir="ltr">journalctl -u hlpulse-agent -e</code>.</dd>
+  </dl>
+  <h2 id="pairing">الاقتران</h2>
+  <dl class="trouble">
+    <dt>رمز الاقتران غير صحيح أو منتهي الصلاحية</dt>
+    <dd>رمز الاقتران يصلح مرة واحدة وينتهي بعد 10 دقائق. شغّل <code lang="en" dir="ltr">sudo hlpulse-agent pair</code> على السيرفر لرمز جديد، وامسحه أو اكتبه فوراً.</dd>
+    <dt>هذا ليس رمز Homelab Pulse، أو هذا ليس رمز اقتران. امسح الرمز الذي يطبعه الوكيل.</dt>
+    <dd>قرأت الكاميرا رمز QR آخر. امسح الرمز الذي يطبعه المثبّت، أو الأمر <code lang="en" dir="ltr">sudo hlpulse-agent pair</code>، في طرفية السيرفر.</dd>
+    <dt>لم يعلن هذا السيرفر هويته</dt>
+    <dd>أضفت السيرفر يدوياً، فليس لدى التطبيق رمز QR يثبت من يردّ. قارن البصمة التي يعرضها بالتي يطبعها <code lang="en" dir="ltr">sudo hlpulse-agent pair</code> قبل أن تضغط <strong>اقترن</strong>.</dd>
+    <dt>تغيّرت هوية السيرفر</dt>
+    <dd>الشهادة التي قدّمها السيرفر ليست التي حفظها الهاتف عند الاقتران. ولا تتغير إلا إذا ذهبت بيانات الوكيل في <code lang="en" dir="ltr">/var/lib/hlpulse</code>، كأن تزيل الوكيل وبياناته؛ أما <a href="../update-agent/">التحديث</a> فيحفظها. فإن فعلت ذلك فاقترن من جديد، وإن لم تفعل فلا تقترن: فقد يكون هناك من يعترض اتصالك.</dd>
+  </dl>
+  <h2 id="access">وصول هذا الهاتف</h2>
+  <dl class="trouble">
+    <dt>لم يعد هذا الجهاز مقترناً</dt>
+    <dd>أُزيل من السيرفر في <strong>الأعضاء والأجهزة</strong>، أو أُعيد ضبط اقترانه. اقرنه من جديد: بالأمر <code lang="en" dir="ltr">sudo hlpulse-agent pair</code> على السيرفر، أو <a href="../invite/">بدعوة</a> من هاتف مسؤول.</dd>
+    <dt>انتهت صلاحية وصول هذا الجهاز</dt>
+    <dd>دُعي لمدة محددة وقد انقضت. اطلب من مالك السيرفر دعوة جديدة، ثم اقترن من جديد.</dd>
+    <dt>هذا الهاتف يعمل من شبكة المنزل فقط</dt>
+    <dd>وصوله من خارج المنزل مطفأ. اتصل بشبكة المنزل، أو اطلب من المسؤول أن يفعّل له <strong>الوصول من خارج المنزل</strong> في <strong>الأعضاء والأجهزة</strong>.</dd>
+    <dt>محاولات كثيرة</dt>
+    <dd>يحدّ السيرفر من المحاولات المتكررة لحماية نفسه. انتظر بضع دقائق ثم أعد المحاولة.</dd>
+    <dt>اضبط قفلاً للشاشة لاستخدام هذا</dt>
+    <dd>الإجراءات التي تحتاج البصمة تحتاج قفلاً للشاشة على الهاتف. اضبط رمز PIN أو نمطاً أو كلمة مرور في إعدادات أندرويد، ثم اقرن هذا الهاتف من جديد.</dd>
+  </dl>
+  <h2 id="remote">من خارج المنزل</h2>
+  <p>تأتي كل هذه الرسائل من <a href="../remote-access/">الوصول عن بُعد</a>، ويمرّ دليله عليها خلال الإعداد.</p>
+  <dl class="trouble">
+    <dt>الوصول عن بُعد غير مُعدّ</dt>
+    <dd>الهاتف خارج المنزل، وليس للسيرفر طريق عبر Cloudflare بعد. أعدّه من <strong>الإعدادات ← الوصول عن بُعد</strong> وأنت في المنزل.</dd>
+    <dt>رفض Cloudflare Access الطلب</dt>
+    <dd>رمز الخدمة أُلغي أو انتهى أو لم يعد يطابق سياسة Access. أعد إعداد الوصول عن بُعد، أو جدّد رمز الخدمة.</dd>
+    <dt>لم يُعثر على نفق يعمل</dt>
+    <dd>cloudflared غير مثبّت، أو لا يوجد نفق متصل على السيرفر. ثبّت cloudflared على السيرفر أولاً، ثم أعد الإعداد.</dd>
+    <dt>النفق لا يملك مساراً إلى السيرفر لهذا النطاق</dt>
+    <dd>النفق لا يوجّه هذا النطاق إلى الوكيل. أضف النطاق إلى النفق بالخدمة <code lang="en" dir="ltr">http://127.0.0.1:8444</code>، في إعداد cloudflared أو في <span dir="ltr">Zero Trust → Networks → Tunnels</span>، ثم أعد المحاولة.</dd>
+    <dt>النفق لا يصل إلى السيرفر</dt>
+    <dd>النفق يعمل، لكن الوكيل خلفه لا يرد. تأكد أن الوكيل وcloudflared يعملان على السيرفر: <code lang="en" dir="ltr">systemctl status hlpulse-agent</code>، ثم <code lang="en" dir="ltr">sudo systemctl restart cloudflared</code>.</dd>
+  </dl>
+  <h2 id="alerts">التنبيهات وTelegram</h2>
+  <dl class="trouble">
+    <dt>التنبيهات لا تصل</dt>
+    <dd>اسمح بإشعارات التطبيق واستثنِه من تحسين البطارية، فبعض الهواتف توقف التطبيقات في الخلفية. والتنبيهات تُفحص على السيرفر، فيصلك <a href="../telegram/">Telegram</a> حتى والهاتف مطفأ.</dd>
+    <dt>لا يوجد جهاز مسجّل للإشعارات</dt>
+    <dd>الإشعارات محظورة على هذا الهاتف، أو لم يسجّل التطبيق بعد. اسمح بإشعارات <span dir="ltr" class="nw">Homelab Pulse</span> وافتح التطبيق مرة.</dd>
+    <dt>لم يقبل Telegram هذا المفتاح</dt>
+    <dd>ربما أُلغي مفتاح البوت. أنشئ مفتاحاً جديداً بالأمر <code lang="en" dir="ltr">/token</code> في BotFather، وأدخله من جديد.</dd>
+    <dt>السيرفر لا يصل إلى Telegram</dt>
+    <dd>رسائل Telegram تخرج من السيرفر لا من الهاتف. تحقق من اتصال السيرفر بالإنترنت، ومن أنه يصل إلى <code lang="en" dir="ltr">api.telegram.org</code>.</dd>
+    <dt>البوت لا يستطيع مراسلتك</dt>
+    <dd>افتح البوت في Telegram واضغط <strong>Start</strong>، أو ألغِ حظره.</dd>
+  </dl>
+  <h2 id="features">الحاويات والخدمات والطرفية</h2>
+  <dl class="trouble">
+    <dt>Docker غير متاح على هذا السيرفر</dt>
+    <dd>Docker غير مثبّت أو لا يعمل، أو لا يصل الوكيل إلى مقبسه. تحقق منه بالأمر <code lang="en" dir="ltr">systemctl status docker</code>، ومن أن <code lang="en" dir="ltr">docker.socket</code> في <a href="../configuration/#docker">إعدادات الوكيل</a> يسمّي مقبسه. وبعد تغيير هذا المفتاح أعد تشغيل المساعد ثم الوكيل: <code lang="en" dir="ltr">sudo systemctl restart hlpulse-helper</code>، ثم <code lang="en" dir="ltr">sudo systemctl restart hlpulse-agent</code>.</dd>
+    <dt>تعذّر الوصول إلى systemd</dt>
+    <dd>لا يستطيع الوكيل مخاطبة systemd عبر D-Bus النظام، وهو يحتاجه، وغالباً بسبب حاوية أو صلاحيات. ويقول سجله المزيد: <code lang="en" dir="ltr">journalctl -u hlpulse-agent -e</code>.</dd>
+    <dt>الطرفية معطّلة على هذا السيرفر</dt>
+    <dd>للأمان، تبقى الطرفية مطفأة ما لم يفعّلها مالك السيرفر: فعّل <code lang="en" dir="ltr">terminal.enabled</code> في <a href="../configuration/#terminal">إعدادات الوكيل</a>، ثم أعد تشغيله.</dd>
+    <dt>الطرفية تتطلب صلاحية المسؤول</dt>
+    <dd>لا تفتح الطرفية إلا هواتف المسؤولين. اطلب من مالك السيرفر دعوة هذا الهاتف بصلاحية مسؤول.</dd>
+    <dt>إصدار الوكيل غير متوافق، أو حدّث الوكيل على السيرفر</dt>
+    <dd>الوكيل أقدم مما يدعمه هذا التطبيق. <a href="../update-agent/">حدّث الوكيل</a>، ثم اضغط <strong>إعادة المحاولة</strong>.</dd>
+    <dt>يلزم تحديث التطبيق</dt>
+    <dd>الوكيل أحدث مما يدعمه هذا التطبيق. ثبّت أحدث إصدار من <span dir="ltr" class="nw">Homelab Pulse</span>.</dd>
+  </dl>
+  <h2 id="agent">على السيرفر</h2>
+  <p>يطبع المثبّت أخطاءه بعد <code lang="en" dir="ltr">error:</code> ثم يتوقف. والأخطاء التي تقع قبل التنزيل والتحقق منه أو خلالهما تترك السيرفر كما كان؛ أما <code lang="en" dir="ltr">the agent failed to start</code> و<code lang="en" dir="ltr">the helper socket failed</code> فيقعان بعد تثبيت الوكيل، حين لا تبدأ إحدى خدمتيه.</p>
+  <dl class="trouble">
+    <dt><code lang="en" dir="ltr">error: run as root (sudo)</code></dt>
+    <dd>شغّله مع <code lang="en" dir="ltr">sudo</code> كما في الأمر: <code lang="en" dir="ltr">… | sudo sh</code>.</dd>
+    <dt><code lang="en" dir="ltr">error: systemd is required</code></dt>
+    <dd>يعمل الوكيل خدمةً في systemd، فيحتاج سيرفراً يقلع بـ&nbsp;systemd، مثل Debian أو Ubuntu أو <span dir="ltr" class="nw">Raspberry Pi OS</span>.</dd>
+    <dt><code lang="en" dir="ltr">error: unsupported architecture …</code></dt>
+    <dd>الوكيل مبني للسيرفرات ذات 64 بت فقط، <code lang="en" dir="ltr">arm64</code> و<code lang="en" dir="ltr">amd64</code>، ولا يعمل على نظام 32 بت.</dd>
+    <dt><code lang="en" dir="ltr">error: download failed: …</code></dt>
+    <dd>تعذّر على السيرفر تنزيل الإصدار. تحقق من اتصاله بالإنترنت وشغّل الأمر مرة أخرى.</dd>
+    <dt><code lang="en" dir="ltr">… is not signed by the Homelab Pulse release workflow: not installing</code>، أو <code lang="en" dir="ltr">… does not match the signed checksum: not installing</code></dt>
+    <dd>ما نُزِّل ليس الإصدار كما نُشر، فلم يُثبَّت شيء. شغّل الأمر لاحقاً، ولا تثبّت ذلك الملف بيدك.</dd>
+    <dt><code lang="en" dir="ltr">error: the agent failed to start: journalctl -u hlpulse-agent</code></dt>
+    <dd>سجله يقول السبب: <code lang="en" dir="ltr">journalctl -u hlpulse-agent -e</code>. وأكثر سببين شيوعاً أدناه.</dd>
+    <dt><code lang="en" dir="ltr">parse /etc/hlpulse/agent.yaml: …</code></dt>
+    <dd>قيمة لا يقدر الوكيل على قراءتها، مع رقم سطرها. استعمل المسافات في الإزاحة لا علامات الجدولة (tab)، وقارن المفتاح بـ<a href="../configuration/">مرجع الإعدادات</a>، ثم <code lang="en" dir="ltr">sudo systemctl restart hlpulse-agent</code>.</dd>
+    <dt><code lang="en" dir="ltr">LAN listener: …</code></dt>
+    <dd>لا يقدر الوكيل على الاستماع على منفذه، 8443 افتراضياً، وغالباً لأن برنامجاً آخر يشغله. أوقف ذلك البرنامج، أو انقل الوكيل بالمفتاح <code lang="en" dir="ltr">listen.lan</code> في <a href="../configuration/#listen">إعداداته</a>.</dd>
+    <dt><code lang="en" dir="ltr">error: the helper socket failed: journalctl -u hlpulse-helper.socket</code></dt>
+    <dd>لم يبدأ المساعد الذي يتولّى ما يحتاج صلاحية root. وسجله يقول السبب: <code lang="en" dir="ltr">journalctl -u hlpulse-helper.socket</code>.</dd>
+  </dl>
+  <p>ويستمر الوكيل في العمل دون بعض ما يقرؤه، ويقول ذلك في سجله عند بدئه:</p>
+  <dl class="trouble">
+    <dt><code lang="en" dir="ltr">Docker not reachable; container features disabled</code></dt>
+    <dd>كما في <a href="#features">Docker غير متاح</a> أعلاه.</dd>
+    <dt><code lang="en" dir="ltr">systemd not reachable over D-Bus; unit features disabled</code></dt>
+    <dd>كما في <a href="#features">تعذّر الوصول إلى systemd</a> أعلاه.</dd>
+    <dt><code lang="en" dir="ltr">SMART not available (smartctl missing or not permitted)</code></dt>
+    <dd>تحتاج صحة الأقراص إلى <code lang="en" dir="ltr">smartctl</code> من حزمة smartmontools: <code lang="en" dir="ltr">sudo apt install smartmontools</code>، ثم أعد تشغيل الوكيل.</dd>
+  </dl>
+  <div class="tip"><p>لم تجد رسالتك هنا؟ <a href="../../about/#contact">راسلنا</a>، واذكر ما فعلت وما رأيت، والإصدارين معاً.</p></div>
+</article>
+</main>
+<!-- @footer -->
+<footer class="wide foot">
+  <div class="foot-links">
+    <div class="foot-group">
+      <h2>التطبيق</h2>
+      <ul>
+        <li><a href="../" aria-current="true">أدلة الإعداد</a></li>
+        <li><a href="../../download/">التنزيل</a></li>
+        <li><a href="../../pricing/">الأسعار</a></li>
+        <li><a href="../../changelog/">سجل التغييرات</a></li>
+        <li><a href="../../roadmap/">خارطة الطريق</a></li>
+      </ul>
+    </div>
+    <div class="foot-group">
+      <h2>المشروع</h2>
+      <ul>
+        <li><a href="../../about/">من نحن</a></li>
+        <li><a href="../../source/">الكود المصدري</a></li>
+        <li><a href="../../support/">الدعم</a></li>
+        <li><a href="../../press/">حقيبة الصحافة</a></li>
+        <li><a href="../../about/#contact">تواصل معنا</a></li>
+      </ul>
+    </div>
+    <div class="foot-group">
+      <h2>السياسات</h2>
+      <ul>
+        <li><a href="../../security/">الأمان</a></li>
+        <li><a href="../../privacy/">سياسة الخصوصية</a></li>
+        <li><a href="../../terms/">شروط الاستخدام</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot-copy"><span dir="ltr">© 2026 Aldaghir</span></p>
+</footer>
+<!-- /@footer -->
+</body>
+</html>

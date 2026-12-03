@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<!-- @head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting · Homelab Pulse</title>
+<meta name="description" content="What the app's and the agent's error messages mean and what to do about each: reaching the server, pairing, remote access, alerts and the agent.">
+<meta name="theme-color" content="#F3F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1113" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/changa-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/changa-arabic-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://pulse.aldaghir.com/guides/troubleshooting/">
+<link rel="alternate" hreflang="en" href="https://pulse.aldaghir.com/guides/troubleshooting/">
+<link rel="alternate" hreflang="ar" href="https://pulse.aldaghir.com/ar/guides/troubleshooting/">
+<link rel="alternate" hreflang="x-default" href="https://pulse.aldaghir.com/guides/troubleshooting/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Homelab Pulse">
+<meta property="og:title" content="Troubleshooting · Homelab Pulse">
+<meta property="og:description" content="What the app's and the agent's error messages mean and what to do about each: reaching the server, pairing, remote access, alerts and the agent.">
+<meta property="og:url" content="https://pulse.aldaghir.com/guides/troubleshooting/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:image" content="https://pulse.aldaghir.com/assets/og-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A phone showing the Homelab Pulse dashboard, a server's alerts, processor, memory, temperature, storage and network, beside the app's name and the words: Your home server in your pocket">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Troubleshooting · Homelab Pulse">
+<meta name="twitter:description" content="What the app's and the agent's error messages mean and what to do about each: reaching the server, pairing, remote access, alerts and the agent.">
+<meta name="twitter:image" content="https://pulse.aldaghir.com/assets/og-en.jpg">
+<meta name="twitter:image:alt" content="A phone showing the Homelab Pulse dashboard, a server's alerts, processor, memory, temperature, storage and network, beside the app's name and the words: Your home server in your pocket">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Setup guides",
+      "item": "https://pulse.aldaghir.com/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Troubleshooting",
+      "item": "https://pulse.aldaghir.com/guides/troubleshooting/"
+    }
+  ]
+}
+</script>
+<!-- /@head -->
+</head>
+<body>
+<!-- @header -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="wide top">
+  <a class="brand" href="../../"><img src="../../assets/icon.svg" alt="" role="presentation" width="34" height="34"><span dir="ltr">Homelab Pulse</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="../../#features">Features</a>
+    <a href="../../#how">How it works</a>
+    <a href="../../security/">Security</a>
+    <a href="../../pricing/">Pricing</a>
+    <a href="../" aria-current="true">Guides</a>
+    <a href="../../download/">Download</a>
+    <a href="../../support/">Support</a>
+  </nav>
+  <a class="lang" href="../../ar/guides/troubleshooting/" hreflang="ar" lang="ar">العربية</a>
+  <details class="menu">
+    <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="cross" d="M6 6l12 12M18 6L6 18"/></svg><span class="sr">Menu</span></summary>
+    <nav aria-label="Main">
+      <a href="../../#features">Features</a>
+      <a href="../../#how">How it works</a>
+      <a href="../../security/">Security</a>
+      <a href="../../pricing/">Pricing</a>
+      <a href="../" aria-current="true">Guides</a>
+      <a href="../../download/">Download</a>
+      <a href="../../support/">Support</a>
+    </nav>
+  </details>
+</header>
+<!-- /@header -->
+<main id="main" tabindex="-1" class="wrap">
+<article class="card">
+  <p class="crumbs"><a href="../">Setup guides</a></p>
+  <h1>Troubleshooting</h1>
+  <p class="lead">When something fails, the app says what happened, why, and what to do. Find the message you see below, under the part of the app it comes from. Messages from the agent itself, printed on the server or in its log, are at the end.</p>
+  <section class="summary" aria-labelledby="first">
+    <h2 id="first">First checks</h2>
+    <ul>
+      <li>In the app, <strong>Settings → Connection doctor</strong> tries every route to your server, one check at a time: <strong>Reach server on local network</strong>, <strong>Secure login (local)</strong>, <strong>Reach server via Cloudflare</strong>, <strong>Secure login (remote)</strong> and <strong>Live data stream</strong>. A failed check shows one of the messages on this page. Tap <strong>Run again</strong> after a fix.</li>
+      <li>On the server, <code>systemctl status hlpulse-agent</code> says whether the agent runs, and <code>journalctl -u hlpulse-agent -e</code> shows its latest messages, the reason it stopped among them.</li>
+      <li>Writing to us? Give the app’s version from <strong>Settings → About</strong> and the agent’s from <code>hlpulse-agent version</code>.</li>
+    </ul>
+  </section>
+  <nav class="toc" aria-label="Sections">
+    <ol>
+      <li><a href="#reach">Reaching the server</a></li>
+      <li><a href="#pairing">Pairing</a></li>
+      <li><a href="#access">This phone’s access</a></li>
+      <li><a href="#remote">Away from home</a></li>
+      <li><a href="#alerts">Alerts and Telegram</a></li>
+      <li><a href="#features">Containers, services and the terminal</a></li>
+      <li><a href="#agent">On the server</a></li>
+    </ol>
+  </nav>
+  <h2 id="reach">Reaching the server</h2>
+  <dl class="trouble">
+    <dt>Can't reach the server</dt>
+    <dd>The server is off, the phone is on another network, or the server’s address changed. At home, the phone and the server must share a network, and the server must accept TCP port 8443 from it: if it runs a firewall, allow that port from your local network. Away from home, the app needs <a href="../remote-access/">remote access through Cloudflare</a>. Then check that the agent runs (<a href="#first">first checks</a>).</dd>
+    <dt>The server is taking too long to respond</dt>
+    <dd>The connection is slow, or the server is busy. Try again in a moment.</dd>
+    <dt>This phone has no network</dt>
+    <dd>Turn on Wi-Fi or mobile data. The app reconnects by itself.</dd>
+    <dt>Android is blocking this app's network</dt>
+    <dd>The phone has a network, but an always-on VPN that blocks connections without it is off, or the phone’s administrator or a data setting restricts this app. Connect the VPN, or allow this app’s data in Android’s settings; the app reconnects by itself.</dd>
+    <dt>The server hit an internal error</dt>
+    <dd>The agent failed while answering. Its log says why: <code>journalctl -u hlpulse-agent -e</code>.</dd>
+  </dl>
+  <h2 id="pairing">Pairing</h2>
+  <dl class="trouble">
+    <dt>The pairing code is invalid or expired</dt>
+    <dd>A pairing code works once and expires after 10 minutes. Run <code>sudo hlpulse-agent pair</code> on the server for a new one, and scan it or type it at once.</dd>
+    <dt>This isn't a Homelab Pulse code, or This is not a pairing code. Scan the one the agent prints.</dt>
+    <dd>The camera read another QR code. Scan the one the installer, or <code>sudo hlpulse-agent pair</code>, prints in the server’s terminal.</dd>
+    <dt>This server did not announce its identity</dt>
+    <dd>You added the server by hand, so the app has no QR code to prove who answers. Compare the fingerprint it shows with the one <code>sudo hlpulse-agent pair</code> prints before you tap <strong>Pair</strong>.</dd>
+    <dt>The server's identity changed</dt>
+    <dd>The certificate the server presented is not the one the phone saved when it paired. It changes only when the agent’s data in <code>/var/lib/hlpulse</code> is gone, as after removing the agent with its data; <a href="../update-agent/">an update</a> keeps it. If you did that, pair again. If you didn’t, don’t: someone may be intercepting your connection.</dd>
+  </dl>
+  <h2 id="access">This phone’s access</h2>
+  <dl class="trouble">
+    <dt>This device is no longer paired</dt>
+    <dd>It was removed from the server in <strong>Members &amp; devices</strong>, or its pairing was reset. Pair it again: <code>sudo hlpulse-agent pair</code> on the server, or <a href="../invite/">an invite</a> from an admin’s phone.</dd>
+    <dt>This device's access has ended</dt>
+    <dd>It was invited for a limited time, and that time is over. Ask the server’s owner for a new invite, then pair again.</dd>
+    <dt>This phone works on the home network only</dt>
+    <dd>Its access away from home is off. Connect to your home network, or ask an admin to turn on <strong>Access away from home</strong> for this phone in <strong>Members &amp; devices</strong>.</dd>
+    <dt>Too many attempts</dt>
+    <dd>The server limits repeated attempts to protect itself. Wait a few minutes before trying again.</dd>
+    <dt>Set a screen lock to use this</dt>
+    <dd>Actions behind a fingerprint need a screen lock on the phone. Set a PIN, pattern or password in Android’s settings, then pair this phone again.</dd>
+  </dl>
+  <h2 id="remote">Away from home</h2>
+  <p>Each of these comes from <a href="../remote-access/">remote access</a>, whose guide goes through them as you set it up.</p>
+  <dl class="trouble">
+    <dt>Remote access isn't set up</dt>
+    <dd>The phone is away from home and the server has no route through Cloudflare yet. Set it up from <strong>Settings → Remote access</strong> while you’re at home.</dd>
+    <dt>Cloudflare Access rejected the request</dt>
+    <dd>The service token was revoked or expired, or no longer matches the Access policy. Run the remote access setup again, or rotate the service token.</dd>
+    <dt>No running tunnel was found</dt>
+    <dd>cloudflared isn’t installed, or no tunnel is connected on the server. Install cloudflared on the server first, then run the setup again.</dd>
+    <dt>The tunnel has no route to the server for this hostname</dt>
+    <dd>The tunnel doesn’t send this hostname to the agent. Add the hostname to the tunnel with the service <code>http://127.0.0.1:8444</code>, in cloudflared’s configuration or in Zero Trust → Networks → Tunnels, then try again.</dd>
+    <dt>The tunnel can't reach the server</dt>
+    <dd>The tunnel is up, but the agent behind it isn’t answering. Make sure the agent and cloudflared both run on the server: <code>systemctl status hlpulse-agent</code>, then <code>sudo systemctl restart cloudflared</code>.</dd>
+  </dl>
+  <h2 id="alerts">Alerts and Telegram</h2>
+  <dl class="trouble">
+    <dt>Alerts don't arrive</dt>
+    <dd>Allow notifications for the app, and exclude it from battery optimisation: some phones stop apps in the background. Alerts are checked on the server, so <a href="../telegram/">Telegram</a> reaches you even while the phone is off.</dd>
+    <dt>No device is registered for notifications</dt>
+    <dd>Notifications are blocked on this phone, or the app hasn’t registered yet. Allow notifications for Homelab Pulse and open the app once.</dd>
+    <dt>Telegram didn't accept this token</dt>
+    <dd>The bot’s token may have been revoked. Create a new one with <code>/token</code> in BotFather and enter it again.</dd>
+    <dt>The server can't reach Telegram</dt>
+    <dd>Telegram’s messages leave from the server, not the phone. Check the server’s internet connection, and that it may reach <code>api.telegram.org</code>.</dd>
+    <dt>The bot can't message you</dt>
+    <dd>Open the bot in Telegram and tap <strong>Start</strong>, or unblock it.</dd>
+  </dl>
+  <h2 id="features">Containers, services and the terminal</h2>
+  <dl class="trouble">
+    <dt>Docker isn't available on this server</dt>
+    <dd>Docker isn’t installed or isn’t running, or the agent can’t reach its socket. Check it with <code>systemctl status docker</code>, and that <code>docker.socket</code> in <a href="../configuration/#docker">the agent’s settings</a> names it. After changing that key, restart the helper, then the agent: <code>sudo systemctl restart hlpulse-helper</code>, then <code>sudo systemctl restart hlpulse-agent</code>.</dd>
+    <dt>systemd isn't reachable</dt>
+    <dd>The agent can’t talk to systemd over the system D-Bus, which it needs, often because of a container or permissions. Its log says more: <code>journalctl -u hlpulse-agent -e</code>.</dd>
+    <dt>The terminal is disabled on this server</dt>
+    <dd>For safety, the terminal stays off unless the server’s owner turns it on: set <code>terminal.enabled</code> in <a href="../configuration/#terminal">the agent’s settings</a>, then restart the agent.</dd>
+    <dt>Terminal needs admin access</dt>
+    <dd>Only admin phones open the terminal. Ask the server’s owner to invite this phone with admin access.</dd>
+    <dt>The agent version isn't compatible, or Update the agent on your server</dt>
+    <dd>The agent is older than this app supports. <a href="../update-agent/">Update the agent</a>, then tap <strong>Try again</strong>.</dd>
+    <dt>Update the app</dt>
+    <dd>The agent is newer than this app supports. Install the latest Homelab Pulse.</dd>
+  </dl>
+  <h2 id="agent">On the server</h2>
+  <p>The installer prints its errors after <code>error:</code> and stops. Those before and during the download and its checks leave the server as it was; <code>the agent failed to start</code> and <code>the helper socket failed</code> come after the agent is installed, when one of its services does not start.</p>
+  <dl class="trouble">
+    <dt><code>error: run as root (sudo)</code></dt>
+    <dd>Run it with <code>sudo</code>, as the command shows: <code>… | sudo sh</code>.</dd>
+    <dt><code>error: systemd is required</code></dt>
+    <dd>The agent runs as a systemd service, so it needs a server that boots with systemd, such as Debian, Ubuntu or Raspberry Pi OS.</dd>
+    <dt><code>error: unsupported architecture …</code></dt>
+    <dd>The agent is built for 64-bit servers only, <code>arm64</code> and <code>amd64</code>. A 32-bit system can’t run it.</dd>
+    <dt><code>error: download failed: …</code></dt>
+    <dd>The server couldn’t download the release. Check its internet connection and run the command again.</dd>
+    <dt><code>… is not signed by the Homelab Pulse release workflow: not installing</code>, or <code>… does not match the signed checksum: not installing</code></dt>
+    <dd>What was downloaded isn’t the release as it was published, so nothing was installed. Run the command again later, and don’t install that download by hand.</dd>
+    <dt><code>error: the agent failed to start: journalctl -u hlpulse-agent</code></dt>
+    <dd>Its log says why: <code>journalctl -u hlpulse-agent -e</code>. Two reasons come up most, below.</dd>
+    <dt><code>parse /etc/hlpulse/agent.yaml: …</code></dt>
+    <dd>A value the agent can’t read, with its line. Indent with spaces, never tabs, compare the key with <a href="../configuration/">the configuration reference</a>, then <code>sudo systemctl restart hlpulse-agent</code>.</dd>
+    <dt><code>LAN listener: …</code></dt>
+    <dd>The agent can’t listen on its port, 8443 by default, usually because another program holds it. Stop that program, or move the agent with <code>listen.lan</code> in <a href="../configuration/#listen">its settings</a>.</dd>
+    <dt><code>error: the helper socket failed: journalctl -u hlpulse-helper.socket</code></dt>
+    <dd>The helper, which does the root-only work, didn’t start. Its log says why: <code>journalctl -u hlpulse-helper.socket</code>.</dd>
+  </dl>
+  <p>The agent keeps running without some of what it reads, and says so in its log when it starts:</p>
+  <dl class="trouble">
+    <dt><code>Docker not reachable; container features disabled</code></dt>
+    <dd>As <a href="#features">Docker isn't available</a> above.</dd>
+    <dt><code>systemd not reachable over D-Bus; unit features disabled</code></dt>
+    <dd>As <a href="#features">systemd isn't reachable</a> above.</dd>
+    <dt><code>SMART not available (smartctl missing or not permitted)</code></dt>
+    <dd>Drive health needs <code>smartctl</code>, from the smartmontools package: <code>sudo apt install smartmontools</code>, then restart the agent.</dd>
+  </dl>
+  <div class="tip"><p>Not here? <a href="../../about/#contact">Write to us</a>, with what you did and what you saw, and both versions.</p></div>
+</article>
+</main>
+<!-- @footer -->
+<footer class="wide foot">
+  <div class="foot-links">
+    <div class="foot-group">
+      <h2>The app</h2>
+      <ul>
+        <li><a href="../" aria-current="true">Setup guides</a></li>
+        <li><a href="../../download/">Download</a></li>
+        <li><a href="../../pricing/">Pricing</a></li>
+        <li><a href="../../changelog/">Changelog</a></li>
+        <li><a href="../../roadmap/">Roadmap</a></li>
+      </ul>
+    </div>
+    <div class="foot-group">
+      <h2>The project</h2>
+      <ul>
+        <li><a href="../../about/">About</a></li>
+        <li><a href="../../source/">Source Code</a></li>
+        <li><a href="../../support/">Support</a></li>
+        <li><a href="../../press/">Press kit</a></li>
+        <li><a href="../../about/#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="foot-group">
+      <h2>Policies</h2>
+      <ul>
+        <li><a href="../../security/">Security</a></li>
+        <li><a href="../../privacy/">Privacy Policy</a></li>
+        <li><a href="../../terms/">Terms of Use</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot-copy"><span dir="ltr">© 2026 Aldaghir</span></p>
+</footer>
+<!-- /@footer -->
+</body>
+</html>

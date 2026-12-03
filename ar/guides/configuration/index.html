@@ -217,7 +217,7 @@
     </div>
   </dl>
   <h2 id="backups"><code lang="en" dir="ltr">backups</code> · النسخ الاحتياطية</h2>
-  <p>قائمة بملفات ختم، ملف لكل مهمة نسخ: تكتب المهمة الوقت في ملفها (بثواني Unix) أو تحدّث وقت تعديله فقط كلما نجحت، كأن تنتهي بالأمر <code lang="en" dir="ltr">date +%s &gt; /var/backups/.last-ok</code>. ويعرض التطبيق عمر كل نسخة، وتنبّهك قاعدة النسخ حين يتجاوز عمر إحداها حدّه. والقائمة فارغة افتراضياً، ويجب أن يقدر الوكيل على قراءة كل ملف.</p>
+  <p>قائمة بملفات ختم، ملف لكل مهمة نسخ: تكتب المهمة الوقت في ملفها (بثواني Unix) أو تحدّث وقت تعديله فقط كلما نجحت، كأن تنتهي بالأمر <code lang="en" dir="ltr">date +%s &gt; /var/backups/.last-ok</code>. ويعرض التطبيق عمر كل نسخة، وتنبّهك قاعدة النسخ حين يتجاوز عمر إحداها حدّه. والقائمة فارغة افتراضياً، ويجب أن يقدر الوكيل على قراءة كل ملف. ويشرح دليل <a href="../backups/">راقب نسخك الاحتياطية</a> ذلك خطوة بخطوة.</p>
   <pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="مثال: نسخة احتياطية">backups:
   - { name: nightly, path: /var/backups/.last-ok, max_age_hours: 26 }</pre>
   <dl class="keys">
@@ -291,13 +291,13 @@
     </div>
     <div id="checks.interval">
       <dt><code lang="en" dir="ltr">interval</code></dt>
-      <dd><p>المدة بين فحصين، من <code lang="en" dir="ltr">30s</code> إلى <code lang="en" dir="ltr">1h</code>: وما خرج عنهما يُؤخذ بأقرب الحدّين، إلا ما دون <code lang="en" dir="ltr">1s</code> فيُؤخذ القيمة الافتراضية <code lang="en" dir="ltr">1m</code>.</p>
+      <dd><p>المدة بين فحصين، من <code lang="en" dir="ltr">30s</code> إلى <code lang="en" dir="ltr">1h</code>: وما خرج عنهما يُؤخذ بأقرب الحدّين، إلا ما دون <code lang="en" dir="ltr">1s</code> فتُؤخذ مكانه القيمة الافتراضية <code lang="en" dir="ltr">1m</code>.</p>
         <p class="kv"><span>الافتراضي</span> <code lang="en" dir="ltr">1m</code></p>
         <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">interval: 5m</code></p></dd>
     </div>
     <div id="checks.timeout">
       <dt><code lang="en" dir="ltr">timeout</code></dt>
-      <dd><p>أقصى مدة للفحص الواحد، من <code lang="en" dir="ltr">1s</code> إلى <code lang="en" dir="ltr">15s</code>: وما زاد يُؤخذ <code lang="en" dir="ltr">15s</code>، وما دون <code lang="en" dir="ltr">1s</code> (مثل <code lang="en" dir="ltr">500ms</code>) يُؤخذ القيمة الافتراضية <code lang="en" dir="ltr">5s</code>.</p>
+      <dd><p>أقصى مدة للفحص الواحد، من <code lang="en" dir="ltr">1s</code> إلى <code lang="en" dir="ltr">15s</code>: وما زاد يُؤخذ <code lang="en" dir="ltr">15s</code>، وما دون <code lang="en" dir="ltr">1s</code> (مثل <code lang="en" dir="ltr">500ms</code>) فتُؤخذ مكانه القيمة الافتراضية <code lang="en" dir="ltr">5s</code>.</p>
         <p class="kv"><span>الافتراضي</span> <code lang="en" dir="ltr">5s</code></p>
         <p class="kv"><span>مثال</span> <code lang="en" dir="ltr">timeout: 10s</code></p></dd>
     </div>
@@ -352,7 +352,7 @@
     </div>
   </dl>
   <h2 id="files"><code lang="en" dir="ltr">files</code> · متصفح الملفات</h2>
-  <p>للقراءة فقط، ومتوقف حتى تفعّله وتسرد جذوره. ولا يفتحه إلا هاتف مسؤول سمح له مسؤول بتصفح الملفات (الإعدادات › الأعضاء والأجهزة)، بعد بصمة.</p>
+  <p>للقراءة فقط، ومتوقف حتى تفعّله وتسرد جذوره. ولا يفتحه إلا هاتف مسؤول سمح له مسؤول بتصفح الملفات (الإعدادات › الأعضاء والأجهزة)، بعد بصمة. ويشرح دليل <a href="../files/">تصفّح ملفات سيرفرك</a> ذلك خطوة بخطوة.</p>
   <pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="مثال: متصفح الملفات">files:
   enabled: true
   roots:

@@ -164,9 +164,12 @@
     <dd><code>systemctl status hlpulse-agent</code> shows its state, and <code>journalctl -u hlpulse-agent -e</code> its latest messages.</dd>
     <dt>Changing what the agent watches</dt>
     <dd>Its settings are in <code>/etc/hlpulse/agent.yaml</code>, and the <a href="../configuration/">configuration reference</a> explains every key. Restart it after an edit: <code>sudo systemctl restart hlpulse-agent</code>.</dd>
+    <dt>Updating the agent</dt>
+    <dd>Run the install command again. <a href="../update-agent/">Update the agent</a> says what it keeps.</dd>
     <dt>Removing the agent</dt>
     <dd>Run the install command with <code>--uninstall</code> added: <code>curl -fsSL …/install.sh | sudo sh -s -- --uninstall</code>. It stops and removes the agent. Its data in <code>/var/lib/hlpulse</code> and settings in <code>/etc/hlpulse</code> stay until you delete them.</dd>
   </dl>
+  <p>Anything else: <a href="../troubleshooting/">Troubleshooting</a>.</p>
 </article>
 </main>
 <!-- @footer -->

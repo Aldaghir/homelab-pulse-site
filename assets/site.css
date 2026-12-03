@@ -127,7 +127,7 @@ code, kbd, .ltr { font-family: var(--mono); font-size: .9em; direction: ltr; uni
    address in a line of text breaks where it must. */
 :is(h1, h2, h3) .nw { display: inline-block; max-width: 100%; white-space: normal; }
 [dir="rtl"] :is(h1, h2, h3) .nw { text-align: right; }
-:is(p, li, dd) :is(code, a) { overflow-wrap: anywhere; }
+:is(p, li, dt, dd) :is(code, a) { overflow-wrap: anywhere; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Columns: the reading column of long pages, and the wide one of the header, the footer and the home page. */

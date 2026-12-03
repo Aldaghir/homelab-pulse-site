@@ -188,7 +188,7 @@
     </div>
   </dl>
   <h2 id="backups"><code>backups</code> · Backups</h2>
-  <p>A list of stamp files, one for each backup job: the job writes the time into its file (in Unix seconds) or only touches it, each time it succeeds, for instance by ending with <code>date +%s &gt; /var/backups/.last-ok</code>. The app shows each backup’s age, and the backup rule alerts you when one is older than its limit. Empty by default; the agent must be able to read each file.</p>
+  <p>A list of stamp files, one for each backup job: the job writes the time into its file (in Unix seconds) or only touches it, each time it succeeds, for instance by ending with <code>date +%s &gt; /var/backups/.last-ok</code>. The app shows each backup’s age, and the backup rule alerts you when one is older than its limit. Empty by default; the agent must be able to read each file. <a href="../backups/">Watch your backups</a> goes through it step by step.</p>
   <pre tabindex="0" role="region" aria-label="Example: a backup">backups:
   - { name: nightly, path: /var/backups/.last-ok, max_age_hours: 26 }</pre>
   <dl class="keys">
@@ -323,7 +323,7 @@
     </div>
   </dl>
   <h2 id="files"><code>files</code> · The file browser</h2>
-  <p>Read-only, and off until you turn it on and list its roots. Only admin phones that an admin allowed to browse files (Settings › Members &amp; devices) can open it, after a fingerprint.</p>
+  <p>Read-only, and off until you turn it on and list its roots. Only admin phones that an admin allowed to browse files (Settings › Members &amp; devices) can open it, after a fingerprint. <a href="../files/">Browse your server’s files</a> goes through it step by step.</p>
   <pre tabindex="0" role="region" aria-label="Example: the file browser">files:
   enabled: true
   roots:
