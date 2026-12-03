@@ -81,7 +81,7 @@
       <p>End the job with a line that runs only when the backup succeeded, and writes the time into a file of your choice, in Unix seconds:</p>
       <pre tabindex="0" role="region" aria-label="Example: the end of a backup job">your-backup-command &amp;&amp; date +%s &gt; /var/backups/.last-ok</pre>
       <p>Or only touch the file: the agent then reads the time it last changed. One stamp file for each job you want to watch.</p>
-      <div class="tip"><p>Write seconds, as <code>date +%s</code> does. A time in milliseconds reads as a moment in the future, and that backup would never look late.</p></div>
+      <div class="tip"><p>Write seconds, as <code>date +%s</code> does. A time more than an hour ahead of the server’s clock, as one in milliseconds is, counts as no success: the backup shows <strong>Invalid stamp</strong>, and says why.</p></div>
     </li>
     <li>
       <h2>Let the agent read it</h2>
@@ -104,19 +104,21 @@
     </li>
     <li>
       <h2>Check it in the app</h2>
-      <p>On the dashboard, under <strong>Homelab</strong>, the <strong>Backups</strong> tile counts the fresh and the stale ones. Tap it, or open <strong>Settings → Notifications &amp; integrations → Backups</strong>: each backup shows <strong>Fresh</strong>, <strong>Stale</strong> or <strong>Never ran</strong>, with its <strong>Last success</strong>, and its limit under <strong>Expected at least every</strong>. Until a backup is listed, the screen says <strong>No backup checks yet</strong>.</p>
+      <p>On the dashboard, under <strong>Homelab</strong>, the <strong>Backups</strong> tile counts the fresh and the stale ones. Tap it, or open <strong>Settings → Notifications &amp; integrations → Backups</strong>: each backup shows <strong>Fresh</strong>, <strong>Stale</strong>, <strong>Never ran</strong>, <strong>Unreadable</strong> or <strong>Invalid stamp</strong>, with its <strong>Last success</strong>, and its limit under <strong>Expected at least every</strong>. The last two say what is wrong under <strong>Why</strong>. Until a backup is listed, the screen says <strong>No backup checks yet</strong>.</p>
     </li>
   </ol>
   <h2 id="alert">The alert</h2>
-  <p>The rule <strong>Stale backups</strong>, in <strong>Settings → Alert rules</strong>, is on from the start. It is checked on the server, so it fires while the phone sleeps: when a backup gets older than its <code>max_age_hours</code>, or its stamp can’t be read, you get a warning, <strong>Backup nightly is stale</strong>, as a notification and, if you set it up, <a href="../telegram/">on Telegram</a>. It clears by itself after the next success.</p>
+  <p>The rule <strong>Stale backups</strong>, in <strong>Settings → Alert rules</strong>, is on from the start. It is checked on the server, so it fires while the phone sleeps: when a backup gets older than its <code>max_age_hours</code>, or its stamp is missing, can’t be read or is invalid, you get a warning, <strong>Backup nightly is stale</strong>, as a notification and, if you set it up, <a href="../telegram/">on Telegram</a>. It clears by itself after the next success.</p>
   <h2 id="trouble">If something goes wrong</h2>
   <dl class="trouble">
     <dt>The backup shows Never ran</dt>
-    <dd>The agent can’t read its stamp: the file doesn’t exist yet, its <code>path</code> is misspelt, the <code>hlpulse</code> account may not read it, or it is under <code>/tmp</code>. Run the check of step 2 with the same path.</dd>
+    <dd>The agent finds no stamp: the file doesn’t exist yet, its <code>path</code> is misspelt, or it is under <code>/tmp</code>. Run the check of step 2 with the same path.</dd>
+    <dt>It shows Unreadable</dt>
+    <dd>The file is there, but the agent can’t read it, and <strong>Why</strong> says what stops it: <strong>The agent has no permission to read it</strong> (give the <code>hlpulse</code> account read access, step 2), <strong>The path is a folder, not a file</strong>, <strong>The disk or the share failed while reading it</strong>, <strong>The storage that holds it does not answer</strong> (a network share that dropped), or <strong>The agent could not read it</strong>. The agent’s log, <code>journalctl -u hlpulse-agent -e</code>, has the system’s own words.</dd>
     <dt>It shows Stale, but the job ran</dt>
     <dd>The stamp changes only when the line after <code>&amp;&amp;</code> runs, so the backup itself failed, or the job writes another file. Look at the job’s own output.</dd>
-    <dt>It always shows Fresh</dt>
-    <dd>The file probably holds milliseconds. Write the time with <code>date +%s</code>.</dd>
+    <dt>It shows Invalid stamp</dt>
+    <dd>Its time is more than an hour ahead of the server’s clock. <strong>Its time is ahead of the server's clock: probably milliseconds, not seconds</strong>: write the time with <code>date +%s</code>. <strong>Its time is ahead of the server's clock</strong> alone: the clock of the machine that writes it, or the server’s own, is wrong.</dd>
     <dt>The backup isn’t in the app</dt>
     <dd>Restart the agent after every edit. A line it can’t read keeps it from starting, and <code>journalctl -u hlpulse-agent -e</code> says where; a misspelt key is ignored without a word. More in <a href="../troubleshooting/">Troubleshooting</a>.</dd>
   </dl>
