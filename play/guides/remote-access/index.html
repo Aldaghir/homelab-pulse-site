@@ -124,11 +124,13 @@
       <figure class="shot">
       <picture>
         <source srcset="../../../guides/img/remote_on_en_dark.webp" media="(prefers-color-scheme: dark)">
-        <img src="../../../guides/img/remote_on_en_light.webp" alt="Remote access is on, with the public hostname and the test button" width="411" height="891" loading="lazy" decoding="async">
+        <img src="../../../guides/img/remote_on_en_light.webp" alt="Remote access is on, with the public hostname, the test button and the Cloudflare Access key" width="411" height="891" loading="lazy" decoding="async">
       </picture>
     </figure>
     </li>
   </ol>
+  <h2 id="key">Which phones get in, and the shared key</h2>
+  <p>Admin phones always reach the server through Cloudflare, and hold its shared key. Any other phone does only once an admin turns on <strong>Access away from home</strong> for it in <strong>Settings → Members &amp; devices</strong>. All these phones share one service token, shown under <strong>Cloudflare Access key</strong> on this screen. When a phone is lost or someone leaves, paste a Cloudflare API token with the same permissions as the setup (used once, never stored) and tap <strong>Rotate the key</strong>: the old key keeps working for 7 days, so the other phones pick up the new one when they connect. For a lost or stolen phone, turn on <strong>End the old key now</strong> first: the other phones then need to open the app on the home network once.</p>
   <h2 id="manual">Already have an Access application?</h2>
   <div class="aside">
     <p>Choose <strong>Manual</strong>, enter the hostname, and paste the <strong>Client ID</strong> and <strong>Client Secret</strong> of a service token from <strong>Zero Trust → Access → Service auth</strong>. The team domain and application audience are found from the hostname.</p>
@@ -141,7 +143,7 @@
   </div>
   <h2 id="trouble">If something goes wrong</h2>
   <dl class="trouble">
-    <dt>“No running tunnel found”</dt>
+    <dt>“No running tunnel was found”</dt>
     <dd>Install cloudflared and start a tunnel on the server first, then run the wizard again.</dd>
     <dt>The token is refused</dt>
     <dd>Check the four permissions above and that Zone Resources include your domain.</dd>

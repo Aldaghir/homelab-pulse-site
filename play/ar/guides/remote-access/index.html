@@ -68,7 +68,7 @@
 <article class="card">
   <p class="crumbs"><a href="../">أدلة الإعداد</a></p>
   <h1>صِل إلى سيرفرك من أي مكان</h1>
-  <p class="lead">في المنزل يتصل التطبيق بسيرفرك مباشرة، وخارجه يمر عبر <span dir="ltr" class="nw">Cloudflare Tunnel</span> محمياً بـ&nbsp;<span dir="ltr" class="nw">Cloudflare Access</span>: لا يُفتح أي منفذ في الراوتر، ولا يمر إلا الهاتف الذي يملك رمز الخدمة الخاص بك. يعدّ المعالج كل ذلك من رمز API واحد في Cloudflare.</p>
+  <p class="lead">في المنزل يتصل التطبيق بسيرفرك مباشرة، وخارجه يمر عبر <span dir="ltr" class="nw">Cloudflare Tunnel</span> محمياً بـ&nbsp;<span dir="ltr">Cloudflare Access</span>: لا يُفتح أي منفذ في الراوتر، ولا يمر إلا الهاتف الذي يملك رمز الخدمة الخاص بك. يعدّ المعالج كل ذلك من رمز API واحد في Cloudflare.</p>
   <section class="needs" aria-labelledby="needs">
     <h2 id="needs">تحتاج إلى</h2>
     <ul>
@@ -126,11 +126,13 @@
       <figure class="shot">
       <picture>
         <source srcset="../../../../guides/img/remote_on_ar_dark.webp" media="(prefers-color-scheme: dark)">
-        <img src="../../../../guides/img/remote_on_ar_light.webp" alt="الوصول عن بُعد مفعّل مع اسم النطاق العام وزر الاختبار" width="411" height="891" loading="lazy" decoding="async">
+        <img src="../../../../guides/img/remote_on_ar_light.webp" alt="الوصول عن بُعد مفعّل مع اسم النطاق العام وزر الاختبار ومفتاح Cloudflare Access" width="411" height="891" loading="lazy" decoding="async">
       </picture>
     </figure>
     </li>
   </ol>
+  <h2 id="key">أي الهواتف تدخل، والمفتاح المشترك</h2>
+  <p>تصل هواتف المسؤولين إلى السيرفر عبر Cloudflare دائماً، وتحمل مفتاحه المشترك. أما غيرها فلا يصل إلا إذا فعّل له مسؤول <strong>الوصول من خارج المنزل</strong> في <strong>الإعدادات ← الأعضاء والأجهزة</strong>. وكل هذه الهواتف تتشارك رمز خدمة واحداً، يظهر تحت <strong>مفتاح Cloudflare Access</strong> في هذه الشاشة. فإذا فُقد هاتف أو غادر أحد الأعضاء، فالصق رمز API من Cloudflare بصلاحيات الإعداد نفسها (يُستخدم مرة واحدة ولا يُحفظ)، واضغط <strong>تدوير المفتاح</strong>: يبقى المفتاح القديم صالحاً 7 أيام لتأخذ بقية الهواتف الجديد عند اتصالها. ولهاتف مفقود أو مسروق فعّل أولاً <strong>إنهاء المفتاح القديم الآن</strong>: فتحتاج بقية الهواتف حينها إلى فتح التطبيق مرة على شبكة المنزل.</p>
   <h2 id="manual">لديك تطبيق Access مسبقاً؟</h2>
   <div class="aside">
     <p>اختر <strong>يدوي</strong>، واكتب اسم النطاق، ثم الصق <span lang="en" dir="ltr">Client ID</span> و<span lang="en" dir="ltr">Client Secret</span> لرمز خدمة من <span lang="en" dir="ltr">Zero Trust → Access → Service auth</span>. يُكتشف نطاق الفريق وجمهور التطبيق تلقائياً من اسم النطاق.</p>

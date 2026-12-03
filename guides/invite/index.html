@@ -105,11 +105,12 @@
   <ol class="steps">
     <li class="with-shot">
       <h2>Create the invite</h2>
-      <p>On an admin phone, open <strong>Settings → Members &amp; devices</strong>. Under <strong>Invite someone</strong>, pick the role and tap <strong>Create invite</strong>.</p>
+      <p>On an admin phone, open <strong>Settings → Members &amp; devices</strong>. Under <strong>Invite someone</strong>, pick the role, how long the access lasts under <strong>Access lasts</strong>, and whether it works outside your network with <strong>Access away from home</strong>, then tap <strong>Create invite</strong>.</p>
+      <p>For an admin, <strong>Access away from home</strong> isn’t shown: the agent always lets admin phones in away from home, as they are the ones who set up remote access and rotate its key, so an admin phone also holds the shared Cloudflare Access key. Invite as an admin only a phone that may reach the server from anywhere.</p>
       <figure class="shot">
       <picture>
         <source srcset="../img/invite_choose_en_dark.webp" media="(prefers-color-scheme: dark)">
-        <img src="../img/invite_choose_en_light.webp" alt="Members & devices, with the role choice and the Create invite button" width="411" height="891" loading="lazy" decoding="async">
+        <img src="../img/invite_choose_en_light.webp" alt="Members & devices, with the role, how long access lasts, access away from home and the Create invite button" width="411" height="891" loading="lazy" decoding="async">
       </picture>
     </figure>
     </li>
@@ -120,13 +121,13 @@
       <figure class="shot">
       <picture>
         <source srcset="../img/invite_code_en_dark.webp" media="(prefers-color-scheme: dark)">
-        <img src="../img/invite_code_en_light.webp" alt="The invite QR code, its code, expiry and share button" width="411" height="891" loading="lazy" decoding="async">
+        <img src="../img/invite_code_en_light.webp" alt="The invite QR code, its code, expiry, what it allows and the share button" width="411" height="891" loading="lazy" decoding="async">
       </picture>
     </figure>
     </li>
     <li>
       <h2>Manage access</h2>
-      <p>The new phone appears in <strong>Members &amp; devices</strong>. To cut it off, tap the remove icon next to it: it's signed out at once, and its open streams and terminal sessions end.</p>
+      <p>The new phone appears in <strong>Members &amp; devices</strong>. Tap it to set its <strong>Access away from home</strong> and whether it <strong>Sees SSH logins</strong>, for a viewer or an operator, or, for an admin, whether it <strong>Browses the server's files</strong> once <a href="../files/">the file browser</a> is on. Its role stays the one it was invited with. To cut it off, tap <strong>Revoke access</strong>: it's signed out at once, and its open streams and terminal sessions end.</p>
     </li>
   </ol>
   <div class="tip"><p>Pair the new phone while it's on the same network as the server. Every change it makes is recorded in the <strong>Audit log</strong>.</p></div>
