@@ -1,0 +1,193 @@
+<!doctype html>
+<!-- Written by tools/site_sync.py from site/faq/index.html: edit that page, never this copy (ADR-0022). -->
+<html lang="en" dir="ltr">
+<head>
+<!-- @head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Common questions · Homelab Pulse</title>
+<meta name="description" content="The questions people ask before installing Homelab Pulse: what leaves your server, open ports, offline use, free and Pro, a lost phone, and removing it.">
+<meta name="theme-color" content="#F3F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1113" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/changa-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/changa-arabic-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://pulse.aldaghir.com/faq/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Homelab Pulse">
+<meta property="og:title" content="Common questions · Homelab Pulse">
+<meta property="og:description" content="The questions people ask before installing Homelab Pulse: what leaves your server, open ports, offline use, free and Pro, a lost phone, and removing it.">
+<meta property="og:url" content="https://pulse.aldaghir.com/faq/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:image" content="https://pulse.aldaghir.com/assets/og-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A phone showing the Homelab Pulse dashboard, a server's alerts, processor, memory, temperature, storage and network, beside the app's name and the words: Your home server in your pocket">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Common questions · Homelab Pulse">
+<meta name="twitter:description" content="The questions people ask before installing Homelab Pulse: what leaves your server, open ports, offline use, free and Pro, a lost phone, and removing it.">
+<meta name="twitter:image" content="https://pulse.aldaghir.com/assets/og-en.jpg">
+<meta name="twitter:image:alt" content="A phone showing the Homelab Pulse dashboard, a server's alerts, processor, memory, temperature, storage and network, beside the app's name and the words: Your home server in your pocket">
+<!-- /@head -->
+</head>
+<body>
+<!-- @header -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="wide top">
+  <a class="brand" href="../"><img src="../../assets/icon.svg" alt="" role="presentation" width="34" height="34"><span dir="ltr">Homelab Pulse</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="../#features">Features</a>
+    <a href="../#how">How it works</a>
+    <a href="../security/">Security</a>
+    <a href="../pricing/">Pricing</a>
+    <a href="../guides/">Guides</a>
+  </nav>
+  <a class="lang" href="../ar/faq/" hreflang="ar" lang="ar">العربية</a>
+  <details class="menu">
+    <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="cross" d="M6 6l12 12M18 6L6 18"/></svg><span class="sr">Menu</span></summary>
+    <nav aria-label="Main">
+      <a href="../#features">Features</a>
+      <a href="../#how">How it works</a>
+      <a href="../security/">Security</a>
+      <a href="../pricing/">Pricing</a>
+      <a href="../guides/">Guides</a>
+    </nav>
+  </details>
+</header>
+<!-- /@header -->
+<main id="main" tabindex="-1" class="wide page">
+  <div class="page-head">
+    <h1>Common questions</h1>
+    <p class="lead">What people ask before they install Homelab Pulse, answered from what the app and the agent do. Where a page says more, the answer links to it.</p>
+  </div>
+
+  <section class="part" aria-labelledby="before-title">
+    <div class="side">
+      <p class="label"><span class="num">01</span> Before you install</p>
+      <h2 id="before-title">What it needs, and what it does not</h2>
+      <p>A phone, a server, and nothing you have to open in between.</p>
+    </div>
+    <ol class="ledger">
+      <li class="qa" id="needs">
+        <h3>Which phones and servers does it work with?</h3>
+        <p>A phone with Android 8.0 or later, and a server running Debian, Ubuntu or Raspberry Pi OS, 64-bit (arm64 or amd64), with systemd. The container features turn on when Docker is there. One agent goes on each server, and the app follows as many servers as you add. The <a href="../guides/install-agent/">installation guide</a> takes you through it.</p>
+      </li>
+      <li class="qa" id="port">
+        <h3>Do I need to open a port on my router?</h3>
+        <p>No. At home the app talks to the agent directly on your network, on port 8443 by default, which only your server’s own firewall has to allow from that network. Away from home it goes through your own Cloudflare Tunnel, behind Cloudflare Access, and nothing is opened on your router. That part is optional, and needs a domain on your Cloudflare account; the free plan is enough. <a href="../guides/remote-access/">Reach your server from anywhere</a> sets it up.</p>
+      </li>
+      <li class="qa" id="internet">
+        <h3>Does it work without the internet?</h3>
+        <p>At home, yes: your phone and your server talk to each other directly. The internet is needed only for what goes beyond your network: reaching your server from away, push notifications (from your server through our relay and Google’s Firebase to your phone) and alerts on Telegram. With no connection at all, the app shows what it last saw from each server, with how old it is.</p>
+      </li>
+      <li class="qa" id="google">
+        <h3>My phone has no Google services. Can I use it?</h3>
+        <p>Yes. Only push notifications need Google Play services, and buying Pro needs Google Play. Without Google Play services, your agent can send alerts to a Telegram bot you create, and the app scans pairing codes with a scanner of its own. The <a href="../guides/telegram/">Telegram guide</a> sets up the bot.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="part" aria-labelledby="data-title">
+    <div class="side">
+      <p class="label"><span class="num">02</span> Your data</p>
+      <h2 id="data-title">What leaves your server, and who sees it</h2>
+      <p>In short here, and in full in the <a href="../privacy/">privacy policy</a> and on the <a href="../security/">security</a> page.</p>
+    </div>
+    <ol class="ledger">
+      <li class="qa" id="sends">
+        <h3>What does it send, and where?</h3>
+        <p>Your server’s data, its readings, logs, terminal and files, travels only between your phone and your server: directly on your network, with your server’s certificate pinned when you pair, or through your own Cloudflare Tunnel, where Cloudflare can see it at its edge. None of it reaches us.</p>
+        <p>Two things can reach us: alerts on their way to your phone, sealed on your server so that our relay and Google’s Firebase carry them without reading them, and crash reports, only if you turn them on. If you buy Pro, Google Play shows us the order, never your payment details. If you set up Telegram, your alerts reach your bot as ordinary messages, which Telegram can read. There are no accounts, ads or analytics. The <a href="../privacy/">privacy policy</a> lists all of it, what Google’s own libraries in the app send Google included.</p>
+      </li>
+      <li class="qa" id="agent">
+        <h3>What can the agent do on my server?</h3>
+        <p>What each phone’s role lets it ask for, and no more. It runs as its own user, without sudo, inside systemd’s sandbox. A small helper does the few things that need root, only in the forms its configuration allows, and Docker is reached through a filter that refuses creating containers and running commands in them. A new terminal, stopping or restarting, cleanup, rebooting or powering off, and changing alert rules, integrations, checks, invites, devices or remote access each need a fresh signature from the phone, which it makes only after your fingerprint or screen lock; starting something or acknowledging an alert takes the role alone. An admin phone’s terminal is your shell on the server, so make admins only of phones you trust. The <a href="../security/">security</a> page goes through each guard, and its limits.</p>
+      </li>
+      <li class="qa" id="lost">
+        <h3>What if I lose my phone?</h3>
+        <p>From another admin phone, open <strong>Settings → Members &amp; devices</strong>, tap the lost phone, then <strong>Revoke access</strong>: it is signed out at once, and its live data, log streams and terminal sessions end. Even before that, its token alone cannot restart anything or open a terminal, which takes your fingerprint or screen lock on that phone. If it reached your server from away, <a href="../guides/remote-access/#key">rotate the Cloudflare key</a> too, with <strong>End the old key now</strong> turned on.</p>
+        <p>No other phone? Run <code>sudo hlpulse-agent pair</code> on the server, pair a new phone, which is an admin, and revoke the lost one from it.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="part" aria-labelledby="editions-title">
+    <div class="side">
+      <p class="label"><span class="num">03</span> Editions</p>
+      <h2 id="editions-title">What is free, and what Pro adds</h2>
+      <p>Every price and plan is on the <a href="../pricing/">pricing</a> page.</p>
+    </div>
+    <ol class="ledger">
+      <li class="qa" id="pro">
+        <h3>What is free, and what does Pro add?</h3>
+        <p>What the app is built around is free, on as many servers as you like, with no account and no trial: live health, charts, containers and services with their logs, alerts and checks, the terminal, access from anywhere, invites with a role for each phone, backups, updates and Uptime Kuma. Pro is one payment of 4.99 USD in the Google Play edition. It adds the file browser, then the advanced widgets, extra themes and weekly summary as they come. <a href="../pricing/">Pricing</a> lists both.</p>
+      </li>
+      <li class="qa" id="open">
+        <h3>Is it open source?</h3>
+        <p>Its core is. The app’s core is under <span class="nw">GPL-3.0</span>, and the agent, its API and the push relay are under <span class="nw">Apache-2.0</span>; only Pro, sold in the Google Play edition, is closed. Both editions are built from the same code, so a fix reaches both on the same day. The <a href="../source/">source code</a> page says what each license lets you do.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="part" aria-labelledby="others-title">
+    <div class="side">
+      <p class="label"><span class="num">04</span> Alongside</p>
+      <h2 id="others-title">Where it fits, and how to leave</h2>
+      <p>What it is not, and how to take it off your server.</p>
+    </div>
+    <ol class="ledger">
+      <li class="qa" id="compare">
+        <h3>How is it different from a dashboard I open in a browser?</h3>
+        <p>Most server tools are web pages your server serves: a dashboard to watch it, or a page to manage its containers. Homelab Pulse is a phone app and a small agent instead. There is no web page to keep up or expose, alerts come to your phone, and an action such as a restart or a terminal waits for your fingerprint or screen lock.</p>
+        <p>It is also narrower. Its charts show 30 days at most, it runs on Android only, and it does not create containers or deploy stacks. So it sits well beside such tools: it already reads <a href="../guides/uptime-kuma/">Uptime Kuma</a>, for one.</p>
+      </li>
+      <li class="qa" id="remove">
+        <h3>How do I remove it?</h3>
+        <p>In the app, remove the server under <strong>Settings → Servers</strong>: the phone unpairs from it, and the app deletes what it kept of it. On the server, run the install command with <code>--uninstall</code> added: it stops and removes the agent, and leaves its data, settings and account until you delete them. Installed it from the .deb package? <code>sudo apt purge hlpulse-agent</code> removes all of it. The <a href="../guides/install-agent/#trouble">installation guide</a> gives each command.</p>
+      </li>
+    </ol>
+  </section>
+</main>
+<!-- @footer -->
+<footer class="wide foot">
+  <div class="foot-links">
+    <div class="foot-group">
+      <h2>The app</h2>
+      <ul>
+        <li><a href="../guides/">Setup guides</a></li>
+        <li><a href="./" aria-current="page">Common questions</a></li>
+        <li><a href="../pricing/">Pricing</a></li>
+        <li><a href="../changelog/">Changelog</a></li>
+        <li><a href="../roadmap/">Roadmap</a></li>
+      </ul>
+    </div>
+    <div class="foot-group">
+      <h2>The project</h2>
+      <ul>
+        <li><a href="../about/">About</a></li>
+        <li><a href="../source/">Source Code</a></li>
+        <li><a href="../press/">Press kit</a></li>
+        <li><a href="../about/#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="foot-group">
+      <h2>Policies</h2>
+      <ul>
+        <li><a href="../security/">Security</a></li>
+        <li><a href="../privacy/">Privacy Policy</a></li>
+        <li><a href="../terms/">Terms of Use</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot-copy"><span dir="ltr">© 2026 Aldaghir</span></p>
+</footer>
+<!-- /@footer -->
+</body>
+</html>
