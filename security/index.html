@@ -131,6 +131,10 @@
         <p>It runs as root, unconfined, so that the shells it opens can use sudo. It does nothing that its configuration, owned by root, does not allow.</p>
       </li>
       <li>
+        <h3>On ZFS, what you grant to everyone reaches the agent</h3>
+        <p>To show a pool’s size, the agent may open <code>/dev/zfs</code>. Through it, it can read every dataset’s properties, your own included, and do whatever <code>zfs allow</code> grants to everyone or to its groups (adm, systemd-journal, video), such as destroying a snapshot. Grant ZFS permissions to named users only, never to everyone or to those groups.</p>
+      </li>
+      <li>
         <h3>Telegram reads what it carries</h3>
         <p>If you set up Telegram, alerts from the level you choose go to your own bot as ordinary Telegram messages, and so does a critical alert no one has acknowledged after a few minutes (5 by default). Telegram can read them. If that matters to you, keep Telegram off, or send it critical alerts only.</p>
       </li>
