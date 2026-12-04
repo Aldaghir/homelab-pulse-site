@@ -12,6 +12,7 @@
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
+<link rel="alternate" type="application/atom+xml" title="Changelog · Homelab Pulse" href="../changelog/feed.xml">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="preload" href="../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
@@ -105,7 +106,7 @@
     <ol class="guards">
       <li><span class="tag">SHA-256</span><h3>Pairing you can trust</h3><p>The QR code carries the agent’s certificate fingerprint, and on your home network the app trusts that certificate alone. Away from home it goes over HTTPS through Cloudflare Access, with the phone’s own token as well. A pairing code works once, within ten minutes, and an address that keeps guessing is locked out.</p></li>
       <li><span class="tag">256-bit · viewer · operator · admin</span><h3>A token and a role for each phone</h3><p>Each phone has its own token, which the agent keeps only as a hash, and a role that decides every request it may make. Revoking a phone ends its live data, its log streams and its shells at once.</p></li>
-      <li><span class="tag">ECDSA P-256 · Keystore</span><h3>Your fingerprint, checked by the server</h3><p>A new terminal, stopping or restarting, cleanup, rebooting or powering off, alert rules, integrations, checks, invites, devices and remote access each need a fresh signature over that very request. It comes from a key in your phone’s Keystore that signs only within 30 seconds of your fingerprint or screen lock, and never leaves the phone. Without it the agent refuses: a copied token can read alerts, not act.</p></li>
+      <li><span class="tag">ECDSA P-256 · Keystore</span><h3>Your fingerprint, checked by the server</h3><p>A new terminal, stopping or restarting, cleanup, rebooting or powering off, alert rules, integrations, checks, the timeline’s settings, invites, devices, remote access and opening the file browser each need a fresh signature over that very request. It comes from a key in your phone’s Keystore that signs only within 30 seconds of your fingerprint or screen lock, and never leaves the phone. Without it the agent refuses: a copied token can read alerts, not act.</p></li>
       <li><span class="tag">Cloudflare Access</span><h3>No port open on your router</h3><p>Away from home, the app reaches the agent through a Cloudflare Tunnel behind Cloudflare Access. The agent checks Access’s signed token as well as the phone’s own, on a listener kept for the tunnel.</p></li>
       <li><span class="tag">X25519 · AES-GCM</span><h3>Push notifications only your phone can read</h3><p>Push notifications are encrypted on the server for each phone, with a key the two exchanged at pairing. The relay and Firebase carry them without seeing what they say. Alerts sent to Telegram are not sealed this way (see the limits).</p></li>
       <li><span class="tag">AES-256-GCM</span><h3>Keys that stay on the server</h3><p>Your Telegram, Cloudflare and Uptime Kuma keys are kept encrypted on the server, with a key only the agent’s user can read. The app can replace them but never read them back, and logs leave them out.</p></li>

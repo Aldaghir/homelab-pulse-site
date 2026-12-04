@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by tools/site_sync.py from site/ar/changelog/index.html: each released version (E9-01's SC2). -->
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ar">
+  <title>سجل التغييرات · Homelab Pulse</title>
+  <subtitle>كل تغيير في تطبيق Homelab Pulse ووكيله ومُرحِّل إشعاراته، إصداراً بعد إصدار، كما يسجّله ملف CHANGELOG.md في المشروع.</subtitle>
+  <id>https://pulse.aldaghir.com/ar/changelog/feed.xml</id>
+  <link rel="self" type="application/atom+xml" href="https://pulse.aldaghir.com/ar/changelog/feed.xml"/>
+  <link rel="alternate" type="text/html" hreflang="ar" href="https://pulse.aldaghir.com/ar/changelog/"/>
+  <link rel="alternate" type="application/atom+xml" hreflang="en" href="https://pulse.aldaghir.com/changelog/feed.xml"/>
+  <updated>2026-12-04T00:00:00Z</updated>
+  <author><name>Aldaghir</name></author>
+</feed>

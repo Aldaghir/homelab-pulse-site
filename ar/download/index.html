@@ -12,6 +12,7 @@
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="manifest" href="../../ar/site.webmanifest">
+<link rel="alternate" type="application/atom+xml" title="سجل التغييرات · Homelab Pulse" href="../changelog/feed.xml">
 <link rel="stylesheet" href="../../assets/site.css">
 <link rel="preload" href="../../assets/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/plex-arabic-600.woff2" as="font" type="font/woff2" crossorigin>
@@ -93,8 +94,8 @@
       <li>
         <h3>APK من GitHub Releases <span class="state">مع أول إصدار</span></h3>
         <p>النسخة المجتمعية في ملف APK: مجانية ومفتوحة المصدر، فيها كل ميزات النواة، وليس فيها Pro.</p>
-        <div class="actions"><a class="btn line" href="https://github.com/Aldaghir/homelab-pulse/releases/">GitHub Releases</a></div>
-        <p class="prelaunch" data-prelaunch>تُفتح التنزيلات مع أول إصدار عام قريباً. <a href="mailto:android@aldaghir.com?subject=%D8%A3%D8%B9%D9%84%D9%85%D9%86%D9%8A%20%D8%B9%D9%86%D8%AF%20%D8%A5%D8%B7%D9%84%D8%A7%D9%82%20Homelab%20Pulse">أعلمني عند الإطلاق</a></p>
+        <div class="actions"><a class="btn line" data-prelaunch-href="https://github.com/Aldaghir/homelab-pulse/releases/">GitHub Releases<span data-prelaunch-when>&nbsp;· مع الإطلاق</span></a></div>
+        <p class="prelaunch" data-prelaunch>تُفتح التنزيلات مع أول إصدار عام قريباً. <a href="mailto:android@aldaghir.com?subject=%D8%A3%D8%B9%D9%84%D9%85%D9%86%D9%8A%20%D8%B9%D9%86%D8%AF%20%D8%A5%D8%B7%D9%84%D8%A7%D9%82%20Homelab%20Pulse">أعلمني عند الإطلاق</a>، أو تابع <a href="../changelog/feed.xml" type="application/atom+xml">خلاصة الإصدارات (Atom)</a></p>
       </li>
       <li>
         <h3>تحقّق من الـ&nbsp;APK</h3>
@@ -117,7 +118,7 @@
         <p class="term-bar"><span class="lamp" aria-hidden="true"></span>سيرفرك</p>
         <pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="أمر التثبيت">curl -fsSL https://github.com/Aldaghir/homelab-pulse/releases/latest/download/install.sh | sudo sh</pre>
       </div>
-      <p class="prelaunch" data-prelaunch>يعمل هذا الأمر مع أول إصدار عام قريباً. <a href="mailto:android@aldaghir.com?subject=%D8%A3%D8%B9%D9%84%D9%85%D9%86%D9%8A%20%D8%B9%D9%86%D8%AF%20%D8%A5%D8%B7%D9%84%D8%A7%D9%82%20Homelab%20Pulse">أعلمني عند الإطلاق</a></p>
+      <p class="prelaunch" data-prelaunch>يعمل هذا الأمر مع أول إصدار عام قريباً. <a href="mailto:android@aldaghir.com?subject=%D8%A3%D8%B9%D9%84%D9%85%D9%86%D9%8A%20%D8%B9%D9%86%D8%AF%20%D8%A5%D8%B7%D9%84%D8%A7%D9%82%20Homelab%20Pulse">أعلمني عند الإطلاق</a>، أو تابع <a href="../changelog/feed.xml" type="application/atom+xml">خلاصة الإصدارات (Atom)</a></p>
       <p>لا يثبّت السكربت الوكيل إلا إن حملت قائمة البصمات في الإصدار توقيعاً صحيحاً من سير عمل الإصدار في المشروع، وطابقها الوكيل الذي نزّله. ثم يطبع رمز QR تمسحه في التطبيق، فيقترن هاتفك.</p>
       <p class="more"><a href="../guides/install-agent/">دليل التثبيت، شاشةً شاشة</a></p>
     </div>

@@ -12,6 +12,7 @@
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
+<link rel="alternate" type="application/atom+xml" title="Changelog · Homelab Pulse" href="../changelog/feed.xml">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="preload" href="../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
@@ -91,8 +92,8 @@
       <li>
         <h3>APK from GitHub Releases <span class="state">with the first release</span></h3>
         <p>The community edition, as an APK: free and open source, with every feature of the core and without Pro.</p>
-        <div class="actions"><a class="btn line" href="https://github.com/Aldaghir/homelab-pulse/releases/">GitHub Releases</a></div>
-        <p class="prelaunch" data-prelaunch>Downloads open with the first public release, coming soon. <a href="mailto:android@aldaghir.com?subject=Notify%20me%20when%20Homelab%20Pulse%20launches">Notify me at launch</a></p>
+        <div class="actions"><a class="btn line" data-prelaunch-href="https://github.com/Aldaghir/homelab-pulse/releases/">GitHub Releases<span data-prelaunch-when>&nbsp;· at launch</span></a></div>
+        <p class="prelaunch" data-prelaunch>Downloads open with the first public release, coming soon. <a href="mailto:android@aldaghir.com?subject=Notify%20me%20when%20Homelab%20Pulse%20launches">Notify me at launch</a>, or follow the <a href="../changelog/feed.xml" type="application/atom+xml">release feed (Atom)</a></p>
       </li>
       <li>
         <h3>Check the APK</h3>
@@ -115,7 +116,7 @@
         <p class="term-bar"><span class="lamp" aria-hidden="true"></span>your server</p>
         <pre tabindex="0" role="region" aria-label="Install command">curl -fsSL https://github.com/Aldaghir/homelab-pulse/releases/latest/download/install.sh | sudo sh</pre>
       </div>
-      <p class="prelaunch" data-prelaunch>This command goes live with the first public release, coming soon. <a href="mailto:android@aldaghir.com?subject=Notify%20me%20when%20Homelab%20Pulse%20launches">Notify me at launch</a></p>
+      <p class="prelaunch" data-prelaunch>This command goes live with the first public release, coming soon. <a href="mailto:android@aldaghir.com?subject=Notify%20me%20when%20Homelab%20Pulse%20launches">Notify me at launch</a>, or follow the <a href="../changelog/feed.xml" type="application/atom+xml">release feed (Atom)</a></p>
       <p>The script installs the agent only when the release’s list of checksums carries a valid signature from the project’s release workflow and the downloaded agent matches it. Then it prints a QR code: scan it in the app and your phone is paired.</p>
       <p class="more"><a href="../guides/install-agent/">The installation guide, screen by screen</a></p>
     </div>

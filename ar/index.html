@@ -12,6 +12,7 @@
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../ar/site.webmanifest">
+<link rel="alternate" type="application/atom+xml" title="سجل التغييرات · Homelab Pulse" href="changelog/feed.xml">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="preload" href="../assets/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/plex-arabic-600.woff2" as="font" type="font/woff2" crossorigin>
@@ -233,7 +234,7 @@
             <pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="أمر التثبيت">curl -fsSL https://github.com/Aldaghir/homelab-pulse/releases/latest/download/install.sh | sudo sh</pre>
           </div>
           <p>يطبع الأمر رمز QR، امسحه في التطبيق فيقترن هاتفك بسيرفرك. و<a href="guides/install-agent/">دليل التثبيت</a> يريك كل شاشة.</p>
-          <p class="prelaunch" data-prelaunch>يعمل هذا الأمر مع أول إصدار عام قريباً. <a href="mailto:android@aldaghir.com?subject=%D8%A3%D8%B9%D9%84%D9%85%D9%86%D9%8A%20%D8%B9%D9%86%D8%AF%20%D8%A5%D8%B7%D9%84%D8%A7%D9%82%20Homelab%20Pulse">أعلمني عند الإطلاق</a></p>
+          <p class="prelaunch" data-prelaunch>يعمل هذا الأمر مع أول إصدار عام قريباً. <a href="mailto:android@aldaghir.com?subject=%D8%A3%D8%B9%D9%84%D9%85%D9%86%D9%8A%20%D8%B9%D9%86%D8%AF%20%D8%A5%D8%B7%D9%84%D8%A7%D9%82%20Homelab%20Pulse">أعلمني عند الإطلاق</a><!-- @public -->، أو تابع <a href="changelog/feed.xml" type="application/atom+xml">خلاصة الإصدارات (Atom)</a><!-- /@public --></p>
         </div>
         <div>
           <h3>تحتاج إلى</h3>
@@ -263,7 +264,7 @@
         <li><span class="tag">SHA-256</span><h3>شهادة مثبّتة</h3><p>يحمل رمز QR بصمة شهادة الوكيل. في شبكة منزلك لا يثق التطبيق إلا بتلك الشهادة، ويرفض الاتصال إن تغيّرت.</p></li>
         <li><span class="tag">256-bit</span><h3>توكن لكل هاتف</h3><p>لكل هاتف توكن خاص به، لا يحفظ الوكيل منه إلا بصمته. ورمز الاقتران يعمل مرة واحدة، خلال عشر دقائق.</p></li>
         <li><span class="tag">viewer · operator · admin</span><h3>دور لكل هاتف</h3><p>اختر ما يُسمح لكل هاتف به. وإنهاء وصول هاتف يقطع بياناته الحية وطرفيته فوراً.</p></li>
-        <li><span class="tag">Android Keystore</span><h3>بصمتك للإجراءات الخطرة</h3><p>الطرفية، والإيقاف وإعادة التشغيل، وإعادة تشغيل السيرفر، والقواعد، والتكاملات، والدعوات، والوصول عن بُعد: كلها تحتاج توقيعاً جديداً بمفتاح في Keystore هاتفك، تفتحه بصمتك أو قفل الشاشة. ومن دونه يرفض السيرفر.</p></li>
+        <li><span class="tag">Android Keystore</span><h3>بصمتك للإجراءات الخطرة</h3><p>الطرفية، والإيقاف أو إعادة التشغيل، والتنظيف، وإعادة تشغيل السيرفر أو إطفاؤه، وقواعد التنبيه، والتكاملات، والفحوص، وإعدادات الخط الزمني، والدعوات، والأجهزة، والوصول عن بُعد، وفتح متصفح الملفات: كلها تحتاج توقيعاً جديداً بمفتاح في Keystore هاتفك، تفتحه بصمتك أو قفل الشاشة. ومن دونه يرفض السيرفر.</p></li>
         <li><span class="tag">AES-256-GCM</span><h3>مفاتيح لا يقرؤها أحد</h3><p>مفاتيح Telegram وCloudflare و<span dir="ltr" class="nw">Uptime Kuma</span> محفوظة مشفّرة على سيرفرك. يستطيع التطبيق استبدالها لا قراءتها، ولا يظهر أيّ منها في سجل.</p></li>
         <li><span class="tag">no sudo</span><h3>أقل ما يلزم من صلاحيات</h3><p>يعمل الوكيل بلا sudo. ومساعد صغير ينفّذ الأوامر القليلة التي تحتاج root، وبالصيغ الثابتة التي يسمح بها إعداده فقط.</p></li>
       </ol>
@@ -305,13 +306,13 @@
       <div>
         <p class="intro">نواة التطبيق بترخيص GPL-3.0، والوكيل وواجهته البرمجية ومرحّل الإشعارات بترخيص Apache-2.0. ولا يُغلق منه إلا Pro في نسخة <span class="nw"><span dir="ltr">Google Play</span>.</span></p>
         <div class="actions">
-          <!-- @public -->
-          <a class="btn primary" href="https://github.com/Aldaghir/homelab-pulse"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
-          <!-- /@public -->
           <a class="btn line" href="source/">التراخيص والكود المصدري</a>
+          <!-- @public -->
+          <a class="btn primary" data-prelaunch-href="https://github.com/Aldaghir/homelab-pulse"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub<span data-prelaunch-when>&nbsp;· مع الإطلاق</span></a>
+          <!-- /@public -->
         </div>
         <!-- @public -->
-        <p class="prelaunch" data-prelaunch>يُفتح المستودع مع أول إصدار عام. <a href="mailto:android@aldaghir.com?subject=%D8%A3%D8%B9%D9%84%D9%85%D9%86%D9%8A%20%D8%B9%D9%86%D8%AF%20%D8%A5%D8%B7%D9%84%D8%A7%D9%82%20Homelab%20Pulse">أعلمني عند الإطلاق</a></p>
+        <p class="prelaunch" data-prelaunch>يُفتح المستودع مع أول إصدار عام. <a href="mailto:android@aldaghir.com?subject=%D8%A3%D8%B9%D9%84%D9%85%D9%86%D9%8A%20%D8%B9%D9%86%D8%AF%20%D8%A5%D8%B7%D9%84%D8%A7%D9%82%20Homelab%20Pulse">أعلمني عند الإطلاق</a>، أو تابع <a href="changelog/feed.xml" type="application/atom+xml">خلاصة الإصدارات (Atom)</a></p>
         <!-- /@public -->
       </div>
     </div>
