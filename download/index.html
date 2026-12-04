@@ -143,6 +143,56 @@ sha256sum -c checksums.txt --ignore-missing</pre>
       </li>
     </ol>
   </section>
+<!-- @public -->
+<script>
+(function () {
+  // The copy button (E9-01's SD2 and SM2): one beside each command, where the browser lets a page write the
+  // clipboard, and its result said to a screen reader; without this script the command is copied by hand.
+  var clip = navigator.clipboard, main = document.querySelector("main"), ar = document.documentElement.lang === "ar";
+  if (!clip || !clip.writeText || !main) return;
+  var say = ar ? ["نسخ", "تم النسخ", "نُسخ إلى الحافظة.", "تعذّر النسخ، فحدّدناه لك: انسخه بلوحة المفاتيح أو من القائمة."]
+    : ["Copy", "Copied", "Copied to the clipboard.", "Could not copy it, so it is selected: copy it with your keyboard or menu."];
+  var live = document.createElement("p");
+  live.className = "sr";
+  live.setAttribute("role", "status");
+  main.appendChild(live);
+  function tell(text) {
+    live.textContent = "";
+    setTimeout(function () { live.textContent = text; }, 100);
+  }
+  [].forEach.call(main.querySelectorAll("pre"), function (pre) {
+    var button = document.createElement("button"), name = pre.getAttribute("aria-label") || "", box = pre.parentNode, timer;
+    // Its name starts with the word it shows (WCAG 2.5.3), then names what it copies: "Copy install command".
+    name = say[0] + " " + (ar ? name : name.charAt(0).toLowerCase() + name.slice(1));
+    function show(copied) {
+      button.textContent = say[copied ? 1 : 0];
+      button.setAttribute("aria-label", copied ? say[1] : name);
+    }
+    button.type = "button";
+    button.className = "copy-cmd";
+    show(false);
+    button.addEventListener("click", function () {
+      clip.writeText(pre.textContent).then(function () {
+        show(true);
+        clearTimeout(timer);
+        timer = setTimeout(function () { show(false); }, 2000);
+        tell(say[2]);
+      }, function () {
+        window.getSelection().selectAllChildren(pre);
+        tell(say[3]);
+      });
+    });
+    if (!box.classList.contains("term")) {
+      box = document.createElement("div");
+      box.className = "code";
+      pre.parentNode.insertBefore(box, pre);
+      box.appendChild(pre);
+    }
+    box.appendChild(button);
+  });
+})();
+</script>
+<!-- /@public -->
 </main>
 <!-- @footer -->
 <footer class="wide foot">

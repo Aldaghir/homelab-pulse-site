@@ -79,20 +79,20 @@
     <li>
       <h2>Mark each success in a stamp file</h2>
       <p>End the job with a line that runs only when the backup succeeded, and writes the time into a file of your choice, in Unix seconds:</p>
-      <pre tabindex="0" role="region" aria-label="Example: the end of a backup job">your-backup-command &amp;&amp; date +%s &gt; /var/backups/.last-ok</pre>
+      <pre tabindex="0" role="region" aria-label="Example of the end of a backup job">your-backup-command &amp;&amp; date +%s &gt; /var/backups/.last-ok</pre>
       <p>Or only touch the file: the agent then reads the time it last changed. One stamp file for each job you want to watch.</p>
       <div class="tip"><p>Write seconds, as <code>date +%s</code> does. A time more than an hour ahead of the server’s clock, as one in milliseconds is, counts as no success: the backup shows <strong>Invalid stamp</strong>, and says why.</p></div>
     </li>
     <li>
       <h2>Let the agent read it</h2>
       <p>The agent runs as its own account, <code>hlpulse</code>, and sees only what that account may read: home directories included, read-only. Check it:</p>
-      <pre tabindex="0" role="region" aria-label="Read the stamp as the agent’s account">sudo -u hlpulse cat /var/backups/.last-ok</pre>
+      <pre tabindex="0" role="region" aria-label="Command to read the stamp as the agent’s account">sudo -u hlpulse cat /var/backups/.last-ok</pre>
       <p>If that fails, give the <code>hlpulse</code> account read access to the file and the folders above it. Don’t keep a stamp under <code>/tmp</code>: the agent has a <code>/tmp</code> of its own, and never sees it.</p>
     </li>
     <li>
       <h2>List it in the agent’s settings</h2>
       <p>Open the settings as root, <code>sudo nano /etc/hlpulse/agent.yaml</code>. The installer wrote <code>backups: []</code>, an empty list: replace it with one line for each stamp, indented with spaces.</p>
-      <pre tabindex="0" role="region" aria-label="Example: two backups">backups:
+      <pre tabindex="0" role="region" aria-label="Example with two backups">backups:
   - { name: nightly, path: /var/backups/.last-ok, max_age_hours: 26 }
   - { name: photos, path: /srv/photos/.last-ok, max_age_hours: 170 }</pre>
       <p><code>name</code> is what the app calls it. <code>max_age_hours</code> is how old the last success may get before the backup counts as late: 26 by default, a day with two hours to spare, and 170 for a weekly job. The <a href="../configuration/#backups">configuration reference</a> has each key.</p>

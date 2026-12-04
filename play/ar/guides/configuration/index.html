@@ -191,7 +191,7 @@
   </dl>
   <h2 id="backups"><code lang="en" dir="ltr">backups</code> · النسخ الاحتياطية</h2>
   <p>قائمة بملفات ختم، ملف لكل مهمة نسخ: تكتب المهمة الوقت في ملفها (بثواني Unix) أو تحدّث وقت تعديله فقط كلما نجحت، كأن تنتهي بالأمر <code lang="en" dir="ltr">date +%s &gt; /var/backups/.last-ok</code>. ويعرض التطبيق عمر كل نسخة، وتنبّهك قاعدة النسخ حين يتجاوز عمر إحداها حدّه. والقائمة فارغة افتراضياً، ويجب أن يقدر الوكيل على قراءة كل ملف: فالملف الذي لا يقرؤه (<strong>لا يُقرأ</strong>)، أو الذي وقته متقدّم على ساعة السيرفر بأكثر من ساعة (<strong>ختم غير صالح</strong>)، لا يُعدّ نجاحاً. ويشرح دليل <a href="../backups/">راقب نسخك الاحتياطية</a> ذلك خطوة بخطوة.</p>
-  <pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="مثال: نسخة احتياطية">backups:
+  <pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="مثال فيه نسخة احتياطية">backups:
   - { name: nightly, path: /var/backups/.last-ok, max_age_hours: 26 }</pre>
   <dl class="keys">
     <div id="backups.name">
@@ -215,7 +215,7 @@
   </dl>
   <h2 id="checks"><code lang="en" dir="ltr">checks</code> · الفحوص المخصّصة</h2>
   <p>فحوصك الخاصة، يجريها الوكيل على السيرفر. ويضيف التطبيق فحوص HTTP وTCP أيضاً، أما فحص الأمر فلا يأتي إلا من هذا الملف، فلا يستطيع التطبيق أبداً أن يجعل السيرفر ينفّذ أمراً. ويُعدّ الفحص فاشلاً بعد إخفاقين متتاليين، فتنبّهك قاعدة الفحوص الفاشلة. والقائمة فارغة افتراضياً. والفحص المكتوب خطأً يمنع الوكيل من العمل، ويسمّيه <code lang="en" dir="ltr">journalctl -u hlpulse-agent -e</code>.</p>
-  <pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="مثال: ثلاثة فحوص">checks:
+  <pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="مثال فيه ثلاثة فحوص">checks:
   - { name: Website, type: http, url: "https://example.com/health", expect_status: 200 }
   - { name: Samba, type: tcp, address: "127.0.0.1:445", interval: 2m }
   - { name: PostgreSQL, type: command, command: ["/usr/bin/pg_isready", "-q"], timeout: 10s }</pre>
@@ -326,7 +326,7 @@
   </dl>
   <h2 id="files"><code lang="en" dir="ltr">files</code> · متصفح الملفات</h2>
   <p>للقراءة فقط، ومتوقف حتى تفعّله وتسرد جذوره. ولا يفتحه إلا هاتف مسؤول سمح له مسؤول بتصفح الملفات (الإعدادات › الأعضاء والأجهزة)، بعد بصمة. ويشرح دليل <a href="../files/">تصفّح ملفات سيرفرك</a> ذلك خطوة بخطوة.</p>
-  <pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="مثال: متصفح الملفات">files:
+  <pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="مثال لإعدادات متصفح الملفات">files:
   enabled: true
   roots:
     - { name: Home, path: /home/pi }

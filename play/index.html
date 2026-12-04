@@ -73,8 +73,9 @@
     </div>
     <div class="hero-photo">
       <picture>
+        <source media="(max-width: 719.98px)" srcset="../assets/hero/en-close-480.webp 480w, ../assets/hero/en-close-752.webp 752w" sizes="100vw" width="752" height="564">
         <source media="(min-width: 960px)" srcset="../assets/hero/en-tall-880.webp 880w, ../assets/hero/en-tall-1320.webp 1320w, ../assets/hero/en-tall-1760.webp 1760w" sizes="(min-width: 1200px) 50vw, 75vw" width="1760" height="2048">
-        <img src="../assets/hero/en-wide-800.webp" srcset="../assets/hero/en-wide-800.webp 800w, ../assets/hero/en-wide-1200.webp 1200w, ../assets/hero/en-wide-1600.webp 1600w" sizes="100vw" width="1600" height="1200" alt="A phone on dark stone on a shelf at night, beside a small home server, showing the Homelab Pulse dashboard of the server home-srv: uptime, CPU, memory, temperature, storage and network" fetchpriority="high" decoding="async">
+        <img src="../assets/hero/en-wide-800.webp" srcset="../assets/hero/en-wide-800.webp 800w, ../assets/hero/en-wide-1200.webp 1200w, ../assets/hero/en-wide-1600.webp 1600w" sizes="100vw" width="1600" height="1200" alt="A phone at night showing the Homelab Pulse dashboard: the server home-srv, connected, up 1 day 2 hours, its last backup at 23:53, then its CPU, memory and temperature" fetchpriority="high" decoding="async">
       </picture>
     </div>
   </section>
@@ -102,8 +103,8 @@
           <p>The agent checks your alert rules on the server itself, so nothing waits for your phone to wake up. The alert reaches it as a push only your phone can read: encrypted end to end, with a key made when you paired.</p>
           <figure class="screen">
             <picture>
-              <source media="(prefers-color-scheme: dark)" srcset="../assets/screens/en/alerts-dark-280.webp 280w, ../assets/screens/en/alerts-dark-560.webp 560w" sizes="(min-width: 1100px) 280px, (min-width: 720px) 248px, (min-width: 540px) 200px, (min-width: 360px) 35vw, 56vw">
-              <img src="../assets/screens/en/alerts-light-560.webp" srcset="../assets/screens/en/alerts-light-280.webp 280w, ../assets/screens/en/alerts-light-560.webp 560w" sizes="(min-width: 1100px) 280px, (min-width: 720px) 248px, (min-width: 540px) 200px, (min-width: 360px) 35vw, 56vw" width="560" height="1214" alt="The top of Status and alerts: 4 issues need your attention, and a critical alert, container immich-server is unhealthy, with Acknowledge and Snooze" loading="lazy" decoding="async">
+              <source media="(prefers-color-scheme: dark)" srcset="../assets/screens/en/alerts-dark-280.webp 280w, ../assets/screens/en/alerts-dark-560.webp 560w" sizes="(min-width: 1100px) 280px, (min-width: 720px) 248px, (min-width: 560px) 200px, 272px">
+              <img src="../assets/screens/en/alerts-light-560.webp" srcset="../assets/screens/en/alerts-light-280.webp 280w, ../assets/screens/en/alerts-light-560.webp 560w" sizes="(min-width: 1100px) 280px, (min-width: 720px) 248px, (min-width: 560px) 200px, 272px" width="560" height="1214" alt="The top of Status and alerts: 4 issues need your attention, and a critical alert, container immich-server is unhealthy, with Acknowledge and Snooze" loading="lazy" decoding="async">
             </picture>
           </figure>
         </li>
@@ -114,20 +115,20 @@
           <p>A critical alert left unacknowledged for five minutes goes to Telegram as well, through a bot you create and own. Your server sends it to Telegram directly, so it reaches a phone without Google services too.</p>
           <figure class="screen">
             <picture>
-              <source media="(prefers-color-scheme: dark)" srcset="../assets/screens/en/telegram-dark-280.webp 280w, ../assets/screens/en/telegram-dark-560.webp 560w" sizes="(min-width: 1100px) 280px, (min-width: 720px) 248px, (min-width: 540px) 200px, (min-width: 360px) 35vw, 56vw">
-              <img src="../assets/screens/en/telegram-light-560.webp" srcset="../assets/screens/en/telegram-light-280.webp 280w, ../assets/screens/en/telegram-light-560.webp 560w" sizes="(min-width: 1100px) 280px, (min-width: 720px) 248px, (min-width: 540px) 200px, (min-width: 360px) 35vw, 56vw" width="560" height="1214" alt="Telegram settings: connected to the bot @pulse_bot, with buttons to send a test message, replace the bot or remove Telegram" loading="lazy" decoding="async">
+              <source media="(prefers-color-scheme: dark)" srcset="../assets/screens/en/telegram-dark-280.webp 280w, ../assets/screens/en/telegram-dark-560.webp 560w" sizes="(min-width: 1100px) 280px, (min-width: 720px) 248px, (min-width: 560px) 200px, 272px">
+              <img src="../assets/screens/en/telegram-light-560.webp" srcset="../assets/screens/en/telegram-light-280.webp 280w, ../assets/screens/en/telegram-light-560.webp 560w" sizes="(min-width: 1100px) 280px, (min-width: 720px) 248px, (min-width: 560px) 200px, 272px" width="560" height="1214" alt="Telegram settings: connected to the bot @pulse_bot, with buttons to send a test message, replace the bot or remove Telegram" loading="lazy" decoding="async">
             </picture>
           </figure>
         </li>
-        <li class="entry">
+        <li class="entry morning">
           <p class="stamp"><time>07:30</time><span class="lvl info">INFO</span></p>
           <p class="logline">home-srv up 1 day 2 hours · containers 5/6 healthy</p>
           <h3>One look with your morning coffee.</h3>
           <p>Uptime, CPU, memory, temperature, storage and network, then containers, services, backups and updates, on one screen. CPU, memory, temperature, storage and network keep their history on your server, up to 30 days back.</p>
           <figure class="screen">
             <picture>
-              <source media="(prefers-color-scheme: dark)" srcset="../assets/screens/en/dashboard-dark-280.webp 280w, ../assets/screens/en/dashboard-dark-560.webp 560w" sizes="(min-width: 1100px) 280px, (min-width: 720px) 248px, (min-width: 540px) 200px, (min-width: 360px) 35vw, 56vw">
-              <img src="../assets/screens/en/dashboard-light-560.webp" srcset="../assets/screens/en/dashboard-light-280.webp 280w, ../assets/screens/en/dashboard-light-560.webp 560w" sizes="(min-width: 1100px) 280px, (min-width: 720px) 248px, (min-width: 540px) 200px, (min-width: 360px) 35vw, 56vw" width="560" height="1214" alt="The top of the dashboard of home-srv: up 1 day 2 hours, 9 services running, last backup at 23:53, CPU 24%, memory 38%, temperature 51 degrees, storage 531 of 916 GB, and network" loading="lazy" decoding="async">
+              <source media="(prefers-color-scheme: dark)" srcset="../assets/screens/en/dashboard-dark-280.webp 280w, ../assets/screens/en/dashboard-dark-560.webp 560w" sizes="(min-width: 1100px) 384px, (min-width: 720px) 248px, (min-width: 560px) 200px, 272px">
+              <img src="../assets/screens/en/dashboard-light-560.webp" srcset="../assets/screens/en/dashboard-light-280.webp 280w, ../assets/screens/en/dashboard-light-560.webp 560w" sizes="(min-width: 1100px) 384px, (min-width: 720px) 248px, (min-width: 560px) 200px, 272px" width="560" height="1214" alt="The top of the dashboard of home-srv: up 1 day 2 hours, 9 services running, last backup at 23:53, CPU 24%, memory 38%, temperature 51 degrees, storage 531 of 916 GB, and network" loading="lazy" decoding="async">
             </picture>
           </figure>
         </li>
@@ -138,8 +139,8 @@
           <p>Away from home the app reaches your server through Cloudflare Tunnel, behind Cloudflare Access, and switches between home and away by itself. Restarting asks for your fingerprint or screen lock first, and the server writes it in the audit log.</p>
           <figure class="screen">
             <picture>
-              <source media="(prefers-color-scheme: dark)" srcset="../assets/screens/en/container-dark-280.webp 280w, ../assets/screens/en/container-dark-411.webp 411w" sizes="(min-width: 1100px) 280px, (min-width: 720px) 248px, (min-width: 540px) 200px, (min-width: 360px) 35vw, 56vw">
-              <img src="../assets/screens/en/container-light-411.webp" srcset="../assets/screens/en/container-light-280.webp 280w, ../assets/screens/en/container-light-411.webp 411w" sizes="(min-width: 1100px) 280px, (min-width: 720px) 248px, (min-width: 540px) 200px, (min-width: 360px) 35vw, 56vw" width="411" height="891" alt="The top of the container immich-server: unhealthy, CPU 41% and memory 1.3 GB, the Restart, Stop and Logs buttons, and the first lines of its recent logs" loading="lazy" decoding="async">
+              <source media="(prefers-color-scheme: dark)" srcset="../assets/screens/en/container-dark-280.webp 280w, ../assets/screens/en/container-dark-411.webp 411w" sizes="(min-width: 1100px) 280px, (min-width: 720px) 248px, (min-width: 560px) 200px, 272px">
+              <img src="../assets/screens/en/container-light-411.webp" srcset="../assets/screens/en/container-light-280.webp 280w, ../assets/screens/en/container-light-411.webp 411w" sizes="(min-width: 1100px) 280px, (min-width: 720px) 248px, (min-width: 560px) 200px, 272px" width="411" height="891" alt="The top of the container immich-server: unhealthy, CPU 41% and memory 1.3 GB, the Restart, Stop and Logs buttons, and the first lines of its recent logs" loading="lazy" decoding="async">
             </picture>
           </figure>
         </li>
@@ -240,20 +241,18 @@
             <li>Extra themes<span class="state">coming</span></li>
             <li>A weekly summary<span class="state">coming</span></li>
           </ul>
+          <p class="more"><a href="pricing/">Pricing, what Pro adds and how buying it works</a></p>
         </div>
       </div>
-      <p class="more"><a href="pricing/">Pricing, what Pro adds and how buying it works</a></p>
     </div>
   </section>
 
   <section class="band source-band" id="source" aria-labelledby="source-title">
     <div class="wide">
+      <p class="label"><span class="num">06</span> Open source</p>
+      <h2 id="source-title" class="big">Read the code that runs on your server.</h2>
       <div>
-        <p class="label"><span class="num">06</span> Open source</p>
-        <h2 id="source-title" class="big">Read the code that runs on your server.</h2>
         <p class="intro">The app’s core is under the GPL-3.0, and the agent, its API and the push relay under the Apache-2.0. Only Pro, in the Google Play edition, is closed.</p>
-      </div>
-      <div>
         <div class="actions">
           <a class="btn line" href="source/">Licenses and source code</a>
         </div>

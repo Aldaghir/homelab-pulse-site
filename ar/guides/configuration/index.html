@@ -218,7 +218,7 @@
   </dl>
   <h2 id="backups"><code lang="en" dir="ltr">backups</code> · النسخ الاحتياطية</h2>
   <p>قائمة بملفات ختم، ملف لكل مهمة نسخ: تكتب المهمة الوقت في ملفها (بثواني Unix) أو تحدّث وقت تعديله فقط كلما نجحت، كأن تنتهي بالأمر <code lang="en" dir="ltr">date +%s &gt; /var/backups/.last-ok</code>. ويعرض التطبيق عمر كل نسخة، وتنبّهك قاعدة النسخ حين يتجاوز عمر إحداها حدّه. والقائمة فارغة افتراضياً، ويجب أن يقدر الوكيل على قراءة كل ملف: فالملف الذي لا يقرؤه (<strong>لا يُقرأ</strong>)، أو الذي وقته متقدّم على ساعة السيرفر بأكثر من ساعة (<strong>ختم غير صالح</strong>)، لا يُعدّ نجاحاً. ويشرح دليل <a href="../backups/">راقب نسخك الاحتياطية</a> ذلك خطوة بخطوة.</p>
-  <pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="مثال: نسخة احتياطية">backups:
+  <pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="مثال فيه نسخة احتياطية">backups:
   - { name: nightly, path: /var/backups/.last-ok, max_age_hours: 26 }</pre>
   <dl class="keys">
     <div id="backups.name">
@@ -242,7 +242,7 @@
   </dl>
   <h2 id="checks"><code lang="en" dir="ltr">checks</code> · الفحوص المخصّصة</h2>
   <p>فحوصك الخاصة، يجريها الوكيل على السيرفر. ويضيف التطبيق فحوص HTTP وTCP أيضاً، أما فحص الأمر فلا يأتي إلا من هذا الملف، فلا يستطيع التطبيق أبداً أن يجعل السيرفر ينفّذ أمراً. ويُعدّ الفحص فاشلاً بعد إخفاقين متتاليين، فتنبّهك قاعدة الفحوص الفاشلة. والقائمة فارغة افتراضياً. والفحص المكتوب خطأً يمنع الوكيل من العمل، ويسمّيه <code lang="en" dir="ltr">journalctl -u hlpulse-agent -e</code>.</p>
-  <pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="مثال: ثلاثة فحوص">checks:
+  <pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="مثال فيه ثلاثة فحوص">checks:
   - { name: Website, type: http, url: "https://example.com/health", expect_status: 200 }
   - { name: Samba, type: tcp, address: "127.0.0.1:445", interval: 2m }
   - { name: PostgreSQL, type: command, command: ["/usr/bin/pg_isready", "-q"], timeout: 10s }</pre>
@@ -353,7 +353,7 @@
   </dl>
   <h2 id="files"><code lang="en" dir="ltr">files</code> · متصفح الملفات</h2>
   <p>للقراءة فقط، ومتوقف حتى تفعّله وتسرد جذوره. ولا يفتحه إلا هاتف مسؤول سمح له مسؤول بتصفح الملفات (الإعدادات › الأعضاء والأجهزة)، بعد بصمة. ويشرح دليل <a href="../files/">تصفّح ملفات سيرفرك</a> ذلك خطوة بخطوة.</p>
-  <pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="مثال: متصفح الملفات">files:
+  <pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="مثال لإعدادات متصفح الملفات">files:
   enabled: true
   roots:
     - { name: Home, path: /home/pi }
@@ -459,6 +459,56 @@
     </div>
   </dl>
 </article>
+<!-- @public -->
+<script>
+(function () {
+  // The copy button (E9-01's SD2 and SM2): one beside each command, where the browser lets a page write the
+  // clipboard, and its result said to a screen reader; without this script the command is copied by hand.
+  var clip = navigator.clipboard, main = document.querySelector("main"), ar = document.documentElement.lang === "ar";
+  if (!clip || !clip.writeText || !main) return;
+  var say = ar ? ["نسخ", "تم النسخ", "نُسخ إلى الحافظة.", "تعذّر النسخ، فحدّدناه لك: انسخه بلوحة المفاتيح أو من القائمة."]
+    : ["Copy", "Copied", "Copied to the clipboard.", "Could not copy it, so it is selected: copy it with your keyboard or menu."];
+  var live = document.createElement("p");
+  live.className = "sr";
+  live.setAttribute("role", "status");
+  main.appendChild(live);
+  function tell(text) {
+    live.textContent = "";
+    setTimeout(function () { live.textContent = text; }, 100);
+  }
+  [].forEach.call(main.querySelectorAll("pre"), function (pre) {
+    var button = document.createElement("button"), name = pre.getAttribute("aria-label") || "", box = pre.parentNode, timer;
+    // Its name starts with the word it shows (WCAG 2.5.3), then names what it copies: "Copy install command".
+    name = say[0] + " " + (ar ? name : name.charAt(0).toLowerCase() + name.slice(1));
+    function show(copied) {
+      button.textContent = say[copied ? 1 : 0];
+      button.setAttribute("aria-label", copied ? say[1] : name);
+    }
+    button.type = "button";
+    button.className = "copy-cmd";
+    show(false);
+    button.addEventListener("click", function () {
+      clip.writeText(pre.textContent).then(function () {
+        show(true);
+        clearTimeout(timer);
+        timer = setTimeout(function () { show(false); }, 2000);
+        tell(say[2]);
+      }, function () {
+        window.getSelection().selectAllChildren(pre);
+        tell(say[3]);
+      });
+    });
+    if (!box.classList.contains("term")) {
+      box = document.createElement("div");
+      box.className = "code";
+      pre.parentNode.insertBefore(box, pre);
+      box.appendChild(pre);
+    }
+    box.appendChild(button);
+  });
+})();
+</script>
+<!-- /@public -->
 </main>
 <!-- @footer -->
 <footer class="wide foot">

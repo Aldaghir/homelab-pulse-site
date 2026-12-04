@@ -106,20 +106,20 @@
     <li>
       <h2>Mark each success in a stamp file</h2>
       <p>End the job with a line that runs only when the backup succeeded, and writes the time into a file of your choice, in Unix seconds:</p>
-      <pre tabindex="0" role="region" aria-label="Example: the end of a backup job">your-backup-command &amp;&amp; date +%s &gt; /var/backups/.last-ok</pre>
+      <pre tabindex="0" role="region" aria-label="Example of the end of a backup job">your-backup-command &amp;&amp; date +%s &gt; /var/backups/.last-ok</pre>
       <p>Or only touch the file: the agent then reads the time it last changed. One stamp file for each job you want to watch.</p>
       <div class="tip"><p>Write seconds, as <code>date +%s</code> does. A time more than an hour ahead of the server’s clock, as one in milliseconds is, counts as no success: the backup shows <strong>Invalid stamp</strong>, and says why.</p></div>
     </li>
     <li>
       <h2>Let the agent read it</h2>
       <p>The agent runs as its own account, <code>hlpulse</code>, and sees only what that account may read: home directories included, read-only. Check it:</p>
-      <pre tabindex="0" role="region" aria-label="Read the stamp as the agent’s account">sudo -u hlpulse cat /var/backups/.last-ok</pre>
+      <pre tabindex="0" role="region" aria-label="Command to read the stamp as the agent’s account">sudo -u hlpulse cat /var/backups/.last-ok</pre>
       <p>If that fails, give the <code>hlpulse</code> account read access to the file and the folders above it. Don’t keep a stamp under <code>/tmp</code>: the agent has a <code>/tmp</code> of its own, and never sees it.</p>
     </li>
     <li>
       <h2>List it in the agent’s settings</h2>
       <p>Open the settings as root, <code>sudo nano /etc/hlpulse/agent.yaml</code>. The installer wrote <code>backups: []</code>, an empty list: replace it with one line for each stamp, indented with spaces.</p>
-      <pre tabindex="0" role="region" aria-label="Example: two backups">backups:
+      <pre tabindex="0" role="region" aria-label="Example with two backups">backups:
   - { name: nightly, path: /var/backups/.last-ok, max_age_hours: 26 }
   - { name: photos, path: /srv/photos/.last-ok, max_age_hours: 170 }</pre>
       <p><code>name</code> is what the app calls it. <code>max_age_hours</code> is how old the last success may get before the backup counts as late: 26 by default, a day with two hours to spare, and 170 for a weekly job. The <a href="../configuration/#backups">configuration reference</a> has each key.</p>
@@ -150,6 +150,56 @@
     <dd>Restart the agent after every edit. A line it can’t read keeps it from starting, and <code>journalctl -u hlpulse-agent -e</code> says where; a misspelt key is ignored without a word. More in <a href="../troubleshooting/">Troubleshooting</a>.</dd>
   </dl>
 </article>
+<!-- @public -->
+<script>
+(function () {
+  // The copy button (E9-01's SD2 and SM2): one beside each command, where the browser lets a page write the
+  // clipboard, and its result said to a screen reader; without this script the command is copied by hand.
+  var clip = navigator.clipboard, main = document.querySelector("main"), ar = document.documentElement.lang === "ar";
+  if (!clip || !clip.writeText || !main) return;
+  var say = ar ? ["نسخ", "تم النسخ", "نُسخ إلى الحافظة.", "تعذّر النسخ، فحدّدناه لك: انسخه بلوحة المفاتيح أو من القائمة."]
+    : ["Copy", "Copied", "Copied to the clipboard.", "Could not copy it, so it is selected: copy it with your keyboard or menu."];
+  var live = document.createElement("p");
+  live.className = "sr";
+  live.setAttribute("role", "status");
+  main.appendChild(live);
+  function tell(text) {
+    live.textContent = "";
+    setTimeout(function () { live.textContent = text; }, 100);
+  }
+  [].forEach.call(main.querySelectorAll("pre"), function (pre) {
+    var button = document.createElement("button"), name = pre.getAttribute("aria-label") || "", box = pre.parentNode, timer;
+    // Its name starts with the word it shows (WCAG 2.5.3), then names what it copies: "Copy install command".
+    name = say[0] + " " + (ar ? name : name.charAt(0).toLowerCase() + name.slice(1));
+    function show(copied) {
+      button.textContent = say[copied ? 1 : 0];
+      button.setAttribute("aria-label", copied ? say[1] : name);
+    }
+    button.type = "button";
+    button.className = "copy-cmd";
+    show(false);
+    button.addEventListener("click", function () {
+      clip.writeText(pre.textContent).then(function () {
+        show(true);
+        clearTimeout(timer);
+        timer = setTimeout(function () { show(false); }, 2000);
+        tell(say[2]);
+      }, function () {
+        window.getSelection().selectAllChildren(pre);
+        tell(say[3]);
+      });
+    });
+    if (!box.classList.contains("term")) {
+      box = document.createElement("div");
+      box.className = "code";
+      pre.parentNode.insertBefore(box, pre);
+      box.appendChild(pre);
+    }
+    box.appendChild(button);
+  });
+})();
+</script>
+<!-- /@public -->
 </main>
 <!-- @footer -->
 <footer class="wide foot">

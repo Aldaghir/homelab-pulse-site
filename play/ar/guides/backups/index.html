@@ -81,20 +81,20 @@
     <li>
       <h2>سجّل كل نجاح في ملف ختم</h2>
       <p>اختم المهمة بسطر لا يعمل إلا إذا نجح النسخ، يكتب الوقت بثواني Unix في ملف تختاره:</p>
-      <pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="مثال: نهاية مهمة النسخ">your-backup-command &amp;&amp; date +%s &gt; /var/backups/.last-ok</pre>
+      <pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="مثال لنهاية مهمة النسخ الاحتياطي">your-backup-command &amp;&amp; date +%s &gt; /var/backups/.last-ok</pre>
       <p>أو حدّث وقت تعديل الملف فقط، فيقرأ الوكيل حينها آخر وقت تغيّر فيه. واجعل لكل مهمة تريد مراقبتها ملف ختم خاصاً بها.</p>
       <div class="tip"><p>اكتب الوقت بالثواني كما يفعل <code lang="en" dir="ltr">date +%s</code>. فالوقت المتقدّم على ساعة السيرفر بأكثر من ساعة، كالوقت بالميلي ثانية، لا يُعدّ نجاحاً: تظهر النسخة <strong>ختم غير صالح</strong>، ومعها السبب.</p></div>
     </li>
     <li>
       <h2>اسمح للوكيل بقراءته</h2>
       <p>يعمل الوكيل بحسابه الخاص <code lang="en" dir="ltr">hlpulse</code>، ولا يرى إلا ما يقدر هذا الحساب على قراءته، ومنه مجلدات المستخدمين للقراءة فقط. تحقّق من ذلك:</p>
-      <pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="اقرأ الختم بحساب الوكيل">sudo -u hlpulse cat /var/backups/.last-ok</pre>
+      <pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="أمر قراءة الختم بحساب الوكيل">sudo -u hlpulse cat /var/backups/.last-ok</pre>
       <p>فإن فشل الأمر فامنح الحساب <code lang="en" dir="ltr">hlpulse</code> إذن قراءة الملف والمجلدات التي فوقه. ولا تضع الختم تحت <code lang="en" dir="ltr">/tmp</code>: فللوكيل <code lang="en" dir="ltr">/tmp</code> خاص به، فلا يراه أبداً.</p>
     </li>
     <li>
       <h2>أضفه إلى إعدادات الوكيل</h2>
       <p>افتح الإعدادات بصلاحية root بالأمر <code lang="en" dir="ltr">sudo nano /etc/hlpulse/agent.yaml</code>. كتب المثبّت <code lang="en" dir="ltr">backups: []</code>، أي قائمة فارغة، فضع مكانها سطراً لكل ختم، بإزاحة بالمسافات.</p>
-      <pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="مثال: نسختان احتياطيتان">backups:
+      <pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="مثال فيه نسختان احتياطيتان">backups:
   - { name: nightly, path: /var/backups/.last-ok, max_age_hours: 26 }
   - { name: photos, path: /srv/photos/.last-ok, max_age_hours: 170 }</pre>
       <p>المفتاح <code lang="en" dir="ltr">name</code> هو الاسم الذي يعرضه التطبيق. والمفتاح <code lang="en" dir="ltr">max_age_hours</code> هو أقصى عمر لآخر نجاح قبل أن تُعدّ النسخة متأخرة: 26 افتراضياً، أي يوم وساعتان احتياطاً، و170 لمهمة أسبوعية. وتجد كل مفتاح في <a href="../configuration/#backups">مرجع الإعدادات</a>.</p>
