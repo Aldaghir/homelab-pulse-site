@@ -262,7 +262,7 @@
     </div>
     <div id="checks.interval">
       <dt><code>interval</code></dt>
-      <dd><p>The time between two runs, from <code>30s</code> to <code>1h</code>: a value outside is taken as the nearer limit, but one under <code>1s</code> as the default, <code>1m</code>.</p>
+      <dd><p>The time between two runs, from <code>30s</code> to <code>1h</code>: a value outside is taken as the nearer limit, but one under <code>1s</code> as the default, <code>1m</code>. Each check first runs 30 seconds after the agent starts, an update included, once the agent answers on its own port.</p>
         <p class="kv"><span>Default</span> <code>1m</code></p>
         <p class="kv"><span>Example</span> <code>interval: 5m</code></p></dd>
     </div>
