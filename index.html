@@ -3,6 +3,7 @@
 <head>
 <!-- @head -->
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sguuMRvz9uw5zGcdvzU4dgSaMnPTkYAkfAEVRRRm56o='; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Homelab Pulse · Your home server in your pocket</title>
 <meta name="description" content="Monitor and manage your home server from Android via a small agent: live health, alerts while the phone sleeps, containers, services, a terminal, secure access.">
@@ -173,8 +174,10 @@
           <p>Uptime, CPU, memory, temperature, storage and network, then containers, services, backups and updates, on one screen. CPU, memory, temperature, storage and network keep their history on your server, up to 30 days back.</p>
           <figure class="screen">
             <picture>
-              <source media="(prefers-color-scheme: dark)" srcset="assets/screens/en/dashboard-dark-280.webp 280w, assets/screens/en/dashboard-dark-560.webp 560w" sizes="(min-width: 1100px) 384px, (min-width: 720px) 248px, (min-width: 560px) 200px, 272px">
-              <img src="assets/screens/en/dashboard-light-560.webp" srcset="assets/screens/en/dashboard-light-280.webp 280w, assets/screens/en/dashboard-light-560.webp 560w" sizes="(min-width: 1100px) 384px, (min-width: 720px) 248px, (min-width: 560px) 200px, 272px" width="560" height="1214" alt="The top of the dashboard of home-srv: up 1 day 2 hours, 9 services running, last backup at 23:53, CPU 24%, memory 38%, temperature 51 degrees, storage 531 of 916 GB, and network" loading="lazy" decoding="async">
+              <source media="(min-width: 1100px) and (prefers-color-scheme: dark)" srcset="assets/screens/en/dashboard-dark-560.webp 560w, assets/screens/en/dashboard-dark-768.webp 768w" sizes="384px">
+              <source media="(prefers-color-scheme: dark)" srcset="assets/screens/en/dashboard-dark-280.webp 280w, assets/screens/en/dashboard-dark-560.webp 560w" sizes="(min-width: 720px) 248px, (min-width: 560px) 200px, 272px">
+              <source media="(min-width: 1100px)" srcset="assets/screens/en/dashboard-light-560.webp 560w, assets/screens/en/dashboard-light-768.webp 768w" sizes="384px">
+              <img src="assets/screens/en/dashboard-light-560.webp" srcset="assets/screens/en/dashboard-light-280.webp 280w, assets/screens/en/dashboard-light-560.webp 560w" sizes="(min-width: 720px) 248px, (min-width: 560px) 200px, 272px" width="560" height="1214" alt="The top of the dashboard of home-srv: up 1 day 2 hours, 9 services running, last backup at 23:53, CPU 24%, memory 38%, temperature 51 degrees, storage 531 of 916 GB, and network" loading="lazy" decoding="async">
             </picture>
           </figure>
         </li>

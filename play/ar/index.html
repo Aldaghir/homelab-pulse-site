@@ -4,6 +4,7 @@
 <head>
 <!-- @head -->
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Homelab Pulse · سيرفرك المنزلي في جيبك</title>
 <meta name="description" content="راقب سيرفرك المنزلي وأدِره من أندرويد عبر وكيل صغير: حالة حيّة، وتنبيهات حتى والهاتف نائم، وحاويات وخدمات وطرفية، ووصول آمن.">
@@ -129,8 +130,10 @@
           <p>مدة التشغيل والمعالج والذاكرة والحرارة والتخزين والشبكة، ثم الحاويات والخدمات والنسخ الاحتياطي والتحديثات، في شاشة واحدة. وللمعالج والذاكرة والحرارة والتخزين والشبكة تاريخها على سيرفرك، حتى 30 يوماً إلى الوراء.</p>
           <figure class="screen">
             <picture>
-              <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/ar/dashboard-dark-280.webp 280w, ../../assets/screens/ar/dashboard-dark-560.webp 560w" sizes="(min-width: 1100px) 384px, (min-width: 720px) 248px, (min-width: 560px) 200px, 272px">
-              <img src="../../assets/screens/ar/dashboard-light-560.webp" srcset="../../assets/screens/ar/dashboard-light-280.webp 280w, ../../assets/screens/ar/dashboard-light-560.webp 560w" sizes="(min-width: 1100px) 384px, (min-width: 720px) 248px, (min-width: 560px) 200px, 272px" width="560" height="1214" alt="أعلى لوحة السيرفر home-srv: يعمل منذ يوم وساعتين، و9 خدمات تعمل، وآخر نسخ احتياطي 23:53، والمعالج 24% والذاكرة 38% والحرارة 51 درجة، والتخزين 531 من 916 GB، والشبكة" loading="lazy" decoding="async">
+              <source media="(min-width: 1100px) and (prefers-color-scheme: dark)" srcset="../../assets/screens/ar/dashboard-dark-560.webp 560w, ../../assets/screens/ar/dashboard-dark-768.webp 768w" sizes="384px">
+              <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/ar/dashboard-dark-280.webp 280w, ../../assets/screens/ar/dashboard-dark-560.webp 560w" sizes="(min-width: 720px) 248px, (min-width: 560px) 200px, 272px">
+              <source media="(min-width: 1100px)" srcset="../../assets/screens/ar/dashboard-light-560.webp 560w, ../../assets/screens/ar/dashboard-light-768.webp 768w" sizes="384px">
+              <img src="../../assets/screens/ar/dashboard-light-560.webp" srcset="../../assets/screens/ar/dashboard-light-280.webp 280w, ../../assets/screens/ar/dashboard-light-560.webp 560w" sizes="(min-width: 720px) 248px, (min-width: 560px) 200px, 272px" width="560" height="1214" alt="أعلى لوحة السيرفر home-srv: يعمل منذ يوم وساعتين، و9 خدمات تعمل، وآخر نسخ احتياطي 23:53، والمعالج 24% والذاكرة 38% والحرارة 51 درجة، والتخزين 531 من 916 GB، والشبكة" loading="lazy" decoding="async">
             </picture>
           </figure>
         </li>
